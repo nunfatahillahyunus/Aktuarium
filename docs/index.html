@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aktuarium: persiapan ujian aktuaris</title>
+<meta name="description" content="Aplikasi desktop Windows untuk menyiapkan ujian Persatuan Aktuaris Indonesia: materi, kuis, simulasi 180 menit, dan statistik. Segera hadir.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url(fonts/inter-latin-var.woff2) format('woff2'); }
+@font-face { font-family: 'Source Serif 4'; font-weight: 400; font-display: swap; src: url(fonts/source-serif-4-latin.woff2) format('woff2'); }
+:root {
+  --d1: #2a3d5f; --d2: #162746; --d3: #09162f;
+  --od: #fff; --odm: #c8d1e2; --tanda: #e4c87c;
+  --kertas: #fffdf7; --garis: #dedacd; --tk: #1d1c1b; --tm: #55524a; --aksen: #19305c;
+  --serif: 'Source Serif 4', Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { font: 16px/1.6 Inter, system-ui, sans-serif; color: var(--od); background: var(--d3) radial-gradient(120% 700px at 50% 0, var(--d1), var(--d2) 55%, var(--d3)) no-repeat; }
+.wadah { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+header.wadah { display: flex; align-items: center; gap: 12px; padding-top: 28px; font-weight: 600; }
+header img { width: 36px; height: 36px; }
+.sampul { padding-block: 80px 56px; }
+h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(34px, 6vw, 56px); max-width: 18ch; }
+.sampul p { color: var(--odm); max-width: 56ch; margin-top: 20px; }
+.sampul .status { color: var(--od); display: inline-block; border-bottom: 2px solid var(--tanda); margin-top: 28px; }
+main { background: var(--kertas); color: var(--tk); border-radius: 4px; padding: clamp(24px, 6vw, 56px); box-shadow: 0 1px 1px rgba(0,0,0,.28), 0 16px 40px rgba(0,0,0,.26); }
+h2 { font-size: 28px; margin-bottom: 16px; }
+section + section { margin-top: 48px; }
+dl > div { display: grid; grid-template-columns: 180px 1fr; gap: 4px 24px; padding: 14px 0; border-top: 1px solid var(--garis); }
+dt { font-weight: 600; }
+dd { color: var(--tm); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 10px 8px 10px 0; border-top: 1px solid var(--garis); vertical-align: middle; }
+th { font-size: 13px; font-weight: 500; color: var(--tm); border-top: 0; }
+td:last-child, th:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.kode { display: inline-block; min-width: 44px; text-align: center; color: #fff; border-radius: 3px; padding: 1px 8px; font-size: 13px; font-weight: 600; background: var(--w); }
+p + p { margin-top: 12px; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--tanda); outline-offset: 3px; }
+footer { color: var(--odm); font-size: 14px; padding: 32px 0 48px; }
+@media (max-width: 600px) { dl > div { grid-template-columns: 1fr; } .sampul { padding-block: 48px 36px; } }
+</style>
+</head>
+<body>
+<header class="wadah"><img src="icon.svg" alt="">Aktuarium</header>
+
+<div class="wadah sampul">
+  <h1>Meja belajar untuk ujian aktuaris</h1>
+  <p>Aplikasi desktop Windows untuk menyiapkan ujian Persatuan Aktuaris Indonesia (PAI): pahami konsepnya, latih soalnya, ukur dengan simulasi, lalu lihat bagian yang masih lemah.</p>
+  <p class="status">Segera hadir, belum bisa diunduh.</p>
+</div>
+
+<div class="wadah">
+<main>
+  <section>
+    <h2>Isinya</h2>
+    <dl>
+      <div><dt>Materi</dt><dd>Pelajaran per modul dengan visual interaktif, cek pemahaman, dan latihan.</dd></div>
+      <div><dt>Kuis</dt><dd>Soal ujian acak dengan umpan balik langsung.</dd></div>
+      <div><dt>Simulasi ujian</dt><dd>180 menit, hasil keluar setelah dikumpulkan.</dd></div>
+      <div><dt>Ulang</dt><dd>Soal yang salah muncul lagi dengan jarak 1, 3, lalu 7 hari.</dd></div>
+      <div><dt>Statistik</dt><dd>Ketepatan per topik, tempo per soal, dan riwayat skor.</dd></div>
+      <div><dt>Mentor AI</dt><dd>Mengukur batas pemahaman dulu, baru mengajar. Perlu akun atau kunci API model AI milik Anda.</dd></div>
+      <div><dt>Impor soal</dt><dd>Unggah ZIP soal dan kunci yang Anda unduh dari situs PAI.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Mata ujian</h2>
+    <table>
+      <thead><tr><th>Kode</th><th>Mata ujian</th><th>Pelajaran</th></tr></thead>
+      <tbody>
+        <tr><td><span class="kode" style="--w:#783d7c">CF1</span></td><td>Matematika Keuangan</td><td>38</td></tr>
+        <tr><td><span class="kode" style="--w:#ab3b28">CF2</span></td><td>Probabilitas dan Statistika</td><td>34</td></tr>
+        <tr><td><span class="kode" style="--w:#07798a">CF3</span></td><td>Ekonomi dan Pasar Keuangan</td><td>belum ada</td></tr>
+        <tr><td><span class="kode" style="--w:#75523a">CF4</span></td><td>Akuntansi dan Keuangan Korporasi</td><td>31</td></tr>
+        <tr><td><span class="kode" style="--w:#2761b4">TA1</span></td><td>Metode Statistika</td><td>20</td></tr>
+        <tr><td><span class="kode" style="--w:#465f1f">TA2</span></td><td>Teori Risiko</td><td>26</td></tr>
+        <tr><td><span class="kode" style="--w:#323c58">TA3</span></td><td>Matematika Aktuaria</td><td>39</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Data Anda</h2>
+    <p>Jawaban, riwayat, dan progres disimpan di komputer Anda sendiri.</p>
+    <p>Bila Anda memakai model AI daring, pertanyaan, teks halaman yang dibuka, dan rujukan materi dikirim ke penyedia model tersebut.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Dibuat oleh <a href="https://github.com/nunfatahillahyunus">Nun Fatahillah Yunus</a>, mahasiswa Ilmu Aktuaria Universitas Hasanuddin.</p>
+  <p>Aktuarium bukan produk resmi Persatuan Aktuaris Indonesia.</p>
+</footer>
+</div>
+</body>
+</html>
