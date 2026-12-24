@@ -1,0 +1,16 @@
+# Catatan versi
+
+Bagian tiap versi tampil di panel Update aplikasi, jadi tulis singkat dan untuk pengguna.
+
+## 1.0.0
+
+Versi pertama.
+
+- Materi untuk CF1, CF2, CF4, TA1, TA2, dan TA3, dengan visual interaktif dan cek pemahaman
+- Kuis, simulasi ujian 180 menit, ulang soal berjarak, dan statistik per topik
+- Graf pengetahuan yang menunjukkan hubungan antartopik
+- Mentor AI dan Asisten, memakai akun, kunci API, atau model lokal milik Anda
+- Impor soal dan kunci dari ZIP situs PAI, dengan perbaikan untuk PDF yang potongan atau kuncinya keliru
+- Panduan di Beranda untuk memasukkan soal dan kunci dari situs PAI
+- Kabar ujian dan pemberitahuan versi baru di bilah atas
+- Tombol Perbarui sekarang yang memasang versi baru dari dalam aplikasi

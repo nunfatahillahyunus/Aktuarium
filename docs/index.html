@@ -25,6 +25,8 @@ h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.15; text-wr
 h1 { font-size: clamp(34px, 6vw, 56px); max-width: 18ch; }
 .sampul p { color: var(--odm); max-width: 56ch; margin-top: 20px; }
 .sampul .status { color: var(--od); display: inline-block; border-bottom: 2px solid var(--tanda); margin-top: 28px; }
+.coba { display: inline-block; background: #fff; color: #141922; font-weight: 600; text-decoration: none; padding: 12px 22px; border-radius: 5px; }
+.coba:hover { background: #e2e8f2; }
 main { background: var(--kertas); color: var(--tk); border-radius: 4px; padding: clamp(24px, 6vw, 56px); box-shadow: 0 1px 1px rgba(0,0,0,.28), 0 16px 40px rgba(0,0,0,.26); }
 h2 { font-size: 28px; margin-bottom: 16px; }
 section + section { margin-top: 48px; }
@@ -39,6 +41,12 @@ td:last-child, th:last-child { text-align: right; padding-right: 0; white-space:
 p + p { margin-top: 12px; }
 a { color: inherit; text-underline-offset: 3px; }
 a:focus-visible { outline: 2px solid var(--tanda); outline-offset: 3px; }
+ol { padding-left: 1.3em; }
+li { padding: 6px 0; }
+li::marker { font-weight: 600; }
+main p + h3, ol + h3 { margin-top: 28px; }
+h3 { font-size: 17px; margin-bottom: 6px; }
+pre { margin: 12px 0; padding: 12px 14px; background: #f1eee3; border-radius: 4px; font: 14px/1.5 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 footer { color: var(--odm); font-size: 14px; padding: 32px 0 48px; }
 @media (max-width: 600px) { dl > div { grid-template-columns: 1fr; } .sampul { padding-block: 48px 36px; } }
 </style>
@@ -49,6 +57,7 @@ footer { color: var(--odm); font-size: 14px; padding: 32px 0 48px; }
 <div class="wadah sampul">
   <h1>Meja belajar untuk ujian aktuaris</h1>
   <p>Aplikasi desktop Windows untuk menyiapkan ujian Persatuan Aktuaris Indonesia (PAI): pahami konsepnya, latih soalnya, ukur dengan simulasi, lalu lihat bagian yang masih lemah.</p>
+  <p><a class="coba" href="pratinjau.html">Coba pratinjaunya di browser</a></p>
   <p class="status">Segera hadir, belum bisa diunduh.</p>
 </div>
 
@@ -64,6 +73,7 @@ footer { color: var(--odm); font-size: 14px; padding: 32px 0 48px; }
       <div><dt>Statistik</dt><dd>Ketepatan per topik, tempo per soal, dan riwayat skor.</dd></div>
       <div><dt>Mentor AI</dt><dd>Mengukur batas pemahaman dulu, baru mengajar. Perlu akun atau kunci API model AI milik Anda.</dd></div>
       <div><dt>Impor soal</dt><dd>Unggah ZIP soal dan kunci yang Anda unduh dari situs PAI.</dd></div>
+      <div><dt>Kabar</dt><dd>Pendaftaran ujian, tambahan untuk aplikasi, dan versi baru.</dd></div>
     </dl>
   </section>
 
@@ -72,15 +82,46 @@ footer { color: var(--odm); font-size: 14px; padding: 32px 0 48px; }
     <table>
       <thead><tr><th>Kode</th><th>Mata ujian</th><th>Pelajaran</th></tr></thead>
       <tbody>
-        <tr><td><span class="kode" style="--w:#783d7c">CF1</span></td><td>Matematika Keuangan</td><td>38</td></tr>
-        <tr><td><span class="kode" style="--w:#ab3b28">CF2</span></td><td>Probabilitas dan Statistika</td><td>34</td></tr>
-        <tr><td><span class="kode" style="--w:#07798a">CF3</span></td><td>Ekonomi dan Pasar Keuangan</td><td>belum ada</td></tr>
-        <tr><td><span class="kode" style="--w:#75523a">CF4</span></td><td>Akuntansi dan Keuangan Korporasi</td><td>31</td></tr>
-        <tr><td><span class="kode" style="--w:#2761b4">TA1</span></td><td>Metode Statistika</td><td>20</td></tr>
-        <tr><td><span class="kode" style="--w:#465f1f">TA2</span></td><td>Teori Risiko</td><td>26</td></tr>
-        <tr><td><span class="kode" style="--w:#323c58">TA3</span></td><td>Matematika Aktuaria</td><td>39</td></tr>
+        <tr><td><span class="kode" style="--w:#755500">CF1</span></td><td>Matematika Keuangan</td><td>38</td></tr>
+        <tr><td><span class="kode" style="--w:#a53a26">CF2</span></td><td>Probabilitas dan Statistika</td><td>34</td></tr>
+        <tr><td><span class="kode" style="--w:#0d5f96">CF3</span></td><td>Ekonomi dan Pasar Keuangan</td><td>belum ada</td></tr>
+        <tr><td><span class="kode" style="--w:#33691e">CF4</span></td><td>Akuntansi dan Keuangan Korporasi</td><td>31</td></tr>
+        <tr><td><span class="kode" style="--w:#0a6862">TA1</span></td><td>Metode Statistika</td><td>20</td></tr>
+        <tr><td><span class="kode" style="--w:#8a3a90">TA2</span></td><td>Teori Risiko</td><td>26</td></tr>
+        <tr><td><span class="kode" style="--w:#434b5c">TA3</span></td><td>Matematika Aktuaria</td><td>39</td></tr>
       </tbody>
     </table>
+  </section>
+
+  <section>
+    <h2>Memasang di Windows</h2>
+    <p>Langkah ini berlaku setelah versi pertama dirilis.</p>
+    <ol>
+      <li>Unduh berkas ZIP hanya dari halaman rilis Aktuarium di GitHub.</li>
+      <li>Klik kanan ZIP, pilih <b>Extract All</b>, lalu simpan foldernya di tempat tetap, misalnya di Documents. Jangan membuka aplikasi dari dalam ZIP.</li>
+      <li>Buka <b>Aktuarium.exe</b> di folder itu. Biarkan berkas lain tetap di sebelahnya, karena aplikasi membutuhkannya.</li>
+    </ol>
+    <h3>Setelah terbuka</h3>
+    <p>Aktuarium tidak membawa soal ujian. Unduh ZIP soal dan kunci dari <a href="https://newweb.aktuaris.or.id/ujian/soal-dan-kunci-jawaban">situs PAI</a>, lalu masukkan lewat menu <b>Kelola</b>, <b>Impor</b>. Beranda menampilkan langkahnya. Materi dan graf pengetahuan bisa langsung dipakai.</p>
+    <h3>Bila muncul “Windows protected your PC”</h3>
+    <p>Peringatan ini muncul karena Aktuarium belum memiliki tanda tangan digital, sehingga Windows belum mengenal pembuatnya. Peringatan ini tidak menyatakan berkasnya berbahaya, dan tidak pula menjamin berkasnya aman. Periksa dulu keaslian berkas seperti di bawah. Bila cocok, klik <b>More info</b>, lalu <b>Run anyway</b>.</p>
+    <h3>Memeriksa keaslian berkas</h3>
+    <p>Setiap rilis mencantumkan kode SHA-256 untuk ZIP-nya. Buka PowerShell di folder unduhan, lalu jalankan perintah ini dengan nama ZIP yang Anda unduh:</p>
+    <pre>Get-FileHash .\nama-berkas.zip</pre>
+    <p>Kode yang tampil harus sama dengan yang tertulis di halaman rilis. Bila berbeda, hapus berkasnya dan unduh lagi.</p>
+    <h3>Bila tidak ada pilihan “Run anyway”</h3>
+    <p>Di sebagian laptop Windows 11, fitur Smart App Control memblokir aplikasi tanpa tanda tangan, dan <a href="https://support.microsoft.com/windows/smart-app-control-faq-285ea03d-fa88-4d56-882e-6698afdb7003">tidak bisa dikecualikan untuk satu aplikasi saja</a>. Aktuarium belum bisa dipakai di laptop seperti itu. Kami tidak menyarankan mematikan perlindungannya hanya untuk aplikasi ini.</p>
+  </section>
+
+  <section>
+    <h2>Memperbarui ke versi baru</h2>
+    <p>Aktuarium memberi tahu saat ada versi baru. Tidak ada yang dipasang tanpa klik Anda.</p>
+    <ol>
+      <li>Buka logo <b>Update</b> di kanan atas, lalu klik <b>Perbarui sekarang</b>.</li>
+      <li>Aktuarium mengunduh versi baru, memeriksa kode keasliannya, tertutup sebentar, lalu terbuka lagi.</li>
+    </ol>
+    <p>Riwayat dan progres Anda ada di folder <b>data</b>, yang tidak ikut diganti. Bila versi baru tidak bisa dibuka, versi lama dikembalikan.</p>
+    <p>Bila tombolnya tidak tersedia, pasang manual: unduh ZIP dari halaman rilis, tutup Aktuarium, ekstrak ZIP ke folder Aktuarium yang sekarang, lalu pilih <b>Replace</b> untuk semua berkas.</p>
   </section>
 
   <section>
