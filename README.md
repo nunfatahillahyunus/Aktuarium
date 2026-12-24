@@ -122,6 +122,6 @@ Laporan 23 halaman ini memuat gambaran aplikasi, panduan pemakaian, dan hasil uj
 
 Hak cipta (C) 2026 Nun Fatahillah Yunus. Kode Aktuarium berlisensi [GNU AGPL-3.0](LICENSE.txt), tanpa jaminan apa pun. Anda boleh memakai, mengubah, dan membagikannya, asalkan kode sumber versi Anda dibagikan dengan lisensi yang sama.
 
-Pustaka, font, dan bagian yang tidak tercakup lisensi itu, termasuk soal ujian PAI serta logo dan maskot layanan AI, tercantum di [LISENSI-PIHAK-KETIGA.txt](LISENSI-PIHAK-KETIGA.txt).
+Pustaka, font, dan bagian yang tidak tercakup lisensi itu, termasuk soal ujian PAI serta logo layanan AI, tercantum di [LISENSI-PIHAK-KETIGA.txt](LISENSI-PIHAK-KETIGA.txt).
 
 Aktuarium bukan produk resmi Persatuan Aktuaris Indonesia.

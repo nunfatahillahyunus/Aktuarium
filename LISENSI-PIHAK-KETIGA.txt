@@ -6,7 +6,7 @@ tetap memakai lisensinya masing-masing.
 BUKAN BAGIAN DARI LISENSI AGPL-3.0 AKTUARIUM
 - Soal dan kunci ujian, serta kutipan soal di dalam materi: milik Persatuan Aktuaris Indonesia.
 - Judul dan sampul buku rujukan: milik penulis dan penerbitnya.
-- Nama, logo, dan maskot layanan AI (static/hal/logo-ai dan static/hal/maskot): milik pemiliknya masing-masing dan
+- Nama dan logo layanan AI (static/hal/logo-ai): milik pemiliknya masing-masing dan
   dipakai hanya untuk menyebut layanan yang bisa dihubungkan. Aktuarium tidak berafiliasi dengan mereka.
 
 BENTUK 3D
