@@ -14,6 +14,7 @@
   <a href="https://nunfatahillahyunus.github.io/Aktuarium/">Halaman web</a> ·
   <a href="#fitur">Fitur</a> ·
   <a href="#mata-ujian">Mata ujian</a> ·
+  <a href="docs/laporan-aktuarium.pdf">Laporan (PDF)</a> ·
   <a href="CHANGELOG.md">Catatan versi</a>
 </p>
 
@@ -95,6 +96,21 @@ AI bersifat pilihan. Materi, kuis, dan simulasi berjalan tanpa AI. Kalau ingin m
 | Claude, ChatGPT, atau Gemini | Akun Anda, lewat program CLI resminya |
 | API | Kunci API dari layanan yang kompatibel dengan OpenAI |
 | Model lokal | LM Studio. Pertanyaan diproses di laptop |
+
+## Laporan aplikasi
+
+Laporan 23 halaman ini memuat gambaran aplikasi, panduan pemakaian, dan hasil uji empat model AI sebagai tutor. Isinya sesuai keadaan aplikasi per 24 Desember 2026.
+
+<table>
+  <tr>
+    <td width="25%"><a href="docs/laporan-aktuarium.pdf"><img src="docs/gambar/laporan-01.webp" alt="Sampul laporan Aplikasi Aktuarium" width="100%"></a></td>
+    <td width="25%"><a href="docs/laporan-aktuarium.pdf"><img src="docs/gambar/laporan-04.webp" alt="Halaman 4: platform persiapan untuk tujuh mata ujian" width="100%"></a></td>
+    <td width="25%"><a href="docs/laporan-aktuarium.pdf"><img src="docs/gambar/laporan-08.webp" alt="Halaman 8: graf pengetahuan dan prasyarat antarmata ujian" width="100%"></a></td>
+    <td width="25%"><a href="docs/laporan-aktuarium.pdf"><img src="docs/gambar/laporan-18.webp" alt="Halaman 18: perbandingan hasil uji model AI" width="100%"></a></td>
+  </tr>
+</table>
+
+**[Buka laporan (PDF, 3,8 MB)](docs/laporan-aktuarium.pdf)**
 
 ## Data dan privasi
 
