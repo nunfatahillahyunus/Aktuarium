@@ -12,5 +12,6 @@ Versi pertama.
 - Mentor AI dan Asisten, memakai akun, kunci API, atau model lokal milik Anda
 - Impor soal dan kunci dari ZIP situs PAI, dengan perbaikan untuk PDF yang potongan atau kuncinya keliru
 - Panduan di Beranda untuk memasukkan soal dan kunci dari situs PAI
-- Kabar ujian dan pemberitahuan versi baru di bilah atas
+- Notifikasi ujian dan versi baru di bilah atas
+- Kirim masukan dan Laporkan soal ini, langsung dari aplikasi
 - Tombol Perbarui sekarang yang memasang versi baru dari dalam aplikasi

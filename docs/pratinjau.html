@@ -297,7 +297,7 @@ tr.click:hover td { background: var(--ink-04); }
 .modal-bg { position: fixed; inset: 0; background: rgba(6, 14, 32, .58); z-index: 100; display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto; }
 .modal { background: var(--lembar); border-radius: var(--r-card); width: min(980px, 100%); padding: 24px; box-shadow: 0 2px 4px rgba(0, 0, 0, .2), 0 24px 60px rgba(0, 0, 0, .34); }
 .modal:has(> .row #okb), .modal:has(> #okb) { width: min(520px, 100%); margin-top: 12vh; }   /* dialog konfirmasi: satu kalimat, tidak perlu selebar kartu soal */
-.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: light-dark(#22262d, #364870); color: #fff; padding: 12px 18px; border-radius: 6px; font-size: 15px; font-weight: 500; max-width: min(440px, calc(100vw - 32px)); z-index: 200; box-shadow: 0px 4px 12px rgba(0,0,0,.15); }
+.toast { pointer-events: none; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: light-dark(#22262d, #364870); color: #fff; padding: 12px 18px; border-radius: 6px; font-size: 15px; font-weight: 500; max-width: min(440px, calc(100vw - 32px)); z-index: 200; box-shadow: 0px 4px 12px rgba(0,0,0,.15); }
 
 /* ---------------- charts */
 .tip { position: fixed; pointer-events: none; z-index: 150; background: light-dark(#fff, #212d46); border: 1px solid var(--ink-08); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.4; box-shadow: 0px 4px 12px rgba(0, 0, 0, .1); max-width: 280px; }
@@ -806,7 +806,8 @@ body[data-hal="meja"]:has(.pg-beranda)::before { background: var(--butir), linea
   & .br-kid p { max-width: 40ch; }
   & .br-kid p + p { margin-top: 12px; }
   & .br-kid .br-kmr { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -.2px; }
-  & .br-kid a { display: inline-block; padding: 4px 0; color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  & .br-kat { display: flex; flex-wrap: wrap; gap: 0 24px; }
+  & .br-kid :is(a, button) { display: inline-block; font: inherit; background: none; border: 0; cursor: pointer; padding: 4px 0; color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   & .br-kmr svg { width: 22px; height: 26px; flex: none; }
   & .br-kn { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr) minmax(0, .85fr); gap: 28px; }
   & .br-kn h2 { font: 600 15px/26px var(--font); color: #fff; margin-bottom: 8px; }
@@ -1150,7 +1151,7 @@ body[data-hal="meja"]:has(.pg-beranda)::before { background: var(--butir), linea
   .vb i { display: block; min-height: 2px; background: var(--bt); border-radius: 2px 2px 0 0; }
   .vb span { height: 34px; padding-top: 4px; font-size: 12px; line-height: 1.2; color: var(--tm); text-align: center; white-space: nowrap; }
   .kls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--gk); font-size: 14px; }
-  .kls > b { min-width: 32px; }
+  .kls > b { min-width: 74px; }
   .kls button { min-height: 32px; padding: 4px 10px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--gk2); font-size: 13.5px; }
   .hk { display: flex; gap: 14px 28px; flex-wrap: wrap; margin: 6px 0 14px; }
   .hk li { display: flex; align-items: center; gap: 8px; font-size: 15px; }
@@ -1968,11 +1969,43 @@ body:has(.pg-run) > .toast { bottom: auto; top: 16px; }
   & .tt-kontak svg { width: 20px; height: 20px; flex: none; }
   & .tt-kontak span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   & footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 32px; margin-top: 48px; padding-top: 20px; border-top: 1px solid light-dark(#cfcabb, #303d5a); font-size: 15px; }
+  & .tt-tb { display: flex; flex-wrap: wrap; gap: 8px; }
   & footer p { margin: 2px 0 0; color: light-dark(#55534b, #b3bdd0); }
   @media (max-width: 860px) { & .tt-isi { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 700px) { padding-top: 20px; & .tt-lembar { padding: 32px 22px 22px; } }
 }
 #brJadwal a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* dialog Kirim masukan (masukan.js) */
+.modal:has(> .msk) { width: min(620px, 100%); }
+body:has(.msk) > .ai-fab { display: none; }
+.msk { color: var(--ink-95);
+  & h2 { font: 400 26px/1.2 var(--serif); margin: 0 0 16px; }
+  & fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  & .msk-l { display: block; font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+  & .msk-j { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  & .msk-j .msk-l { width: 100%; margin: 0 0 -2px; }
+  & .msk-j label { position: relative; cursor: pointer; }
+  & .msk-j input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: inherit; }
+  & .msk-j label span { display: flex; align-items: center; min-height: 40px; padding: 0 14px; font-size: 14.5px; border-radius: var(--r-btn); box-shadow: inset 0 0 0 1px light-dark(#9aa3b5, #6f7e9c); transition: background-color .15s ease-out; }
+  & .msk-j input:checked + span { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  & .msk-j input:focus-visible + span { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { & .msk-j input:not(:checked):enabled + span:hover { background: var(--accent-tint); } }
+  & textarea, & input[type=text] { width: 100%; font-size: 16px; line-height: 1.5; }
+  & textarea { display: block; resize: vertical; min-height: 120px; max-height: 50vh; }
+  & input[type=text] { min-height: 42px; }
+  & ::placeholder { color: light-dark(#686c73, #a5b1c7); opacity: 1; }
+  & .msk-b { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: light-dark(#55534b, #b3bdd0); }
+  & .msk-dua { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin: 16px 0; }
+  & fieldset:disabled { opacity: .6; }
+  & .msk-h { font-size: 15px; line-height: 1.5; &:focus { outline: none; } &:not(:empty) { margin-top: 14px; } }
+  & .msk-h p { margin: 0; } & .msk-h p + p { margin-top: 8px; }
+  & .msk-h.galat { color: var(--bad); }
+  & .msk-c { display: flex; flex-wrap: wrap; gap: 8px; }
+  & .msk-t { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+  &.beres :is(fieldset, #mskInfo, #mskKirim) { display: none; }
+  @media (max-width: 600px) { & .msk-dua { grid-template-columns: 1fr; } & .msk-t .btn-primary { flex: 1; } }
+}
 
 /* materi/materi.css */
 /* Aktuarium — gaya menu Materi (melengkapi style.css) */
@@ -3603,7 +3636,10 @@ details.pnd .pnd-isi { margin-top: 14px; }
     const ke = !gelap(); simpan(ke);
     if (!document.startViewTransition || document.hidden) { ganti(ke); return; }
     const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const ini = jalan = { anim: [], ke, maju: true }, nama = (n) => { akar.style.viewTransitionName = n; };
+    // Chromium 159 crash bila pergantian dimulai selagi ada teks terpilih: pilihannya dilepas dulu, dikembalikan setelah selesai
+    const pilih = getSelection(), teks = pilih?.type === 'Range' ? [pilih.anchorNode, pilih.anchorOffset, pilih.focusNode, pilih.focusOffset] : null;
+    if (teks) pilih.removeAllRanges();
+    const ini = jalan = { anim: [], ke, maju: true, tombol }, nama = (n) => { akar.style.viewTransitionName = n; };
     let air = null, lembar = null, tepi = null;
     if (tenang) nama('tema-pudar');
     else {   // nama yang berbeda sebelum dan sesudah: tampilan lama dan baru menjadi dua lapisan terpisah
@@ -3625,11 +3661,15 @@ details.pnd .pnd-isi { margin-top: 14px; }
     const usai = () => {
       jalan = null; tepi?.remove(); lembar?.remove(); nama('');
       if (gelap() !== (ini.maju ? ke : !ke)) ganti(!gelap());   // tujuan akhir = tekanan terakhir
+      if (teks && teks[0].isConnected && teks[2].isConnected && getSelection().type !== 'Range') try { getSelection().setBaseAndExtent(...teks); } catch { /* isinya sudah berganti */ }
     };
     vt.finished.then(usai, usai);
   }
   for (const n of ['pointerover', 'focusin']) document.addEventListener(n, (e) => { const b = e.target.closest?.('.tema-tb'); if (b && !jalan) siapkan(b); }, { passive: true });
-  document.addEventListener('click', (e) => { const b = e.target.closest?.('.tema-tb'); if (b) tekan(b); });
+  // selagi air mengalir, tetikus mengenai <html>, bukan tombolnya: letaknya dicocokkan sendiri, dan klik beruntun tidak memilih teks
+  const ditekan = (e) => { const b = e.target.closest?.('.tema-tb'); if (b || !jalan || e.target !== akar) return b; const k = jalan.tombol.getBoundingClientRect(); return e.clientX >= k.left && e.clientX <= k.right && e.clientY >= k.top && e.clientY <= k.bottom ? jalan.tombol : null; };
+  document.addEventListener('mousedown', (e) => { if (jalan && e.target === akar) e.preventDefault(); });
+  document.addEventListener('click', (e) => { const b = ditekan(e); if (b) tekan(b); });
 })();
 
 </script>
@@ -3647,13 +3687,13 @@ details.pnd .pnd-isi { margin-top: 14px; }
         <a href="#/graf" data-nav="graf" aria-label="Graf pengetahuan">Graf<span class="nav-pjg"> pengetahuan</span></a>
         <a href="#/tentang" data-nav="tentang" aria-label="About me">About<span class="nav-pjg"> me</span></a>
         <button type="button" class="nav-menu-btn nav-update" id="navUpdate" data-menu="menuUpdate" aria-expanded="false" aria-controls="menuUpdate" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3.5V8h-4.5M12 8.5v7M9 12.8l3 3 3-3"/></svg><span>Update</span></button>
-        <button type="button" class="nav-menu-btn nav-kabar" id="navKabar" data-menu="menuKabar" aria-expanded="false" aria-controls="menuKabar" aria-label="Kabar" title="Kabar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 15.5V10.5a6 6 0 0 0-12 0v5L4.5 18h15zM10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span class="nav-badge" id="kabarBadge" hidden></span></button>
+        <button type="button" class="nav-menu-btn nav-kabar" id="navKabar" data-menu="menuKabar" aria-expanded="false" aria-controls="menuKabar" aria-label="Notifikasi" title="Notifikasi"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 15.5V10.5a6 6 0 0 0-12 0v5L4.5 18h15zM10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span class="nav-badge" id="kabarBadge" hidden></span></button>
       </nav>
       <script>document.currentScript.outerHTML = tombolTema()</script>
     </div>
     <div class="nav-menu" id="menuMU" hidden></div>
     <div class="nav-menu" id="menuUpdate" hidden></div>
-    <div class="nav-menu" id="menuKabar" role="region" aria-label="Kabar" hidden></div>
+    <div class="nav-menu" id="menuKabar" role="region" aria-label="Notifikasi" hidden></div>
     <div class="nav-menu" id="menuKelola" hidden>
       <a href="#/kelola/soal" data-kelola="soal"><b>Brankas Soal</b><span>Kartu soal per mata ujian, tahun, dan periode; editor potongan</span></a>
       <a href="#/kelola/kunci" data-kelola="kunci"><b>Brankas Kunci</b><span>Status dan isian kunci jawaban tiap periode</span></a>
@@ -3825,7 +3865,7 @@ const PV = (() => {
     return { code: c, name: SIL[c].name, type: SIL[c].type, topics: SIL[c].topics, periods, total, n_questions: n, letters, anulir: 0, multi: 0,
       history: G.map((g) => ({ id: g.id, mode: g.mode, created_at: g.created_at, score: g.score, correct: g.correct, graded: g.graded, total: g.total, label: namaSesi(g) })),
       topic_acc: acc, topic_time: wkt, target_s: Math.round(10800 / jumlah(c)),
-      repeat: { periods: E.map((e, i) => ({ id: e.id, label: e.label, year: e.year, month: e.month, n: e.nq, sama: 0, mirip: e.q.filter((q) => mirip.has(q.id)).length, first: !i })),
+      repeat: { periods: E.map((e, i) => ({ id: e.id, label: e.label, year: e.year, month: e.month, n: e.nq, terbaca: e.nq, sama: 0, mirip: e.q.filter((q) => mirip.has(q.id)).length, first: !i })),
         clusters: ulang.slice(0, 6).map((q) => [mirip.get(q.id), q.id].map((id) => { const x = Q.get(id); return { qid: id, number: x.number, exam_id: x.e.id, label: x.e.label }; })), n_repeat: ulang.length, usable: n, total: n },
       missed: [...salah.values()].filter((x) => x.wrong).sort((a, b) => b.wrong - a.wrong || b.tries - a.tries).slice(0, 12) };
   };
@@ -3967,6 +4007,7 @@ const PV = (() => {
     if (p === 'review') return ulangan();
     if (p === 'attempts') return selesai(q.get('code')).reverse().map((x) => tanpa(nilai(x)));
     if (p === 'pustaka') return D.pustaka;
+    if (p === 'masukan') return { status: 'pratinjau' };   // pratinjau tidak pernah menghubungi Google Form
     if (p === 'konten') return D.konten;
     if (p === 'pembaruan') return { versi: D.versi, repo: '', status: 'kosong', baru: false };
     if (p === 'spek') throw new Tolak('Tidak tersedia.', 404);
@@ -3977,10 +4018,10 @@ const PV = (() => {
     if (a[0] === 'stats') return statistik(a[1]);
     if (a[0] === 'exam') { const e = ex(a[1]); if (!e) throw new Tolak('Ujian tidak ditemukan', 404); if (!G) hanya('mengubah arsip soal');
       const h = new Map(); for (const s of selesai()) for (const r of s.items) if (r.choice) { const x = h.get(r.qid) || [0, 0]; x[r.choice === Q.get(r.qid).key ? 0 : 1]++; h.set(r.qid, x); }
-      return { exam: paket(e), questions: e.q.map((x) => ({ id: x.id, number: x.number, topic: x.topic, topic_manual: 0, key: x.key, v: 'c', right: h.get(x.id)?.[0] || 0, wrong: h.get(x.id)?.[1] || 0, similar: (lawan.get(x.id) || []).length, pages: 1 })) }; }
+      return { exam: paket(e), questions: e.q.map((x) => ({ id: x.id, number: x.number, topic: x.topic, topic_manual: 0, key: x.key, v: 'c', right: h.get(x.id)?.[0] || 0, wrong: h.get(x.id)?.[1] || 0, sebelum: (lawan.get(x.id) || []).filter((i) => Q.get(i).e.id < x.e.id).length, sesudah: (lawan.get(x.id) || []).filter((i) => Q.get(i).e.id > x.e.id).length, pages: 1 })) }; }
     if (a[0] === 'key') { const e = EX.find((x) => x.code === a[1] && x.year === +a[2] && x.month === +a[3]); if (!G) hanya('mengubah kunci'); return { code: a[1], year: +a[2], month: +a[3], label: e?.label || '', answers: e ? Object.fromEntries(e.q.map((x) => [x.number, x.key])) : {}, nq: e?.nq || 0, exam_id: e?.id || null, source: 'contoh' }; }
     if (a[0] === 'question') { const x = Q.get(+a[1]); if (!x) throw new Tolak('Soal tidak ditemukan', 404);
-      if (a[2] === 'detail') return { id: x.id, number: x.number, topic: x.topic, text: '', exam_id: x.e.id, code: x.e.code, year: x.e.year, month: x.e.month, key: x.key, label: x.e.label, data: dataSoal(x), similar: (lawan.get(x.id) || []).map((i) => { const y = Q.get(i); return { id: i, number: y.number, exam_id: y.e.id, kind: 'mirip', score: .8, label: y.e.label }; }), history: selesai().reverse().flatMap((s) => s.items.filter((r) => r.qid === x.id).map((r) => ({ mode: s.mode, created_at: s.created_at, choice: r.choice }))) };
+      if (a[2] === 'detail') return { id: x.id, number: x.number, topic: x.topic, text: '', exam_id: x.e.id, code: x.e.code, year: x.e.year, month: x.e.month, key: x.key, label: x.e.label, data: dataSoal(x), similar: (lawan.get(x.id) || []).map((i) => { const y = Q.get(i); return { id: i, number: y.number, exam_id: y.e.id, kind: 'mirip', score: .8, label: y.e.label, sebelum: y.e.id < x.e.id }; }), history: selesai().reverse().flatMap((s) => s.items.filter((r) => r.qid === x.id).map((r) => ({ mode: s.mode, created_at: s.created_at, choice: r.choice }))) };
       if (a[2] === 'topic') { x.topic = b.topic || x.topic; return { ok: true }; } if (a[2] === 'tingkat') { Object.assign(dataSoal(x), { tingkat: b.tingkat, sumber: 'manual' }); return { ok: true }; } hanya('mengedit potongan soal'); }
     if (p === 'attempt/start') { let ids, exam = null, c = b.code;
       if (b.mode === 'ujian') { const e = ex(b.exam_id); ids = e.q.map((x) => x.id); exam = e.id; c = e.code; }
@@ -5201,6 +5242,8 @@ function bindTips(root = app) {
 }
 
 // modal
+/** Dialog teratas: hanya dialog ini yang menanggapi papan ketik bila ada dialog di atas dialog. */
+const dialogAtas = () => $$('.modal-bg:not(.closing)').at(-1);
 /** Dialog modal: fokus pindah ke dalam, Tab berputar di dalam, Escape menutup, fokus kembali ke pemicunya. */
 function modal(html, onMount) {
   const opener = document.activeElement;
@@ -5223,6 +5266,7 @@ function modal(html, onMount) {
     if (opener && opener.isConnected && opener.focus) opener.focus();
   };
   const onKey = (e) => {
+    if (dialogAtas() !== bg) return;
     if (e.key === 'Escape') { close(); return; }
     if (e.key !== 'Tab') return;
     const f = focusables(); if (!f.length) { e.preventDefault(); box.focus(); return; }
@@ -6094,7 +6138,7 @@ const kuisCfg = (code) => ls.get('kuis_cfg_' + code) || { n: 10, topic: '', only
       <div class="br-kid"><p class="br-kmr">${$('.brand-mark')?.outerHTML || ''}Aktuarium</p>
         <p>Belajar, berlatih, dan simulasi untuk tujuh ujian profesi aktuaris, dari CF1 sampai TA3.</p>
         <p>Riwayat belajar tersimpan di komputer Anda. Percakapan dengan AI dikirim ke penyedia model hanya bila Anda memakai CLI atau API.</p>
-        <p><a href="#/tentang">About me</a></p></div>
+        <p class="br-kat"><a href="#/tentang">About me</a><button type="button" data-masukan>Kirim masukan</button></p></div>
       <nav class="br-kn" aria-label="Tautan kaki halaman">${KAKI().map(([j, t]) => `<div><h2>${j}</h2><ul>${t.map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul></div>`).join('')}</nav></div>
       <div class="br-khk"><p>Perangkat lunak bebas berlisensi AGPL-3.0, bukan produk resmi Persatuan Aktuaris Indonesia.</p><p>Soal, buku, dan logo layanan AI adalah milik pemiliknya masing-masing.</p></div></div></footer>`;
 
@@ -6767,18 +6811,18 @@ function hubAnalysis(code, s, root) {
 
   // --- soal berulang
   const R = s.repeat;
-  const rp = R.periods.filter((p) => !p.first && p.n);
-  const rv = (p) => pct(p.sama + p.mirip, p.n);
+  const rp = R.periods.filter((p) => !p.first && p.terbaca);
+  const rv = (p) => pct(p.sama + p.mirip, p.terbaca);
   const rmax = Math.max(10, ...rp.map(rv));
-  const base = rp.reduce((a, p) => a + p.n, 0);
+  const base = rp.reduce((a, p) => a + p.terbaca, 0);
   $('#repeatCard').innerHTML = `<h3>Soal berulang antar periode</h3>
-    <p>Porsi soal tiap periode yang kalimatnya sudah pernah muncul di periode sebelumnya, baik sama persis maupun dengan angka berbeda. Deteksi memakai teks PDF, jadi ${R.total - R.usable} dari ${R.total} soal yang teksnya terlalu pendek atau tidak terbaca tidak ikut dihitung.</p>
-    <p class="rbes"><b>${hubKoma(pct(R.n_repeat, base))}%</b> ${R.n_repeat} dari ${base} soal pernah muncul di periode sebelumnya</p>
+    <p>Porsi soal tiap periode yang kalimatnya sudah pernah muncul di periode sebelumnya, baik sama persis maupun mirip (angka, pilihan, atau sebagian kalimatnya berbeda). Deteksi memakai teks PDF, jadi ${R.total - R.usable} dari ${R.total} soal yang teksnya terlalu pendek atau tidak terbaca tidak ikut dihitung.</p>
+    <p class="rbes"><b>${hubKoma(pct(R.n_repeat, base))}%</b> ${R.n_repeat} dari ${base} soal yang terbaca pernah muncul di periode sebelumnya</p>
     ${rp.length ? `<div class="geser"><div class="vb" style="min-width:${rp.length * 26}px">${rp.map((p, k) => `
-      <div data-go="#/exam/${p.id}" data-tip="<b>${esc(p.label)}</b><br>${p.sama + p.mirip} dari ${p.n} soal (${hubKoma(rv(p))}%)<br>${p.sama} sama persis · ${p.mirip} angka berbeda" aria-label="${esc(p.label)}: ${hubKoma(rv(p))}% soal berulang">
+      <div data-go="#/exam/${p.id}" data-tip="<b>${esc(p.label)}</b><br>${p.sama + p.mirip} dari ${p.terbaca} soal yang terbaca (${hubKoma(rv(p))}%)<br>${p.sama} sama persis · ${p.mirip} mirip" aria-label="${esc(p.label)}: ${hubKoma(rv(p))}% soal berulang">
         <i style="height:${(140 * rv(p) / rmax).toFixed(0)}px"></i><span>${k % 3 === 0 || k === rp.length - 1 ? MONTHS[p.month - 1].slice(0, 3) + '<br>' + String(p.year).slice(2) : ''}</span></div>`).join('')}</div></div>` : ''}
     <h4>Pola yang paling sering muncul</h4>
-    ${R.clusters.length ? R.clusters.map((c, ci) => `<div class="kls"><b>${c.length}×</b>${c.map((m, k) => `<button type="button" data-cl="${ci}" data-ck="${k}">${esc(m.label)} · No. ${m.number}</button>`).join('')}</div>`).join('') : '<p>Belum ada soal berulang terdeteksi.</p>'}`;
+    ${R.clusters.length ? R.clusters.map((c, ci) => `<div class="kls"><b>${new Set(c.map((m) => m.exam_id)).size} periode</b>${c.map((m, k) => `<button type="button" data-cl="${ci}" data-ck="${k}">${esc(m.label)} · No. ${m.number}</button>`).join('')}</div>`).join('') : '<p>Belum ada soal berulang terdeteksi.</p>'}`;
   bindGo($('#repeatCard'));
   bindTips($('#repeatCard'));
   $$('[data-cl]', root).forEach((b) => b.onclick = () => openCard(R.clusters[+b.dataset.cl].map((m) => m.qid), +b.dataset.ck, code));
@@ -7197,7 +7241,7 @@ async function openCard(ids, idx, code, extra) {
         <div id="mcKonB" hidden><dt>Konsep</dt><dd id="mcKon"></dd></div>
         <div><dt>Riwayat jawaban</dt><dd id="mcHist"></dd></div>
       </dl>
-      <div class="tk"><button type="button" class="ln" id="mcRev">Tampilkan kunci</button><button type="button" class="ln" id="mcTanya" hidden>Tanya asisten</button><a class="ln" id="mcExam">Buka periode</a><a class="ln" id="mcEdit">Edit potongan</a></div>
+      <div class="tk"><button type="button" class="ln" id="mcRev">Tampilkan kunci</button><button type="button" class="ln" id="mcTanya" hidden>Tanya asisten</button><a class="ln" id="mcExam">Buka periode</a><a class="ln" id="mcEdit">Edit potongan</a><button type="button" class="ln" id="mcLapor">Laporkan soal ini</button></div>
     </div>
     <footer class="kkj">
       <div class="blr" id="mcKey" aria-live="polite"></div>
@@ -7238,8 +7282,11 @@ async function openCard(ids, idx, code, extra) {
       $('#mcGw', bg).classList.remove('besar');
       $('.gul', bg).scrollTop = 0;
       gambarKunci(); window.Asisten?.segarkan();
-      $('#mcSim', bg).innerHTML = d.similar.length ? `<div class="mrp"><b>Muncul juga di</b>
-        ${d.similar.map((s) => `<button type="button" data-sim="${s.id}" title="Kemiripan ${Math.round(s.score * 100)}%">${esc(s.label)}, no. ${s.number} <span>${s.kind === 'sama' ? 'sama' : 'angka beda'}</span></button>`).join('')}</div>` : '';
+      $('#mcSim', bg).innerHTML = [['Pernah muncul sebelumnya', true], ['Muncul lagi sesudahnya', false]].map(([judul, dulu]) => {
+        const xs = d.similar.filter((s) => s.sebelum === dulu);
+        return xs.length ? `<div class="mrp"><b>${judul}</b>
+        ${xs.map((s) => `<button type="button" data-sim="${s.id}" title="Kemiripan kalimat ${Math.round(s.score * 100)}%">${esc(s.label)}, no. ${s.number} <span>${s.kind === 'sama' ? 'sama' : 'mirip'}</span></button>`).join('')}</div>` : '';
+      }).join('');
       $$('[data-sim]', bg).forEach((b) => b.onclick = () => { ids.splice(i + 1, 0, +b.dataset.sim); i++; shown = false; load(); kotak.focus(); });
       const ex = extra && extra(d.id), catat = !!ex && ex.seconds >= 1;
       $('#mcWaktuB', bg).hidden = !catat;
@@ -7277,10 +7324,12 @@ async function openCard(ids, idx, code, extra) {
     const tanya = $('#mcTanya', bg);
     tanya.hidden = !window.Asisten || AI_KONTEKS.ujian || document.body.classList.contains('tanpa-asisten');
     tanya.onclick = () => window.Asisten.buka();
+    $('#mcLapor', bg).onclick = () => { if (d) bukaMasukan(`${d.code}, ${d.label}, nomor ${d.number}`); };
     $('#mcPrev', bg).onclick = () => { if (i > 0) { i--; load(); } };
     $('#mcNext', bg).onclick = () => { if (i < ids.length - 1) { i++; load(); } };
     const k = (e) => {
       if (!bg.isConnected || bg.classList.contains('closing')) { document.removeEventListener('keydown', k); return; }
+      if (dialogAtas() !== bg) return;   // dialog lain sedang terbuka di atas kartu
       // panah di pilihan topik mengganti topik, bukan pindah soal
       if (e.target.matches('input,select,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'ArrowLeft') $('#mcPrev', bg).click();
@@ -7383,6 +7432,7 @@ async function pageExam(eid) {
   if (!masih()) return;
   const code = e.code;
   const showKey = ls.get('arsip_showkey') ?? false;
+  const berulang = (q) => q.sebelum || q.sesudah;
   const usedTopics = [...new Set(qs.map((q) => q.topic || '-'))];
   app.innerHTML = klMap('soal', klKepala(`${code}, ${esc(e.label)}`,
     `${e.nq} kartu soal, ${e.nk ? `kunci ${e.nk}/${e.nq}` : 'kunci belum ada'}${e.anulir ? `, ${e.anulir} anulir` : ''}. Sumber: ${esc(e.source || '-')}`,
@@ -7393,18 +7443,18 @@ async function pageExam(eid) {
     `<div class="kl-flt">
       <select id="fTopic" aria-label="Topik"><option value="">Semua topik</option>${usedTopics.map((t) => `<option value="${t}">${esc(topicName(code, t))}</option>`).join('')}</select>
       <label class="kl-ck"><input type="checkbox" id="fKey" ${showKey ? 'checked' : ''}> Tampilkan kunci</label>
-      <label class="kl-ck"><input type="checkbox" id="fRep"> Hanya soal berulang (${qs.filter((q) => q.similar).length})</label>
+      <label class="kl-ck"><input type="checkbox" id="fRep"> Hanya soal berulang (${qs.filter(berulang).length})</label>
       <button type="button" class="kl-ln kl-hps" id="delExam">Hapus periode</button>
     </div>
     <ul class="kl-krt" id="qgrid"></ul>`, { kelas: 'kl-exam', anak: true });
   const draw = () => {
     const t = $('#fTopic').value, sk = $('#fKey').checked;
-    const list = qs.filter((q) => (!t || (q.topic || '-') === t) && (!$('#fRep').checked || q.similar));
+    const list = qs.filter((q) => (!t || (q.topic || '-') === t) && (!$('#fRep').checked || berulang(q)));
     $('#qgrid').innerHTML = list.map((q) => `<li><button type="button" data-q="${q.id}">
       <span class="kl-gbr"><img loading="lazy" src="${PV.kartu(q.id)}" alt="Soal ${q.number}"></span>
       <b>No. ${q.number}</b><span class="kl-tpk">${esc(topicName(code, q.topic))}</span>
       ${sk ? `<em>Kunci: <strong>${q.key ? keyLabel(q.key) : 'belum ada'}</strong></em>` : ''}
-      ${q.similar ? `<small>Berulang di ${q.similar} soal periode lain</small>` : ''}
+      ${berulang(q) ? `<small>${[q.sebelum && `Pernah muncul di ${q.sebelum} periode sebelumnya`, q.sesudah && `${q.sebelum ? 'muncul' : 'Muncul'} lagi di ${q.sesudah} periode sesudahnya`].filter(Boolean).join(', ')}</small>` : ''}
       ${q.right || q.wrong ? `<small>Riwayat Anda: ${q.right} benar, ${q.wrong} salah</small>` : ''}</button></li>`).join('') || '<li class="kl-ksg">Tidak ada kartu yang cocok.</li>';
     $$('#qgrid [data-q]').forEach((el) => el.onclick = () => openCard(list.map((q) => q.id), list.findIndex((q) => q.id === +el.dataset.q), code));
   };
@@ -7977,23 +8027,23 @@ let KONTEN = null;
   function lencanaKabar() {
     const xs = belum(), b = $('#kabarBadge');
     b.hidden = !xs.length; b.textContent = xs.length;
-    $('#navKabar').setAttribute('aria-label', xs.length ? `Kabar, ${xs.length} belum dibaca` : 'Kabar');
+    $('#navKabar').setAttribute('aria-label', xs.length ? `Notifikasi, ${xs.length} belum dibaca` : 'Notifikasi');
     // beberapa kabar baru sekaligus cukup satu pemberitahuan
     const c = catat(), baru = xs.filter((k) => !c.beri.includes(k.id));
     if (!baru.length || $('.toast') || document.body.dataset.hal === 'fokus') return;
     c.beri.push(...baru.map((k) => k.id)); simpan(c);
-    toast(baru.length > 1 ? `${baru.length} kabar baru. Buka ikon lonceng di atas.` : `Kabar baru: ${baru[0].judul}`, 6000);
+    toast(baru.length > 1 ? `${baru.length} notifikasi baru. Buka ikon lonceng di atas.` : `Notifikasi baru: ${baru[0].judul}`, 6000);
   }
 
   /** Isi panel Kabar; dipanggil saat panel dibuka, lalu semuanya dianggap sudah dibaca. */
   window.bukaKabar = () => {
     const xs = kabarKini(), baru = new Set(belum().map((k) => k.id));
-    $('#menuKabar').innerHTML = `<div class="kbr" tabindex="-1"><h2>Kabar</h2>${xs.length ? `<ul>${xs.map((k) => `<li>
+    $('#menuKabar').innerHTML = `<div class="kbr" tabindex="-1"><h2>Notifikasi</h2>${xs.length ? `<ul>${xs.map((k) => `<li>
         <p class="kbr-ket"><b>${JENIS[k.jenis] || JENIS.info}</b><span>${tanggal(k.tanggal)}</span>${baru.has(k.id) ? '<mark>Baru</mark>' : ''}</p>
         <h3>${esc(k.judul)}</h3>${k.isi ? `<p>${esc(k.isi)}</p>` : ''}
         ${k.rincian?.length ? `<dl>${k.rincian.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : ''}
         ${k.tautan ? `<a href="${esc(k.tautan[1])}" target="_blank" rel="noopener">${esc(k.tautan[0])}</a>` : ''}</li>`).join('')}</ul>`
-      : '<p class="kbr-kosong">Belum ada kabar. Pendaftaran ujian, tambahan untuk aplikasi, dan info lain akan muncul di sini saat laptop tersambung ke internet.</p>'}</div>`;
+      : '<p class="kbr-kosong">Belum ada notifikasi. Pendaftaran ujian, tambahan untuk aplikasi, dan info lain akan muncul di sini saat laptop tersambung ke internet.</p>'}</div>`;
     if (baru.size) { const c = catat(); c.baca.push(...baru); simpan(c); }
     lencanaKabar();
   };
@@ -8064,7 +8114,7 @@ let KONTEN = null;
         <header><h1>${esc(T.nama)}</h1>${T.peran ? `<p>${esc(T.peran)}</p>` : ''}</header>
         <div class="tt-isi"><div><div class="tt-cerita">${T.cerita.map((p) => `<p>${esc(p)}</p>`).join('')}</div></div>${sisi ? `<aside>${sisi}</aside>` : ''}</div>
         <footer><div><b>Aktuarium${d.versi ? ` versi ${esc(d.versi)}` : ''}</b><p id="ttStatus" aria-live="polite">${status(d)}</p><p>Perangkat lunak bebas berlisensi AGPL-3.0, tanpa jaminan.${d.repo ? ` <a href="https://github.com/${esc(d.repo)}" target="_blank" rel="noopener">Kode sumber</a>` : ''}</p></div>
-          ${d.repo && !ME.hp ? '<button type="button" class="btn btn-ghost" id="ttCek">Periksa versi baru</button>' : ''}</footer></article></div>`;
+          <div class="tt-tb"><button type="button" class="btn btn-ghost" data-masukan>Kirim masukan</button>${d.repo && !ME.hp ? '<button type="button" class="btn btn-ghost" id="ttCek">Periksa versi baru</button>' : ''}</div></footer></article></div>`;
     if (d.status === 'tunggu') {   // versi dibaca di belakang; server lama tanpa api/pembaruan cukup menampilkan status
       cek().catch(() => { terakhir = { versi: '', status: 'tanpa_repo' }; }).then(() => { if (masih()) pageTentang(); });
       return;
@@ -8077,6 +8127,111 @@ let KONTEN = null;
       $('#ttStatus').innerHTML = status(h); t.disabled = false; logoUpdate();
     };
   };
+})();
+
+</script>
+<script>
+/* Aktuarium — dialog Kirim masukan: bug, saran, atau soal keliru ke Google Form pengembang (src/masukan.py).
+   Dibuka dari tombol [data-masukan] di mana pun, dan dari "Laporkan soal ini" di kartu soal. */
+'use strict';
+
+(() => {
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdtk3shbQ2bVNPjkB9ZiLt5bY2bk-WPmoFheBtYYAH5YDNddw/viewform';
+  const KOLOM = { jenis: 'entry.1855973132', pesan: 'entry.1539521890', soal: 'entry.1994465418', versi: 'entry.651320353', kontak: 'entry.504881854' };
+  const JENIS = ['Bug', 'Saran', 'Soal atau kunci keliru', 'Lainnya'];
+  const PANJANG = 1900;   // alamat lebih panjang dari ini bisa terpotong saat Windows membuka browser
+  /** Tulisan yang belum terkirim, satu per soal ('' = masukan umum). Hilang hanya setelah terkirim atau aplikasi ditutup. */
+  const DRAF = new Map();
+  let tampil = null, versi = '';   // tampil: { m, gambar } milik dialog yang sedang terbuka
+
+  const PESAN = {
+    kirim: 'Mengirim…',
+    gagal: 'Masukan belum terkirim. Tulisan Anda masih ada di sini. Periksa koneksi internet lalu coba lagi, atau kirim lewat Google Form di browser.',
+    ragu: 'Belum pasti terkirim, karena balasan dari Google tidak terbaca. Masukan Anda mungkin sudah masuk. Bila dikirim ulang, isinya bisa tercatat dua kali.',
+  };
+
+  /** Google Form yang sudah terisi. Pesan yang terlalu panjang untuk alamat tidak diikutkan, dan pengguna diberi tahu. */
+  function cadangan(m) {
+    const buat = (d) => `${FORM}?${new URLSearchParams([['usp', 'pp_url'], ...Object.entries(KOLOM).filter(([k]) => d[k]).map(([k, e]) => [e, d[k]])])}`;
+    const isi = { ...m, versi }, penuh = buat(isi);
+    return penuh.length <= PANJANG ? { url: penuh } : { url: buat({ ...isi, pesan: '' }), potong: true };
+  }
+
+  async function kirim(m) {
+    if (m.status === 'kirim') return;
+    m.status = 'kirim'; tampil?.gambar();
+    try { m.status = (await api('masukan', { method: 'POST', body: { jenis: m.jenis, pesan: m.pesan, soal: m.soal, kontak: m.kontak } })).status; }
+    catch (e) { m.status = e.status >= 400 && e.status < 500 ? 'gagal' : 'ragu'; }   // 404: Aktuarium.exe lama belum mengenal masukan
+    if (m.status === 'terkirim') DRAF.delete(m.kunci);
+    if (tampil?.m === m) tampil.gambar(true);
+    else toast(m.status === 'terkirim' ? 'Masukan terkirim. Terima kasih.' : m.status === 'pratinjau' ? 'Ini pratinjau: masukan tidak dikirim.' : `Masukan ${m.status === 'gagal' ? 'belum terkirim' : 'belum pasti terkirim'}. Tulisan Anda masih ada: ${m.kunci ? 'buka kartu soalnya, lalu Laporkan soal ini' : 'buka lagi Kirim masukan'}.`, 6000);
+  }
+
+  /** soal: "CF3, Desember 2022, nomor 26" bila dibuka dari kartu soal. */
+  window.bukaMasukan = (soal = '') => {
+    if (!DRAF.has(soal)) DRAF.set(soal, { kunci: soal, jenis: soal ? JENIS[2] : '', pesan: '', soal, kontak: '', status: '' });
+    const m = DRAF.get(soal);
+    modal(`<form id="msk" class="msk" novalidate>
+      <h2>${soal ? 'Laporkan soal ini' : 'Kirim masukan'}</h2>
+      <fieldset id="mskIsi">
+        <div class="msk-j" role="radiogroup" aria-labelledby="mskJ"><span id="mskJ" class="msk-l">Jenis masukan</span>
+          ${JENIS.map((j) => `<label><input type="radio" name="jenis" value="${j}"${m.jenis === j ? ' checked' : ''}><span>${j}</span></label>`).join('')}</div>
+        <label class="msk-l" for="mskPesan">Pesan</label>
+        <textarea id="mskPesan" name="pesan" rows="6" maxlength="4000" aria-describedby="mskBantu">${esc(m.pesan)}</textarea>
+        <p class="msk-b" id="mskBantu"></p>
+        <div class="msk-dua">
+          <div><label class="msk-l" for="mskSoal">Soal terkait (opsional)</label><input type="text" id="mskSoal" name="soal" maxlength="200" placeholder="CF3, Desember 2022, nomor 26" value="${esc(m.soal)}"></div>
+          <div><label class="msk-l" for="mskKontak">Kontak, bila ingin dibalas (opsional)</label><input type="text" id="mskKontak" name="kontak" maxlength="200" placeholder="Email atau nomor HP" value="${esc(m.kontak)}"></div>
+        </div>
+      </fieldset>
+      <p class="msk-b" id="mskInfo">Yang dikirim ke Google Form pengembang hanya isian di atas dan <span id="mskVersi">versi aplikasi</span>. Riwayat belajar Anda tidak ikut.</p>
+      <div class="msk-h" id="mskHasil" role="status" tabindex="-1"></div>
+      <div class="msk-t"><button type="button" class="btn btn-text" data-close>Tutup</button><button type="submit" class="btn btn-primary" id="mskKirim">Kirim</button></div>
+    </form>`, (bg) => {
+      const f = $('#msk', bg), hasil = $('#mskHasil', bg);
+      const bantu = () => { $('#mskBantu', bg).textContent = m.jenis === 'Bug' ? 'Tuliskan langkah yang Anda lakukan dan apa yang terjadi.' : m.jenis === JENIS[2] ? 'Tuliskan bagian yang keliru dan alasannya.' : 'Mohon tidak menuliskan kata sandi atau data pribadi yang tidak diperlukan.'; };
+      const tulis = () => { $('#mskVersi', bg).textContent = versi ? `versi aplikasi (${versi})` : 'versi aplikasi'; };
+      const gambar = (baru) => {
+        const s = m.status, beres = s === 'terkirim' || s === 'pratinjau';
+        $('#mskIsi', bg).disabled = s === 'kirim';
+        f.classList.toggle('beres', beres);
+        $('#mskKirim', bg).disabled = s === 'kirim';
+        $('#mskKirim', bg).textContent = s === 'kirim' ? 'Mengirim…' : s === 'gagal' ? 'Coba lagi' : s === 'ragu' ? 'Kirim ulang' : 'Kirim';
+        hasil.className = 'msk-h' + (s === 'gagal' || s === 'ragu' ? ' galat' : '');
+        if (s === 'terkirim') hasil.innerHTML = '<p><b>Masukan terkirim.</b> Terima kasih sudah membantu memperbaiki Aktuarium.</p>';
+        else if (s === 'pratinjau') hasil.innerHTML = '<p><b>Ini pratinjau, jadi masukan tidak dikirim.</b> Di aplikasi, masukan langsung masuk ke pengembang.</p>';
+        else if (s === 'gagal' || s === 'ragu') {
+          const c = cadangan(m);
+          hasil.innerHTML = `<p>${PESAN[s]}</p>${c.potong ? '<p>Pesan Anda terlalu panjang untuk diisikan otomatis. Salin dulu, lalu tempel di Google Form.</p>' : ''}
+            <p class="msk-c"><a class="btn btn-ghost" href="${esc(c.url)}" target="_blank" rel="noopener">Buka Google Form</a>${c.potong ? '<button type="button" class="btn btn-ghost" id="mskSalin">Salin pesan</button>' : ''}</p>`;
+          const b = $('#mskSalin', bg);
+          if (b) b.onclick = () => (navigator.clipboard ? navigator.clipboard.writeText(m.pesan) : Promise.reject())   // tidak ada di HP: alamatnya http biasa
+            .then(() => toast('Pesan disalin'), () => { const t = $('#mskPesan', bg); t.focus(); t.select(); toast(document.execCommand('copy') ? 'Pesan disalin' : 'Pesan sudah dipilih. Salin dari menu, atau tekan Ctrl+C.', 4000); });
+        } else hasil.textContent = '';
+        if (baru || s === 'kirim') hasil.focus();
+        if (baru) hasil.scrollIntoView({ block: 'nearest' });
+      };
+      f.oninput = (e) => {
+        if (!(e.target.name in KOLOM)) return;
+        m[e.target.name] = e.target.value;
+        if (e.target.name === 'jenis') bantu();
+        if (m.status || hasil.textContent) { m.status = ''; gambar(); }   // isi berubah: hasil dan tautan lama tidak berlaku lagi
+      };
+      f.onsubmit = (e) => {
+        e.preventDefault();
+        const kurang = !m.jenis ? ['Pilih jenis masukan dulu.', $('input[name=jenis]', bg)] : !m.pesan.trim() ? ['Tulis pesannya dulu.', $('#mskPesan', bg)] : null;
+        if (kurang) { hasil.className = 'msk-h galat'; hasil.textContent = kurang[0]; kurang[1].focus(); return; }
+        kirim(m);
+      };
+      tampil = { m, gambar }; bantu(); tulis(); gambar();
+      if (!versi) api('pembaruan').then((d) => { versi = d.versi || ''; tulis(); if (m.status === 'gagal' || m.status === 'ragu') gambar(); }).catch(() => {});
+      // dialog ditutup dengan cara apa pun: hasil kiriman yang masih berjalan disampaikan lewat toast
+      new MutationObserver((_, o) => { if (bg.classList.contains('closing')) { o.disconnect(); if (tampil?.m === m) tampil = null; if (m.status === 'pratinjau') m.status = ''; } }).observe(bg, { attributes: true, attributeFilter: ['class'] });
+    });
+    if (soal) $('#mskPesan').focus();
+  };
+
+  document.addEventListener('click', (e) => { if (e.target.closest?.('[data-masukan]')) bukaMasukan(); });
 })();
 
 </script>
