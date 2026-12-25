@@ -8058,7 +8058,7 @@ let KONTEN = null;
     const butir = (xs) => xs.map(([a, b]) => `<p><b>${esc(a)}</b>${b ? `<span>${esc(b)}</span>` : ''}</p>`).join('');
     const bagian = (j, isi) => (isi ? `<div><h2>${j}</h2>${isi}</div>` : '');
     const sisi = bagian('Pendidikan dan sertifikasi', butir(T.pendidikan))
-      + bagian('Minat', T.minat.length ? `<ul>${T.minat.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '')
+      + bagian('Interests', T.minat.length ? `<ul>${T.minat.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '')
       + bagian('Kontak', T.kontak.length ? `<ul>${T.kontak.map((k) => `<li>${kontak(k)}</li>`).join('')}</ul>` : '');
     app.innerHTML = `<div class="wadah pg-tentang"><article class="tt-lembar">
         <header><h1>${esc(T.nama)}</h1>${T.peran ? `<p>${esc(T.peran)}</p>` : ''}</header>
