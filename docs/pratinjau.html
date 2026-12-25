@@ -3312,10 +3312,41 @@ body.simulasi .mtr-kembali-baris { display: none; }   /* tidak ada jalan ke AI s
 .pg-kelola.pg-ai {
   & code { font: 13.5px/1.5 Consolas, ui-monospace, monospace; overflow-wrap: anywhere; }
 
-  /* model per tugas */
+  /* Pilih AI: dua kelompok, kotak besar dengan cabang tugasnya */
+  & .ai-atas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-bottom: 26px; color: var(--kertas-tm); }
+  & .ai-klp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 48px; align-items: start; }
+  & .ai-kl > p { margin: 2px 0 14px; font-size: 15px; color: var(--kertas-tm); }
+  & .ai-klp button { width: 100%; font: inherit; color: inherit; cursor: pointer; border: 0; border-radius: 6px; background: light-dark(#f4f1e6, #212d46); box-shadow: inset 0 0 0 1px light-dark(#d8d4c6, #3a4968); transition: transform .16s var(--ease-out), background-color .15s ease-out, box-shadow .15s ease-out; }
+  & .ai-klp button:disabled { cursor: default; }
+  & .ai-klp button:active:not(:disabled) { transform: scale(.985); }
+  & .ai-klp button[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+  @media (hover: hover) and (pointer: fine) { & .ai-klp button:hover:not(:disabled) { background: light-dark(#ece8da, #293756); } }
+  & .ai-utama { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 212px; padding: 22px 20px 18px; text-align: center; }
+  & .ai-utama > b { font: 400 25px/1.25 var(--serif); overflow-wrap: anywhere; }
+  & .ai-utama > span:not(.ai-lg) { font-size: 14.5px; color: var(--kertas-tm); }
+  & .ai-lg { display: flex; gap: 16px; margin-bottom: 12px; }
+  & .ai-lg :is(svg, img) { width: 64px; height: 64px; display: block; }
+  & .ai-lg > :nth-child(n+2), & .ai-lg:has(> :nth-child(2)) > * { width: 46px; height: 46px; }
+  & .ai-utama > .ai-gt { margin-top: 10px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+  & .ai-klp .ai-awas { display: block; font-size: 14px; font-weight: 500; color: light-dark(#7a5300, #f0cf7d); }
+  & .ai-kl ul { list-style: none; margin: 0 0 0 26px; padding: 0; }
+  & .ai-kl li { position: relative; padding-top: 14px; }
+  & .ai-kl li::before { content: ""; position: absolute; left: -2px; top: 0; bottom: 0; border-left: 2px solid light-dark(#b9b4a2, #4d5d80); }
+  & .ai-kl li:last-child::before { bottom: auto; height: calc(50% + 7px); }
+  & .ai-kl li::after { content: ""; position: absolute; left: 0; top: calc(50% + 6px); width: 22px; border-top: 2px solid light-dark(#b9b4a2, #4d5d80); }
+  & .ai-kl li > button { width: calc(100% - 22px); margin-left: 22px; }
+  & .ai-cabang { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: 4px 16px; align-items: center; min-height: 66px; padding: 10px 16px; text-align: left; }
+  & .ai-cn b { display: block; font-size: 15.5px; font-weight: 600; }
+  & .ai-cn span { display: block; font-size: 14px; line-height: 1.4; color: var(--kertas-tm); }
+  & .ai-cm { display: flex; align-items: center; gap: 9px; max-width: 190px; font-size: 14.5px; line-height: 1.35; overflow-wrap: anywhere; }
+  & .ai-cm :is(svg, img) { width: 22px; height: 22px; display: block; flex: none; }
+  & .ai-lanjut { margin-top: 38px; border-top: 1px solid var(--kertas-garis); }
+  & .ai-lanjut > summary { padding: 14px 0; font-size: 15.5px; font-weight: 600; color: var(--accent); cursor: pointer; }
+
+  /* pengaturan lanjutan per tugas */
   & .ai-simpan { display: block; min-height: 20px; text-align: right; }
   & .ai-hp { margin-bottom: 8px; }
-  & .ai-tgs { --kol: minmax(150px, 1.1fr) minmax(0, 1.35fr) 122px 78px 68px 100px minmax(0, 1.35fr); }
+  & .ai-tgs { --kol: minmax(150px, 1.2fr) 140px 78px 68px 110px minmax(0, 1.2fr); }
   & .ai-tgs select { padding-inline: 6px 2px; }
   & .ai-hd, & .ai-tgs li { display: grid; grid-template-columns: var(--kol); gap: 8px 12px; align-items: center; }
   & .ai-hd { align-items: end; padding-bottom: 9px; border-bottom: 1px solid light-dark(#8d897c, #6f7e9c); font-size: 14px; font-weight: 600; color: var(--kertas-tm); }
@@ -3324,10 +3355,9 @@ body.simulasi .mtr-kembali-baris { display: none; }   /* tidak ada jalan ke AI s
   & .ai-nm span { display: block; font-size: 14px; line-height: 1.4; color: var(--kertas-tm); }
   & .ai-tgs li > * { min-width: 0; }
   & .ai-tgs label:not(.kl-ck) { display: block; }
-  & .ai-tgs label > span:not(.ai-l), & .ai-l { display: none; }
+  & .ai-tgs label:not(.kl-ck) > span, & .ai-l { display: none; }
   & .ai-tgs select, & .ai-tgs input:not([type=checkbox]) { width: 100%; }
   & .ai-tiada { color: var(--kertas-tm); }
-  & .ai-sub { margin-top: 30px; padding-bottom: 10px; border-bottom: 1px solid var(--kertas-garis); }
   & .ai-cat { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 16px 40px; margin-top: 28px; font-size: 14.5px; color: var(--kertas-tm); }
   & .ai-cat p { max-width: 74ch; }
   & .ai-amb { display: grid; gap: 6px; align-content: start; color: var(--kertas-tk); font-weight: 500; }
@@ -3402,8 +3432,8 @@ body.simulasi .mtr-kembali-baris { display: none; }   /* tidak ada jalan ke AI s
     & .ai-tgs li { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 14px; padding: 18px 0; align-items: end; }
     & .ai-nm { grid-column: 1 / -1; }
     & .ai-tgs li > .ai-s, & .ai-tgs li > .ai-r, & .ai-tgs li > .ai-b, & .ai-tgs li > .ai-c, & .ai-tgs li > .ai-ruj { grid-column: span 2; }
-    & .ai-tgs label > span:not(.ai-l), & .ai-tgs .ai-s > span.ai-l { display: block; margin-bottom: 3px; font-size: 13.5px; color: var(--kertas-tm); }
-    & .ai-tgs .ai-ruj .ai-l { display: inline; margin-left: -9px; }
+    & .ai-tgs label:not(.kl-ck) > span, & .ai-tgs .ai-s > span.ai-l { display: block; margin-bottom: 3px; font-size: 13.5px; color: var(--kertas-tm); }
+    & .ai-tgs .ai-ruj .ai-l { display: inline; }
     & .ai-tiada { display: flex; align-items: center; min-height: 40px; }
     & .ai-ruj { order: 3; }
     & .ai-r { order: 1; }
@@ -3411,15 +3441,44 @@ body.simulasi .mtr-kembali-baris { display: none; }   /* tidak ada jalan ke AI s
     & .ai-c { order: 2; }
   }
   @container kl (max-width: 760px) {
+    & .ai-klp { grid-template-columns: minmax(0, 1fr); }
     & .ai-cat { grid-template-columns: minmax(0, 1fr); }
   }
   @container kl (max-width: 560px) {
+    & .ai-kl ul { margin-left: 12px; }
+    & .ai-kl li::after { width: 14px; } & .ai-kl li > button { width: calc(100% - 14px); margin-left: 14px; }
+    & .ai-cabang { grid-template-columns: minmax(0, 1fr); } & .ai-cm { max-width: none; }
+    & .ai-utama { min-height: 180px; }
     & .ai-tgs li { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     & .ai-tgs li > .ai-s, & .ai-tgs li > .ai-r, & .ai-tgs li > .ai-b, & .ai-tgs li > .ai-c, & .ai-tgs li > .ai-ruj { grid-column: span 1; }
     & .pai-plot, & .pai-sumbu { margin-left: 46px; }
     & .pai-tip { width: 210px; }
     & .ai-simpan { text-align: left; }
   }
+}
+
+/* dialog Saran model */
+body:has(.srn) .ai-fab { visibility: hidden; }
+.modal:has(> .srn) { width: min(760px, 100%); }
+.srn { color: var(--ink-95);
+  & h2 { font: 400 26px/1.2 var(--serif); margin: 0 0 6px; }
+  & .srn-k { margin: 0; font-size: 14px; line-height: 1.5; color: light-dark(#55534b, #b3bdd0); }
+  & .srn-p { display: flex; gap: 4px; width: fit-content; margin: 16px 0 4px; padding: 4px; border-radius: 6px; background: light-dark(#efece2, #2d3b59); }
+  & .srn-p button { min-height: 40px; padding: 8px 20px; border: 0; border-radius: 4px; background: none; color: light-dark(#55534b, #c4cce0); font: 600 15px/1.35 var(--font); cursor: pointer; transition: background-color .15s ease-out; }
+  & .srn-p [aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  & ul { list-style: none; margin: 0; padding: 0; }
+  & li { display: grid; grid-template-columns: 34px minmax(0, 1fr) 158px; gap: 6px 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid light-dark(#dcd8cc, #303d5a); }
+  & li p { margin: 3px 0 0; font-size: 14.5px; line-height: 1.5; }
+  & li.tidak { grid-template-columns: 34px minmax(0, 1fr); } & li.tidak .srn-a { display: none; }
+  & .srn-l :is(svg, img) { width: 32px; height: 32px; display: block; }
+  & h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; font: 600 16px/1.4 var(--font); }
+  & .srn-c { padding: 1px 8px; border-radius: 3px; background: var(--tanda); color: var(--tanda-ink); font-size: 13px; font-weight: 600; }
+  & .srn-a { display: grid; gap: 6px; text-align: center; } & .srn-ok { color: var(--good); }
+  & .srn-h { margin: 14px 0; font-size: 15px; &:empty { margin: 14px 0 0; } }
+  & .srn-h button { border: 0; background: none; padding: 6px 4px; font: 600 15px var(--font); color: var(--accent); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  & a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  & .srn-t { display: flex; justify-content: flex-end; margin-top: 14px; }
+  @media (max-width: 600px) { & li { grid-template-columns: 34px minmax(0, 1fr); align-items: start; } & .srn-a { grid-column: 2; justify-items: start; text-align: left; } }
 }
 
 /* panduan-ai.css */
@@ -3698,7 +3757,7 @@ details.pnd .pnd-isi { margin-top: 14px; }
       <a href="#/kelola/soal" data-kelola="soal"><b>Brankas Soal</b><span>Kartu soal per mata ujian, tahun, dan periode; editor potongan</span></a>
       <a href="#/kelola/kunci" data-kelola="kunci"><b>Brankas Kunci</b><span>Status dan isian kunci jawaban tiap periode</span></a>
       <a href="#/kelola/impor" data-kelola="impor"><b>Impor</b><span>Tambah PDF soal, PDF/ZIP kunci, atau pindai folder</span></a>
-      <a href="#/kelola/ai" data-kelola="ai"><b>Pengaturan AI</b><span>Model per tugas, batas token, dan pemakaian token AI</span></a>
+      <a href="#/kelola/ai" data-kelola="ai"><b>Pengaturan AI</b><span>AI untuk Asisten dan Mentor, kuota, dan pemakaian token</span></a>
       <a href="#/kelola/hp" data-kelola="hp"><b>Buka di HP</b><span>Pindai kode QR agar HP di Wi-Fi yang sama bisa memakai Aktuarium</span></a>
     </div>
   </header>
@@ -3887,10 +3946,10 @@ const PV = (() => {
 
   // ------------------------------------------------------------------ AI: pilihan model, kuota, dan pemakaian contoh
   const US = ['rendah', 'sedang', 'tinggi', 'sangat', 'maks'], mdl = (id, nama, penyedia, usaha = US) => ({ dasar: id, nama_dasar: nama, penyedia, usaha, lama: false, sama: '', lencana: '', akun_nama: '', nama, jenis: penyedia === 'lokal' ? 'lokal' : 'cli', kendala: '', kendala_pendek: '', id });
-  const MODEL = [mdl('lokal', 'Model lokal (LM Studio)', 'lokal', ['ikut', 'rendah', 'sedang', 'tinggi']), mdl('claude:opus', 'Claude Opus', 'claude'), mdl('claude-sonnet', 'Claude Sonnet', 'claude'), mdl('claude-haiku', 'Claude Haiku', 'claude'), mdl('codex', 'GPT', 'openai'), mdl('gemini:gemini', 'Gemini', 'gemini', US.slice(0, 4))];
+  const MODEL = [mdl('lokal', 'Model lokal (LM Studio)', 'lokal', ['ikut', 'rendah', 'sedang', 'tinggi']), mdl('claude:opus', 'Claude Opus', 'claude'), mdl('claude-sonnet', 'Claude Sonnet', 'claude'), mdl('claude-haiku', 'Claude Haiku', 'claude'), mdl('codex', 'GPT-6-Luna', 'openai'), mdl('gemini:gemini-helium', 'Gemini Helium', 'gemini', US.slice(0, 4))];
   const tgs = (id, nama, ket, model, mentor) => ({ id, nama, ket, bawaan: { model }, ...(mentor ? { mentor: true } : {}), model, usaha: 'ikut', rujukan: true, riwayat: 12, batas_harian: 0, cadangan: mentor ? 'henti' : 'lokal' });
   const API0 = { url: '', model: '', ada_kunci: false, siap: false, kunci: '' };
-  const ATUR = { tugas: [tgs('asisten_umum', 'Asisten: tanya umum', 'Pertanyaan di panel Asisten tanpa soal yang terbuka', 'claude-haiku'), tgs('asisten_soal', 'Asisten: bahas soal', 'Pertanyaan saat kartu soal atau kuis terbuka', 'claude-haiku'), tgs('mentor_ukur', 'Mentor: ukur', 'Pertanyaan pengukuran di awal sesi Belajar', 'claude-sonnet', 1), tgs('mentor_belajar', 'Mentor: belajar', 'Pengajaran langkah demi langkah sesudah Ukur', 'claude-sonnet', 1), tgs('mentor_latihan', 'Mentor: latihan', 'Soal dari arsip tanpa petunjuk topik', 'claude-sonnet', 1), tgs('ringkasan', 'Ringkasan sesi dan memori', 'Ringkasan pendek setelah sesi Mentor', 'claude-haiku')],
+  const ATUR = { tugas: [tgs('asisten_umum', 'Asisten: tanya umum', 'Pertanyaan di panel Asisten tanpa soal yang terbuka', 'claude-haiku'), tgs('asisten_soal', 'Asisten: bahas soal', 'Pertanyaan saat kartu soal atau kuis terbuka', 'claude-haiku'), tgs('mentor_ukur', 'Mentor: ukur', 'Pertanyaan pengukuran di awal sesi Belajar', 'claude-sonnet', 1), tgs('mentor_belajar', 'Mentor: belajar', 'Pengajaran langkah demi langkah sesudah Ukur', 'claude-sonnet', 1), tgs('mentor_latihan', 'Mentor: latihan', 'Soal dari arsip tanpa petunjuk topik', 'claude-sonnet', 1), tgs('ringkasan', 'Ringkasan sesi dan memori', 'Ringkasan pendek setelah sesi Mentor', 'claude-haiku', 1)],
     model: MODEL, usaha: ['ikut', ...US], peringatan_kuota: 80, usaha_model: Object.fromEntries(MODEL.map((m) => [m.id, m.usaha])), model_codex: '', api: API0 };
   let sumber = 'claude-haiku';
   const statusAI = () => ({ ok: true, url: '', dimuat: true, menyalakan: { sedang: false, langkah: '', galat: '', mulai: 0 }, bisa_nyalakan: false, pesan: '', sumber, asisten: { umum: ATUR.tugas[0].model, soal: ATUR.tugas[1].model }, usaha_cli: { umum: 'sedang', soal: 'sedang' }, model_info: Object.fromEntries(MODEL.map(({ id, ...m }) => [id, m])), api: API0,
@@ -9019,7 +9078,7 @@ window.PanduanAI = (() => {
     },
     {
       id: 'openai', nama: 'OpenAI (Codex)', model: ['codex'], exe: 'codex',
-      perlu: 'Langganan ChatGPT (Plus, Pro, atau Business)', resmi: 'https://github.com/openai/codex',
+      perlu: 'Akun ChatGPT, sebaiknya berbayar; keterangan OpenAI tentang CLI di paket gratis berbeda-beda, jadi coba masuk dulu', resmi: 'https://github.com/openai/codex',
       langkah: [
         ['Buka <b>PowerShell</b>: tekan tombol Start, ketik PowerShell, lalu Enter.'],
         ['Pasang Codex CLI:', 'powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"'],
@@ -9029,7 +9088,7 @@ window.PanduanAI = (() => {
     },
     {
       id: 'gemini', nama: 'Gemini (Antigravity)', model: ['gemini'], exe: 'agy',
-      perlu: 'Akun Google dengan akses Gemini', resmi: 'https://antigravity.google/docs/getting-started',
+      perlu: 'Akun Google; paket gratis bisa dipakai', resmi: 'https://antigravity.google/docs/getting-started',
       langkah: [
         ['Buka <b>PowerShell</b>: tekan tombol Start, ketik PowerShell, lalu Enter.'],
         ['Pasang Antigravity CLI (perintahnya <code>agy</code>):', 'irm https://antigravity.google/cli/install.ps1 | iex'],
@@ -9177,7 +9236,7 @@ Bila ada galat atau laptop terasa sangat lambat, jelaskan penyebabnya dan cara m
       <div class="pnd-dua">
         <section><h3 class="pnd-h">Cara manual</h3><ol class="pnd-langkah">
           ${s.langkah.map(([t, k]) => `<li><span>${t}</span>${k ? kode(k) : ''}</li>`).join('')}
-          <li><span>Kembali ke sini dan tekan <b>Periksa lagi</b>. Bila statusnya <b>Siap</b>, pilih modelnya di tabel <a href="#/kelola/ai">Model per tugas</a> (Kelola › Pengaturan AI). Model Mentor juga bisa dipilih langsung lewat tombol <b>Model mentor</b> di beranda Mentor AI.</span></li>
+          <li><span>Kembali ke sini dan tekan <b>Periksa lagi</b>. Bila statusnya <b>Siap</b>, pilih modelnya di <a href="#/kelola/ai">Pilih AI</a> (Kelola › Pengaturan AI). Model Mentor juga bisa dipilih langsung lewat tombol <b>Model mentor</b> di beranda Mentor AI.</span></li>
         </ol>
         ${s.catatan && st.kelas !== 'ok' ? `<p class="tiny muted">${esc(s.catatan)}</p>${kode(s.uji)}` : ''}</section>
         <section><h3 class="pnd-h">Dibantu AI</h3>
@@ -9200,7 +9259,7 @@ Bila ada galat atau laptop terasa sangat lambat, jelaskan penyebabnya dan cara m
             <div class="pnd-penyedia">${PENYEDIA.map((p) => `<a href="${p.kunci}" target="_blank" rel="noopener">${esc(p.nama)} ↗</a>`).join('')}</div></li>
           <li><span>Pasang batas pengeluaran di dasbor penyedia supaya tagihan tidak melonjak.</span></li>
           <li><span>Isi formulir di bawah. Tombol penyedia mengisi alamatnya; nama model ditulis persis seperti di daftar model penyedia. Sambungan diuji dulu sebelum disimpan.</span></li>
-          <li><span>Pilih <b>API</b> untuk tugas yang Anda mau di tabel <a href="#/kelola/ai">Model per tugas</a>. Menyimpan di sini tidak mengubah model tugas mana pun.</span></li>
+          <li><span>Pilih <b>API</b> untuk Asisten atau Mentor di <a href="#/kelola/ai">Pilih AI</a>. Menyimpan di sini tidak mengubah model tugas mana pun.</span></li>
         </ol>
         ${bisa ? `<form class="pnd-api" id="pndApi" autocomplete="off">
           <div class="pnd-penyedia" role="group" aria-label="Isi alamat penyedia">${PENYEDIA.map((p) => `<button type="button" class="pill" data-url="${p.url}">${esc(p.nama)}</button>`).join('')}</div>
@@ -9332,16 +9391,115 @@ window.PengaturanAI = (() => {
     : n >= 1e3 ? (n / 1e3).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' rb' : angka(n);
   let hari = 14;
   // empat bagian halaman: [kunci, nama, keterangan]
-  const BAGIAN = [['model', 'Model per tugas', 'Pilih model untuk setiap tugas AI dan pasang batas token. Model di luar "Model lokal" mengirim pertanyaan, teks halaman, dan rujukan materi ke penyedianya.'],
+  const BAGIAN = [['model', 'Pilih AI', 'Pilih AI untuk Asisten dan Mentor. Kecuali Model lokal, pertanyaan, teks halaman, dan materi terkait dikirim ke penyedia AI itu.'],
     ['kuota', 'Kuota dan akun', 'Sisa kuota langganan dan akun CLI yang dipakai Aktuarium di laptop ini.'],
     ['pakai', 'Pemakaian token', 'Token yang dipakai Asisten dan Mentor AI, per hari dan per tugas.'],
     ['pasang', 'Panduan memasang', 'CLI langganan, API berbayar, atau model lokal, manual atau dibantu AI.']];
-  let bagian = 'model';
+  let bagian = 'model', lanjutBuka = false;
+
+  // dua kelompok di bagian Pilih AI; nama tugas di sini lebih pendek daripada nama lengkapnya dari server
+  const KELOMPOK = [{ id: 'asisten', mentor: false, nama: 'Asisten', ket: 'Menjawab pertanyaan lewat tombol di kanan bawah layar.' },
+    { id: 'mentor', mentor: true, nama: 'Mentor', ket: 'Mengajar dan melatih Anda di halaman Mentor AI.' }];
+  const TUGAS_KET = { asisten_umum: ['Tanya umum', 'Saat tidak ada soal yang terbuka'], asisten_soal: ['Bahas soal', 'Saat kartu soal atau kuis terbuka'],
+    mentor_ukur: ['Ukur', 'Mengukur kemampuan di awal sesi'], mentor_belajar: ['Belajar', 'Menjelaskan topik sesudah diukur'],
+    mentor_latihan: ['Latihan', 'Menemani mengerjakan soal ujian'], ringkasan: ['Ringkasan', 'Mencatat hasil sesi; cukup model yang ringan'] };
+
+  // merek yang logonya hanya ada sebagai berkas; Claude, GPT, Gemini, dan Qwen memakai logo Asisten
+  const MEREK = [[/deepseek/i, 'deepseek'], [/gemma/i, 'gemma'], [/glm|z-ai/i, 'glm'], [/grok/i, 'grok'], [/kimi|moonshot/i, 'kimi'], [/llama/i, 'llama'], [/mistral|mixtral/i, 'mistral'], [/\bphi\b/i, 'phi']];
+  /** Logo, nama, dan jalur satu model untuk kotak di Pilih AI. API memakai nama model yang diisi pengguna. */
+  function wajah(atur, m) {
+    const kunci = m.id === 'api' ? atur.api?.model || 'api' : m.penyedia === 'lokal' ? 'qwen' : m.penyedia, merek = m.id === 'api' && MEREK.find(([p]) => p.test(kunci))?.[1];
+    const logo = merek ? `<img src="${PV.aset(`/hal/logo-ai/${merek}.svg`)}" alt="">` : window.Asisten?.logo?.(kunci) || '';
+    if (m.id === 'api') return { logo, nama: atur.api?.model || 'API', lewat: atur.api?.model ? 'Lewat API' : 'API belum diatur' };
+    if (m.id === 'lokal') return { logo, nama: 'Model lokal', lewat: 'Berjalan di laptop ini' };
+    return { logo, nama: m.nama_dasar || m.nama, lewat: (NAMA_CLI[m.penyedia] || '') + (m.akun_nama ? `, akun ${m.akun_nama}` : '') };
+  }
+
+  /* Saran model per paket langganan CLI. Dasarnya uji Aktuarium 2026-12-24: 38 soal dan 42 percakapan bimbingan
+     (laporan/uji-cli); ketentuan paket dibaca dari situs resmi pada SARAN_TGL. pola dicocokkan dengan daftar model akun. */
+  const SARAN_TGL = '25 Desember 2026';
+  const SUMBER_PAKET = { claude: 'https://claude.com/pricing', openai: 'https://help.openai.com/en/articles/11369540', gemini: 'https://antigravity.google/docs/plans' };
+  const HELIUM = { pola: /gemini helium/i, nama: 'Gemini Helium', usaha: 'rendah' }, LUNA = { pola: /gpt-6-luna/i, nama: 'GPT-6-Luna', usaha: 'tinggi' };
+  const SARAN = {
+    gratis: [
+      { cli: 'gemini', cap: 'Disarankan', isi: HELIUM, uji: 'Benar 37 dari 38 soal uji.', ket: 'Kuota gratisnya pulih tiap minggu.' },
+      { cli: 'openai', isi: LUNA, uji: 'Benar 34 dari 38 soal uji.', ket: 'Hanya dengan reasoning Tinggi; pada Rendah dan Sedang, model ini benar 23 dari 38. Halaman bantuan OpenAI menyebut Codex ada di paket gratis, tetapi tabel harganya mencantumkan CLI hanya untuk paket berbayar. Coba masuk dulu untuk memastikan.' },
+      { cli: 'claude', tidak: 'Claude Code tidak termasuk paket gratis. Perlu langganan Pro atau yang lebih tinggi.' }],
+    bayar: [
+      { cli: 'claude', cap: 'Disarankan', isi: { pola: /sonnet/i, nama: 'Claude Sonnet', usaha: 'rendah' }, ringan: { pola: /haiku/i, nama: 'Claude Haiku', usaha: 'rendah' },
+        uji: 'Sonnet benar 38 dari 38 soal uji, Haiku 35 dari 38.', ket: 'Sonnet untuk Mentor. Haiku untuk Asisten dan Ringkasan, supaya kuota lebih awet.' },
+      { cli: 'gemini', isi: HELIUM, uji: 'Benar 37 dari 38 soal uji.', ket: 'Google AI Pro ke atas memberi kuota lebih besar, yang pulih tiap 5 jam. Model lain di paket itu belum diuji di Aktuarium.' },
+      { cli: 'openai', isi: LUNA, uji: 'Benar 34 dari 38 soal uji.', ket: 'Paket Plus ke atas punya model yang lebih besar, tetapi belum diuji di Aktuarium.' }],
+  };
+  /** Model saran di daftar akun: yang terkini dan bisa dipakai didahulukan, akun utama lebih dulu. */
+  const cariSaran = (atur, cli, x) => {
+    const xs = atur.model.filter((m) => m.penyedia === cli && !m.sama && !m.lama && x.pola.test(m.nama_dasar || m.nama));
+    return xs.find((m) => !m.kendala) || xs[0];
+  };
+  /** Mengapa saran belum bisa dipakai; bila modelnya tidak terdaftar, lihat dulu apakah CLI-nya sendiri bermasalah. */
+  const alasan = (atur, cli, m, r) => {
+    const xs = atur.model.filter((x) => x.penyedia === cli);
+    const k = m?.kendala_pendek || r?.kendala_pendek || (xs.length && xs.every((x) => x.kendala) ? xs[0].kendala_pendek : '');
+    return k === 'CLI tidak ada' ? 'Belum terpasang' : k || 'Model ini belum ada di daftar akun Anda';
+  };
+  /** Tab awal: Claude yang siap atau paket Codex berbayar berarti pengguna berlangganan. */
+  let paketCodex = '';
+  const paketAwal = (atur) => (atur.model.some((m) => m.penyedia === 'claude' && !m.kendala) || (paketCodex && !/free|go/i.test(paketCodex)) ? 'bayar' : 'gratis');
+
+  /** Dialog Saran model: pilih paket, lalu satu tombol memasang saran untuk semua tugas (bisa diurungkan). */
+  function saranModel(kini, terima, kePanduan) {
+    let paket = paketAwal(kini()), lama = null, dipakai = '', sibuk = false;
+    modal(`<div class="srn"><h2>Saran model</h2><p class="srn-k">Untuk CLI yang memakai akun langganan Anda. Pilih paket yang Anda punya.</p>
+      <div class="srn-p" role="group" aria-label="Paket langganan"><button type="button" data-p="gratis">Gratis</button><button type="button" data-p="bayar">Berbayar</button></div>
+      <div id="srnIsi"></div><p class="srn-h" id="srnHasil" role="status"></p>
+      <p class="srn-k">Angka berasal dari uji Aktuarium, 38 soal ujian per model. Ketentuan paket dicek ${SARAN_TGL} dan bisa berubah:
+        ${Object.entries(SUMBER_PAKET).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${{ claude: 'Claude', openai: 'OpenAI', gemini: 'Google' }[k]}</a>`).join(', ')}.</p>
+      <div class="srn-t"><button type="button" class="btn btn-text" data-close>Tutup</button></div></div>`, (bg, close) => {
+      const gambar = () => {
+        const a = kini();
+        $$('[data-p]', bg).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === paket)));
+        $('#srnIsi', bg).innerHTML = `<ul>${SARAN[paket].map((x, i) => {
+          const m = x.isi && cariSaran(a, x.cli, x.isi), r = x.ringan && cariSaran(a, x.cli, x.ringan), ada = m && (!x.ringan || r), kunci = `${paket}-${i}`;
+          const aksi = x.tidak ? '' : dipakai === kunci ? '<b class="srn-ok">Dipakai</b>'
+            : ada && !m.kendala && !r?.kendala ? `<button type="button" class="btn ${x.cap ? 'btn-primary' : 'btn-ghost'}" data-i="${i}">Pakai saran ini</button>`
+              : `<span class="srn-k">${esc(alasan(a, x.cli, m, r))}</span><button type="button" class="btn btn-ghost" data-pasang="${x.cli}">Cara memasang</button>`;
+          return `<li${x.tidak ? ' class="tidak"' : ''}><span class="srn-l" aria-hidden="true">${window.Asisten?.logo?.(x.cli) || ''}</span>
+            <div><h3>${NAMA_CLI[x.cli]}${x.cap ? `<span class="srn-c">${x.cap}</span>` : ''}</h3>
+            ${x.tidak ? `<p>${x.tidak}</p>` : `<p><b>${x.isi.nama}</b>, reasoning ${USAHA[x.isi.usaha].replace(/ \(.*/, '')}${x.ringan ? `, dan <b>${x.ringan.nama}</b>, reasoning ${USAHA[x.ringan.usaha].replace(/ \(.*/, '')}` : ''}</p><p>${x.uji} ${x.ket}</p>`}</div>
+            <div class="srn-a">${aksi}</div></li>`;
+        }).join('')}</ul>`;
+      };
+      const kirim = async (tugas, teks, kunci) => {
+        if (sibuk) return;
+        sibuk = true; const h = $('#srnHasil', bg); h.textContent = 'Menyimpan…';
+        try {
+          terima(await api('ai/pengaturan', { method: 'POST', body: { tugas } })); dipakai = kunci;
+          h.innerHTML = teks + (kunci ? ' <button type="button" id="srnUrung">Urungkan</button>' : '');
+          gambar(); ($('#srnUrung', bg) || $('.srn-p [aria-pressed="true"]', bg)).focus();
+        } catch (e) { h.textContent = e.message; } finally { sibuk = false; }
+      };
+      $('.srn', bg).onclick = (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.p) { paket = b.dataset.p; gambar(); }
+        else if ('pasang' in b.dataset) { close(); kePanduan(b.dataset.pasang); }
+        else if (b.id === 'srnUrung') kirim(lama, 'Dikembalikan ke pilihan sebelumnya.', '');
+        else if (b.dataset.i) {
+          const a = kini(), x = SARAN[paket][+b.dataset.i], m = cariSaran(a, x.cli, x.isi), r = x.ringan ? cariSaran(a, x.cli, x.ringan) : m;
+          if (!dipakai) lama = Object.fromEntries(a.tugas.map((t) => [t.id, { model: t.model, usaha: t.usaha }]));
+          kirim(Object.fromEntries(a.tugas.map((t) => {
+            const ringan = !t.mentor || t.id === 'ringkasan';
+            return [t.id, { model: (ringan ? r : m).id, usaha: (ringan && x.ringan || x.isi).usaha }];
+          })), `${NAMA_CLI[x.cli]} sekarang dipakai untuk Asisten dan Mentor.`, `${paket}-${b.dataset.i}`);
+        }
+      };
+      gambar();
+    });
+  }
 
   async function page() {
     const masih = penanda();
-    // datang dari halaman lain: mulai dari Model per tugas; digambar ulang di tempat: tetap di bagiannya
-    if (!$('.pg-ai', app)) bagian = 'model';
+    // datang dari halaman lain: mulai dari Pilih AI; digambar ulang di tempat: tetap di bagiannya
+    if (!$('.pg-ai', app)) { bagian = 'model'; lanjutBuka = false; }
     let atur, pakai;
     try { [atur, pakai] = await Promise.all([api('ai/pengaturan'), api('ai/pemakaian?hari=' + hari)]); }
     catch (e) { if (masih()) app.innerHTML = klMap('ai', klKepala('Pengaturan AI') + `<p class="kl-ksg kl-bad">${esc(e.message)}</p>`, { kelas: 'pg-ai' }); return; }
@@ -9353,14 +9511,18 @@ window.PengaturanAI = (() => {
 
       <div data-sek="model">
         ${bisaUbah ? '' : '<p class="kl-ket ai-hp">Pengaturan ini hanya bisa diubah dari laptop.</p>'}
+        <div class="ai-atas"><p>Klik kotak besar untuk mengganti AI satu kelompok, atau kotak kecil untuk satu tugas saja.</p>
+          ${bisaUbah ? '<button type="button" class="btn btn-ghost" id="paiSaran">Saran model</button>' : ''}</div>
+        <div class="ai-klp" id="paiKelompok"></div>
+        <details class="ai-lanjut" id="paiLanjut"${lanjutBuka ? ' open' : ''}><summary>Pengaturan lanjutan</summary>
         <span class="kl-ket ai-simpan" id="paiSimpan" role="status"></span>
-        <div class="ai-tgs"><div class="ai-hd" aria-hidden="true"><span>Tugas</span><span>Model</span><span>Reasoning</span><span>Rujukan</span><span>Riwayat</span><span>Batas token per hari</span><span>Saat batas tercapai</span></div>
+        <div class="ai-tgs"><div class="ai-hd" aria-hidden="true"><span>Tugas</span><span>Reasoning</span><span>Rujukan</span><span>Riwayat</span><span>Batas token per hari</span><span>Saat batas tercapai</span></div>
           <div id="paiTugas"></div></div>
         <div class="ai-cat"><label class="ai-amb">Peringatan bila kuota CLI terpakai di atas (%)
             <input type="number" id="paiAmbang" min="0" max="100" value="${atur.peringatan_kuota}" ${bisaUbah ? '' : 'disabled'}>
             <span>Claude: jendela 5 jam; Codex dan Gemini: jendela yang paling penuh</span></label>
           <p><b>Reasoning</b> (effort): makin tinggi makin teliti, tetapi makin lambat dan makin banyak memakai token atau kuota. Model CLI (Claude, Codex, Gemini) bisa Rendah sampai Maksimum; bawaannya Sedang, tingkat yang dipakai uji 20 soal. Model lokal dan API sampai Tinggi; "Ikut slider" mengikuti slider mode di panel (Cepat rendah, Lengkap sedang, Berpikir tinggi), dan tingkat tetap dinaikkan satu tahap bila slider di Berpikir. Slider panel tidak mengubah effort model CLI.
-            <b>Batas</b> dihitung dalam token efektif (lihat Pemakaian token); 0 = tanpa batas. <b>Riwayat</b> adalah jumlah pesan sebelumnya yang ikut dikirim.${atur.model_codex ? ` Codex memakai model <code>${esc(atur.model_codex)}</code> dari konfigurasi Codex Anda.` : ''}</p></div>
+            <b>Batas</b> dihitung dalam token efektif (lihat Pemakaian token); 0 = tanpa batas. <b>Riwayat</b> adalah jumlah pesan sebelumnya yang ikut dikirim.${atur.model_codex ? ` Codex memakai model <code>${esc(atur.model_codex)}</code> dari konfigurasi Codex Anda.` : ''}</p></div></details>
       </div>
 
       <div data-sek="kuota" hidden>
@@ -9389,7 +9551,7 @@ window.PengaturanAI = (() => {
       if (b === 'pakai') gambarGrafik(pakai, nama);
     };
     $$('[data-bagian]').forEach((x) => { x.onclick = () => { if (bagian === x.dataset.bagian) return; tampil(x.dataset.bagian); $$('.pg-ai [data-sek]:not([hidden])').forEach((el) => animasiMasuk(el, false)); }; });
-    // tautan "Model per tugas" di panduan: alamatnya sama dengan halaman ini, jadi pindah bagian di tempat
+    // tautan "Pilih AI" di panduan: alamatnya sama dengan halaman ini, jadi pindah bagian di tempat
     $('.pg-ai .kl-lembar').addEventListener('click', (e) => {
       if (!e.target.closest('a[href="#/kelola/ai"]')) return;
       e.preventDefault(); tampil('model'); $('[data-bagian="model"]').focus();
@@ -9418,22 +9580,49 @@ window.PengaturanAI = (() => {
     };
     const dis = bisaUbah ? '' : 'disabled';
     const barisTugas = (t) => `<li data-id="${t.id}">
-      <div class="ai-nm"><b>${esc(t.nama)}</b><span>${esc(t.ket)}</span>${pakai.hari_ini[t.id] ? `<span>Hari ini ${angka(pakai.hari_ini[t.id])} token</span>` : ''}</div>
-      <label class="ai-s"><span>Model</span><select data-k="model" aria-label="Model ${esc(t.nama)}" ${dis}>${opsiModel(t.model, false, t.mentor)}</select></label>
+      <div class="ai-nm"><b>${esc(t.nama)}</b>${pakai.hari_ini[t.id] ? `<span>Hari ini ${angka(pakai.hari_ini[t.id])} token</span>` : ''}</div>
       <div class="ai-s">${(() => {
-        // pilihan effort mengikuti model baris ini; yang ditampilkan adalah yang benar-benar dipakai
+        // pilihan effort mengikuti model tugas ini; yang ditampilkan adalah yang benar-benar dipakai
         const opsi = atur.usaha_model?.[t.model] || [], pilih = usahaBerlaku(atur, t);
         if (!opsi.length) return '<span class="ai-l">Reasoning</span><span class="ai-tiada" title="Model ini tidak punya pilihan effort">–</span>';
         return `<label><span>Reasoning</span><select data-k="usaha" aria-label="Reasoning ${esc(t.nama)}" ${dis}>${opsi.map((u) => `<option value="${u}" ${u === pilih ? 'selected' : ''}>${USAHA[u].replace(/ \(.*\)/, '')}</option>`).join('')}</select></label>`;
       })()}</div>
-      <label class="kl-ck ai-ruj"><input type="checkbox" data-k="rujukan" ${t.rujukan ? 'checked' : ''} aria-label="Kirim rujukan materi ${esc(t.nama)}" ${dis}> Kirim<span class="ai-l">&nbsp;rujukan materi</span></label>
+      <label class="kl-ck ai-ruj"><input type="checkbox" data-k="rujukan" ${t.rujukan ? 'checked' : ''} aria-label="Kirim rujukan materi ${esc(t.nama)}" ${dis}> <span>Kirim<span class="ai-l"> rujukan materi</span></span></label>
       <label class="ai-r"><span>Riwayat (pesan)</span><input type="number" data-k="riwayat" min="2" max="40" value="${t.riwayat}" aria-label="Pesan riwayat ${esc(t.nama)}" ${dis}></label>
       <label class="ai-b"><span>Batas token per hari</span><input type="number" data-k="batas_harian" min="0" step="1000" value="${t.batas_harian}" aria-label="Batas token per hari ${esc(t.nama)}" ${dis}></label>
       <label class="ai-c"><span>Saat batas tercapai</span><select data-k="cadangan" aria-label="Saat batas ${esc(t.nama)} tercapai" ${dis}>${opsiModel(t.cadangan, true, t.mentor)}</select></label></li>`;
-    const asisten = atur.tugas.filter((t) => !t.mentor), mentor = atur.tugas.filter((t) => t.mentor);
-    $('#paiTugas').innerHTML = `<ul>${asisten.map(barisTugas).join('')}</ul>
-      <div class="ai-sub"><h2>Mentor AI</h2><p class="kl-ket">Belajar (dimulai dengan Ukur) dan Latihan untuk TA1, TA2, TA3, CF1, CF2, dan CF4; Ringkasan menulis memori sesi. Mentor memakai model CLI (Claude, Codex, Gemini) atau API; Model lokal tidak didukung.</p></div>
-      <ul>${mentor.map(barisTugas).join('')}</ul>`;
+    $('#paiTugas').innerHTML = `<ul>${atur.tugas.map(barisTugas).join('')}</ul>`;
+    $('#paiLanjut').addEventListener('toggle', (e) => { lanjutBuka = e.target.open; });
+
+    // ---- dua kelompok: kotak besar mengganti semua tugas kelompoknya, kotak kecil satu tugas
+    const box = $('#paiKelompok');
+    box.innerHTML = KELOMPOK.map((k) => {
+      const ts = atur.tugas.filter((t) => !!t.mentor === k.mentor);
+      const tombol = (kelas, ids) => `<button type="button" class="${kelas}" data-ids="${ids.join()}" aria-haspopup="dialog" aria-expanded="false" ${dis}></button>`;
+      return `<section class="ai-kl" aria-labelledby="paiK-${k.id}"><h2 id="paiK-${k.id}">${k.nama}</h2><p>${k.ket}</p>
+        ${tombol('ai-utama', ts.map((t) => t.id).filter((id) => id !== 'ringkasan'))}
+        <ul>${ts.map((t) => `<li>${tombol('ai-cabang', [t.id])}</li>`).join('')}</ul></section>`;
+    }).join('');
+    const isiKelompok = () => $$('button', box).forEach((b) => {   // hanya isinya yang diganti: tombolnya jangkar menu yang sedang terbuka
+      const ts = b.dataset.ids.split(',').map((id) => atur.tugas.find((t) => t.id === id)).filter(Boolean);
+      const ms = [...new Set(ts.map((t) => t.model))].map((id) => atur.model.find((m) => m.id === id)).filter(Boolean);
+      const kend = ms.find((m) => m.id !== 'lokal' && m.kendala), w = ms.map((m) => wajah(atur, m));
+      const awas = kend ? `<span class="ai-awas">${esc(kend.kendala_pendek || 'tidak tersedia')}</span>` : '';
+      if (b.classList.contains('ai-utama')) {
+        b.innerHTML = `<span class="ai-lg" aria-hidden="true">${[...new Set(w.map((x) => x.logo))].join('')}</span><b>${esc(w.length > 1 ? 'Berbeda per tugas' : w[0]?.nama || 'Belum dipilih')}</b>
+          <span>${esc(w.length > 1 ? w.map((x) => x.nama).join(', ') : w[0]?.lewat || '')}</span>${awas}${bisaUbah ? '<span class="ai-gt">Ganti AI</span>' : ''}`;
+      } else {
+        const t = ts[0], [n, ket] = TUGAS_KET[t.id] || [t.nama, t.ket];
+        b.innerHTML = `<span class="ai-cn"><b>${esc(n)}</b><span>${esc(ket)}</span>${t.batas_harian ? `<span>Batas ${ringkas(t.batas_harian)} token per hari</span>` : ''}</span>
+          <span class="ai-cm"><span aria-hidden="true">${w[0]?.logo || ''}</span><span>${esc(w[0]?.nama || '')}${awas}</span></span>`;
+      }
+      b.title = kend?.kendala || '';
+    });
+    const segarBaris = () => { for (const t of atur.tugas) { const tr = $(`#paiTugas li[data-id="${t.id}"]`); if (tr && !tr.contains(document.activeElement)) tr.outerHTML = barisTugas(t); } };
+    const terima = (a) => { atur = a; isiKelompok(); segarBaris(); Asisten?.segarkanStatus?.(); };
+    isiKelompok();
+    box.onclick = (e) => { const b = e.target.closest('button[data-ids]'); if (b) melayang(b, { ids: b.dataset.ids.split(','), model: true, sederhana: true, onUbah: terima }); };
+    $('#paiSaran')?.addEventListener('click', () => saranModel(() => atur, terima, (cli) => { tampil('pasang'); const t = $(`#pndT-${cli}`); t?.click(); t?.focus(); }));
 
     let antre = Promise.resolve();
     const simpan = (body) => {
@@ -9441,12 +9630,7 @@ window.PengaturanAI = (() => {
       ket.textContent = 'Menyimpan…';
       antre = antre.then(async () => {
         try {
-          atur = await api('ai/pengaturan', { method: 'POST', body }); ket.textContent = 'Tersimpan'; Asisten?.segarkanStatus?.();
-          // model berganti: sel Reasoning ikut berubah (CLI dipatok, lokal/API bisa diatur)
-          for (const id of Object.keys(body.tugas || {})) {
-            const tr = $(`#paiTugas li[data-id="${id}"]`), t = atur.tugas.find((x) => x.id === id);
-            if (tr && t && 'model' in body.tugas[id]) tr.outerHTML = barisTugas(t);
-          }
+          atur = await api('ai/pengaturan', { method: 'POST', body }); ket.textContent = 'Tersimpan'; isiKelompok(); Asisten?.segarkanStatus?.();
         }
         catch (e) { ket.textContent = ''; toast(e.message); page(); }
       });
@@ -9463,10 +9647,7 @@ window.PengaturanAI = (() => {
     muatAkun(async () => {
       try {
         atur = await api('ai/pengaturan');
-        for (const t of atur.tugas) {
-          const tr = $(`#paiTugas li[data-id="${t.id}"]`);
-          if (tr && !tr.contains(document.activeElement)) tr.outerHTML = barisTugas(t);
-        }
+        if (box.isConnected) { isiKelompok(); segarBaris(); }
       } catch { /* dicoba lagi pada kunjungan berikutnya */ }
     });
 
@@ -9607,6 +9788,7 @@ window.PengaturanAI = (() => {
     if (segar) box.innerHTML = '<p class="kl-ket">Membaca ulang…</p>';
     let d;
     try { d = await api('ai/kuota' + (segar ? '?segar=1' : '')); } catch (e) { box.innerHTML = `<p class="kl-bad">${esc(e.message)}</p>`; return; }
+    paketCodex = d.penyedia.find((p) => p.id === 'codex')?.paket || '';
     if (!box.isConnected) return;
     box.innerHTML = `<div class="ai-kuo">${d.penyedia.map((p) => `<section class="pai-kuota" aria-label="Kuota ${esc(p.nama)}${p.akun ? ` akun ${esc(p.akun)}` : ''}">
       <div class="pai-kuota-kepala"><span class="pai-kuota-logo">${Asisten?.logo?.(p.penyedia || p.id) || ''}</span><b>${esc(p.nama)}</b>
@@ -9762,7 +9944,8 @@ window.PengaturanAI = (() => {
 
   let antre = Promise.resolve();
   /** Isi `box` dengan daftar model (bila o.model) dan Reasoning untuk tugas o.ids. Setiap pilihan langsung disimpan;
-      tampilan hanya mengikuti balasan server. o = { atur, ids, model, onUbah(atur), ketIkut } */
+      tampilan hanya mengikuti balasan server. o = { atur, ids, model, onUbah(atur), ketIkut, sederhana }
+      sederhana: hanya daftar model, untuk halaman Pengaturan AI. */
   function pilihan(box, o) {
     box._o = o;   // box bisa dipakai ulang: simpanan lama tidak boleh menggambar menu yang baru
     let bukaLama = null;
@@ -9774,18 +9957,18 @@ window.PengaturanAI = (() => {
       const fokus = box.contains(document.activeElement) ? document.activeElement.dataset : null;
       let daftar = '';
       if (o.model) {
-        const s = susun(a.model, model, ts[0].mentor), nomor = bernomor(a.model, ts[0].mentor).map((m) => m.id);
+        const s = susun(a.model, model, ts[0].mentor), nomor = o.sederhana ? [] : bernomor(a.model, ts[0].mentor).map((m) => m.id);
         const baris = (m) => `<button type="button" class="pai-baris" data-k="model" data-v="${esc(m.id)}" aria-pressed="${m.id === s.tampil}"
           ${m.id !== 'lokal' && m.kendala ? 'aria-disabled="true"' : ''} title="${esc(judulBaris(m))}" aria-label="${esc(judulBaris(m))}">${isiBaris(m, nomor.indexOf(m.id) + 1)}</button>`;
         const buka = bukaLama ?? s.lama.some((m) => m.id === s.tampil);
-        daftar = `<div class="pai-pilih-judul">Model${o.ids.length > 1 && !model ? ' <span>berbeda per jenis sesi</span>' : ''}</div>
+        daftar = `<div class="pai-pilih-judul">Model${o.ids.length > 1 && !model ? ` <span>${o.sederhana ? 'sekarang berbeda per tugas' : 'berbeda per jenis sesi'}</span>` : ''}</div>
           <div class="pai-pilih-model">${berjudul(s.kini, baris)}
           ${s.lama.length ? `<details class="pai-lama"${buka ? ' open' : ''}><summary>Model lama (${s.lama.length})</summary>${berjudul(s.lama, baris)}</details>` : ''}</div>`;
       }
       const opsi = model ? a.usaha_model?.[model] || [] : [];
       const simpanan = model && sama(ts.map((t) => t.usaha));
       const beda = opsi.length && usaha && URUT.includes(simpanan) && simpanan !== usaha;
-      box.innerHTML = (daftar || `<div class="pai-pilih-judul">${esc(ts[0].nama)}</div>`)
+      box.innerHTML = o.sederhana ? daftar + `<div class="pai-pilih-bawah"><span role="status">${ket}</span></div>` : (daftar || `<div class="pai-pilih-judul">${esc(ts[0].nama)}</div>`)
         + (model && !opsi.length ? '' : `<div class="pai-pilih-judul">Reasoning${model && o.ids.length > 1 && !usaha ? ' <span>berbeda per jenis sesi</span>' : ''}</div>`
           + (model ? `<div class="pai-pilih-usaha">${opsi.map((u) => tombol('usaha', u, u === usaha, esc(u === 'ikut' && o.ketIkut || USAHA[u]))).join('')}</div>
               ${beda ? `<p class="tiny muted">Pilihan tersimpan ${esc(USAHA[simpanan])}; model ini memakai ${esc(USAHA[usaha])}.</p>` : ''}`
@@ -9834,7 +10017,7 @@ window.PengaturanAI = (() => {
     let atur;
     try { atur = await api('ai/pengaturan'); } catch (e) { toast(e.message); return; }
     if (!jangkar.isConnected || menu) return;
-    apung(jangkar, 'Model dan reasoning', (box, ulang) => {
+    apung(jangkar, o.sederhana ? 'Pilih AI' : 'Model dan reasoning', (box, ulang) => {
       o.onUbah(atur);
       pilihan(box, { ...o, atur, onUkuran: ulang, onUbah: (a) => { o.onUbah(a); ulang(); } });
     }, o.onTutup);
