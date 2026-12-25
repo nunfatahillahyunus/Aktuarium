@@ -112,6 +112,10 @@ Laporan 23 halaman ini memuat gambaran aplikasi, panduan pemakaian, dan hasil uj
 
 **[Buka laporan (PDF, 4,4 MB)](docs/laporan-aktuarium.pdf)**
 
+## Peringatan Windows
+
+Aktuarium belum bertanda tangan digital, jadi Windows bisa menampilkan **Windows protected your PC** saat pertama kali dibuka. Bila berkasnya berasal dari repo ini atau langsung dari pengembang, klik **More info**, lalu **Run anyway**. Antivirus dan SmartScreen tidak perlu dimatikan.
+
 ## Data dan privasi
 
 - Riwayat jawaban, progres, dan obrolan disimpan di folder `data/` di laptop Anda. Tidak ada akun Aktuarium.
