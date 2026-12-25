@@ -3946,7 +3946,7 @@ const PV = (() => {
 
   // ------------------------------------------------------------------ AI: pilihan model, kuota, dan pemakaian contoh
   const US = ['rendah', 'sedang', 'tinggi', 'sangat', 'maks'], mdl = (id, nama, penyedia, usaha = US) => ({ dasar: id, nama_dasar: nama, penyedia, usaha, lama: false, sama: '', lencana: '', akun_nama: '', nama, jenis: penyedia === 'lokal' ? 'lokal' : 'cli', kendala: '', kendala_pendek: '', id });
-  const MODEL = [mdl('lokal', 'Model lokal (LM Studio)', 'lokal', ['ikut', 'rendah', 'sedang', 'tinggi']), mdl('claude:opus', 'Claude Opus', 'claude'), mdl('claude-sonnet', 'Claude Sonnet', 'claude'), mdl('claude-haiku', 'Claude Haiku', 'claude'), mdl('codex', 'GPT-6-Luna', 'openai'), mdl('gemini:gemini-helium', 'Gemini Helium', 'gemini', US.slice(0, 4))];
+  const MODEL = [mdl('lokal', 'Model lokal (LM Studio)', 'lokal', ['ikut', 'rendah', 'sedang', 'tinggi']), mdl('claude:opus', 'Claude Opus 5.6', 'claude'), mdl('claude-sonnet', 'Claude Sonnet 5.6', 'claude'), mdl('claude-haiku', 'Claude Haiku 5.5', 'claude'), mdl('codex', 'GPT-6-Luna', 'openai'), mdl('openai:gpt-6.1-terra', 'GPT-6.1-Terra', 'openai'), mdl('gemini:gemini-helium', 'Gemini Helium', 'gemini', US.slice(0, 4))];
   const tgs = (id, nama, ket, model, mentor) => ({ id, nama, ket, bawaan: { model }, ...(mentor ? { mentor: true } : {}), model, usaha: 'ikut', rujukan: true, riwayat: 12, batas_harian: 0, cadangan: mentor ? 'henti' : 'lokal' });
   const API0 = { url: '', model: '', ada_kunci: false, siap: false, kunci: '' };
   const ATUR = { tugas: [tgs('asisten_umum', 'Asisten: tanya umum', 'Pertanyaan di panel Asisten tanpa soal yang terbuka', 'claude-haiku'), tgs('asisten_soal', 'Asisten: bahas soal', 'Pertanyaan saat kartu soal atau kuis terbuka', 'claude-haiku'), tgs('mentor_ukur', 'Mentor: ukur', 'Pertanyaan pengukuran di awal sesi Belajar', 'claude-sonnet', 1), tgs('mentor_belajar', 'Mentor: belajar', 'Pengajaran langkah demi langkah sesudah Ukur', 'claude-sonnet', 1), tgs('mentor_latihan', 'Mentor: latihan', 'Soal dari arsip tanpa petunjuk topik', 'claude-sonnet', 1), tgs('ringkasan', 'Ringkasan sesi dan memori', 'Ringkasan pendek setelah sesi Mentor', 'claude-haiku', 1)],
@@ -9419,23 +9419,26 @@ window.PengaturanAI = (() => {
      (laporan/uji-cli); ketentuan paket dibaca dari situs resmi pada SARAN_TGL. pola dicocokkan dengan daftar model akun. */
   const SARAN_TGL = '25 Desember 2026';
   const SUMBER_PAKET = { claude: 'https://claude.com/pricing', openai: 'https://help.openai.com/en/articles/11369540', gemini: 'https://antigravity.google/docs/plans' };
-  const HELIUM = { pola: /gemini helium/i, nama: 'Gemini Helium', usaha: 'rendah' }, LUNA = { pola: /gpt-6-luna/i, nama: 'GPT-6-Luna', usaha: 'tinggi' };
+  const HELIUM = { pola: /gemini helium/i, nama: 'Gemini Helium', usaha: 'rendah' }, LUNA = { pola: /gpt-6-luna/i, nama: 'GPT-6-Luna', usaha: 'tinggi' },
+    TERRA = { pola: /gpt-6\.1[- ]terra/i, nama: 'GPT-6.1 Terra', usaha: 'sedang' };
   const SARAN = {
     gratis: [
       { cli: 'gemini', cap: 'Disarankan', isi: HELIUM, uji: 'Benar 37 dari 38 soal uji.', ket: 'Kuota gratisnya pulih tiap minggu.' },
       { cli: 'openai', isi: LUNA, uji: 'Benar 34 dari 38 soal uji.', ket: 'Hanya dengan reasoning Tinggi; pada Rendah dan Sedang, model ini benar 23 dari 38. Halaman bantuan OpenAI menyebut Codex ada di paket gratis, tetapi tabel harganya mencantumkan CLI hanya untuk paket berbayar. Coba masuk dulu untuk memastikan.' },
       { cli: 'claude', tidak: 'Claude Code tidak termasuk paket gratis. Perlu langganan Pro atau yang lebih tinggi.' }],
     bayar: [
-      { cli: 'claude', cap: 'Disarankan', isi: { pola: /sonnet/i, nama: 'Claude Sonnet', usaha: 'rendah' }, ringan: { pola: /haiku/i, nama: 'Claude Haiku', usaha: 'rendah' },
-        uji: 'Sonnet benar 38 dari 38 soal uji, Haiku 35 dari 38.', ket: 'Sonnet untuk Mentor. Haiku untuk Asisten dan Ringkasan, supaya kuota lebih awet.' },
+      { cli: 'claude', cap: 'Disarankan', isi: { pola: /sonnet/i, nama: 'Claude Sonnet 5.6', usaha: 'rendah' }, ringan: { pola: /haiku/i, nama: 'Claude Haiku 5.5', usaha: 'rendah' },
+        uji: 'Sonnet 5.6 benar 38 dari 38 soal uji, Haiku 5.5 benar 35 dari 38.', ket: 'Sonnet untuk Mentor. Haiku untuk Asisten dan Ringkasan, supaya kuota lebih awet.' },
       { cli: 'gemini', isi: HELIUM, uji: 'Benar 37 dari 38 soal uji.', ket: 'Google AI Pro ke atas memberi kuota lebih besar, yang pulih tiap 5 jam. Model lain di paket itu belum diuji di Aktuarium.' },
-      { cli: 'openai', isi: LUNA, uji: 'Benar 34 dari 38 soal uji.', ket: 'Paket Plus ke atas punya model yang lebih besar, tetapi belum diuji di Aktuarium.' }],
+      { cli: 'openai', isi: TERRA, uji: 'Tersedia di paket Plus ke atas.', ket: 'Belum diuji di Aktuarium, jadi belum ada angka benarnya.' }],
   };
   /** Model saran di daftar akun: yang terkini dan bisa dipakai didahulukan, akun utama lebih dulu. */
   const cariSaran = (atur, cli, x) => {
     const xs = atur.model.filter((m) => m.penyedia === cli && !m.sama && !m.lama && x.pola.test(m.nama_dasar || m.nama));
     return xs.find((m) => !m.kendala) || xs[0];
   };
+  /** Nama di daftar akun didahulukan bila memuat nomor versi, supaya sama dengan yang tampil di menu. */
+  const namaSaran = (m, x) => (/\d/.test(m?.nama_dasar || '') ? m.nama_dasar : x.nama);
   /** Mengapa saran belum bisa dipakai; bila modelnya tidak terdaftar, lihat dulu apakah CLI-nya sendiri bermasalah. */
   const alasan = (atur, cli, m, r) => {
     const xs = atur.model.filter((x) => x.penyedia === cli);
@@ -9452,7 +9455,7 @@ window.PengaturanAI = (() => {
     modal(`<div class="srn"><h2>Saran model</h2><p class="srn-k">Untuk CLI yang memakai akun langganan Anda. Pilih paket yang Anda punya.</p>
       <div class="srn-p" role="group" aria-label="Paket langganan"><button type="button" data-p="gratis">Gratis</button><button type="button" data-p="bayar">Berbayar</button></div>
       <div id="srnIsi"></div><p class="srn-h" id="srnHasil" role="status"></p>
-      <p class="srn-k">Angka berasal dari uji Aktuarium, 38 soal ujian per model. Ketentuan paket dicek ${SARAN_TGL} dan bisa berubah:
+      <p class="srn-k">Angka berasal dari uji Aktuarium, 38 soal ujian per model. Google tidak memberi nomor versi pada Gemini Helium. Ketentuan paket dicek ${SARAN_TGL} dan bisa berubah:
         ${Object.entries(SUMBER_PAKET).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${{ claude: 'Claude', openai: 'OpenAI', gemini: 'Google' }[k]}</a>`).join(', ')}.</p>
       <div class="srn-t"><button type="button" class="btn btn-text" data-close>Tutup</button></div></div>`, (bg, close) => {
       const gambar = () => {
@@ -9462,10 +9465,10 @@ window.PengaturanAI = (() => {
           const m = x.isi && cariSaran(a, x.cli, x.isi), r = x.ringan && cariSaran(a, x.cli, x.ringan), ada = m && (!x.ringan || r), kunci = `${paket}-${i}`;
           const aksi = x.tidak ? '' : dipakai === kunci ? '<b class="srn-ok">Dipakai</b>'
             : ada && !m.kendala && !r?.kendala ? `<button type="button" class="btn ${x.cap ? 'btn-primary' : 'btn-ghost'}" data-i="${i}">Pakai saran ini</button>`
-              : `<span class="srn-k">${esc(alasan(a, x.cli, m, r))}</span><button type="button" class="btn btn-ghost" data-pasang="${x.cli}">Cara memasang</button>`;
+              : `<span class="srn-k">${esc(alasan(a, x.cli, m, r))}</span>${a.model.some((y) => y.penyedia === x.cli && !y.kendala) ? '' : `<button type="button" class="btn btn-ghost" data-pasang="${x.cli}">Cara memasang</button>`}`;
           return `<li${x.tidak ? ' class="tidak"' : ''}><span class="srn-l" aria-hidden="true">${window.Asisten?.logo?.(x.cli) || ''}</span>
             <div><h3>${NAMA_CLI[x.cli]}${x.cap ? `<span class="srn-c">${x.cap}</span>` : ''}</h3>
-            ${x.tidak ? `<p>${x.tidak}</p>` : `<p><b>${x.isi.nama}</b>, reasoning ${USAHA[x.isi.usaha].replace(/ \(.*/, '')}${x.ringan ? `, dan <b>${x.ringan.nama}</b>, reasoning ${USAHA[x.ringan.usaha].replace(/ \(.*/, '')}` : ''}</p><p>${x.uji} ${x.ket}</p>`}</div>
+            ${x.tidak ? `<p>${x.tidak}</p>` : `<p><b>${esc(namaSaran(m, x.isi))}</b>, reasoning ${USAHA[x.isi.usaha].replace(/ \(.*/, '')}${x.ringan ? `, dan <b>${esc(namaSaran(r, x.ringan))}</b>, reasoning ${USAHA[x.ringan.usaha].replace(/ \(.*/, '')}` : ''}</p><p>${x.uji} ${x.ket}</p>`}</div>
             <div class="srn-a">${aksi}</div></li>`;
         }).join('')}</ul>`;
       };
