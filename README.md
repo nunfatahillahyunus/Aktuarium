@@ -110,7 +110,7 @@ Laporan 23 halaman ini memuat gambaran aplikasi, panduan pemakaian, dan hasil uj
   </tr>
 </table>
 
-**[Buka laporan (PDF, 3,8 MB)](docs/laporan-aktuarium.pdf)**
+**[Buka laporan (PDF, 4,4 MB)](docs/laporan-aktuarium.pdf)**
 
 ## Data dan privasi
 
