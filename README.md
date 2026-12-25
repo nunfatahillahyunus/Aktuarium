@@ -116,7 +116,7 @@ Laporan 23 halaman ini memuat gambaran aplikasi, panduan pemakaian, dan hasil uj
 
 - Riwayat jawaban, progres, dan obrolan disimpan di folder `data/` di laptop Anda. Tidak ada akun Aktuarium.
 - Saat Anda memakai AI dari Claude, OpenAI, Gemini, atau API, pertanyaan beserta soal atau materi yang dibahas dikirim ke layanan itu.
-- Aplikasi memeriksa kabar dan versi baru dari repo ini tanpa mengirim data belajar Anda. Pembaruan baru dipasang setelah Anda mengeklik **Perbarui sekarang**.
+- Aplikasi memeriksa notifikasi dan versi baru dari repo ini tanpa mengirim data belajar Anda. Pembaruan baru dipasang setelah Anda mengeklik **Perbarui sekarang**.
 
 ## Lisensi
 
