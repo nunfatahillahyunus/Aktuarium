@@ -12,6 +12,8 @@ Versi pertama.
 - Mentor AI dan Asisten, memakai akun, kunci API, atau model lokal milik Anda
 - Pilih AI untuk Asisten dan Mentor, dengan saran model untuk paket gratis dan berbayar
 - Impor soal dan kunci dari ZIP situs PAI, dengan perbaikan untuk PDF yang potongan atau kuncinya keliru
+- Tur singkat saat aplikasi pertama kali dibuka, bisa dilewati dan diulang
+- Tutorial Hubungkan AI yang memandu pemasangan dan login Claude Code, Gemini, atau Codex
 - Panduan di Beranda untuk memasukkan soal dan kunci dari situs PAI
 - Notifikasi ujian dan versi baru di bilah atas
 - Kirim masukan dan Laporkan soal ini, langsung dari aplikasi

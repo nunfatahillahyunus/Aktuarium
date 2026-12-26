@@ -573,7 +573,7 @@ body[data-hal="meja"]:has(.pg-beranda)::before { background: var(--butir), linea
   & .br-awal h3::before { content: counter(awal) '. '; }
   & .br-awal li p { color: var(--mut); font-size: 15px; margin: 6px 0 12px; }
   & .br-awal li p b { color: var(--tua); }
-  & .br-awal li a { margin-top: auto; padding: 3px 0; font-weight: 600; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  & .br-awal li :is(a, button) { margin-top: auto; border: 0; background: none; font: inherit; cursor: pointer; padding: 3px 0; font-weight: 600; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
   & .br-sdh { margin-left: 10px; font-size: 13.5px; font-weight: 600; letter-spacing: 0; color: var(--mut); }
   & .br-awal .sudah h3 { color: var(--mut); }
   & .br-kosong p { color: var(--mut); margin-top: 6px; max-width: 70ch; }
@@ -3313,6 +3313,7 @@ body.simulasi .mtr-kembali-baris { display: none; }   /* tidak ada jalan ke AI s
   & code { font: 13.5px/1.5 Consolas, ui-monospace, monospace; overflow-wrap: anywhere; }
 
   /* Pilih AI: dua kelompok, kotak besar dengan cabang tugasnya */
+  & .ai-tb { display: flex; flex-wrap: wrap; gap: 8px; }
   & .ai-atas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-bottom: 26px; color: var(--kertas-tm); }
   & .ai-klp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 48px; align-items: start; }
   & .ai-kl > p { margin: 2px 0 14px; font-size: 15px; color: var(--kertas-tm); }
@@ -3557,6 +3558,70 @@ details.pnd .pnd-isi { margin-top: 14px; }
 @container pnd (max-width: 700px) { .pnd-model li { grid-template-columns: minmax(0, 1fr); } }
 @container pnd (max-width: 700px) { .pnd-dua { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .pnd > summary::before { transition: none; } }
+
+/* tur.css */
+/* Tur pertama kali (tur.js) dan tutorial Hubungkan AI (hubung-ai.js) */
+.tur { position: fixed; inset: 0; z-index: 300; transition: opacity 200ms var(--ease-out); }
+.tur.tengah { display: grid; place-items: center; padding: 16px; background: rgba(6, 14, 32, .64); }
+@starting-style { .tur { opacity: 0; } }
+.tur.usai { opacity: 0; pointer-events: none; transition-duration: 140ms; }
+.tur-sorot { position: fixed; border-radius: 8px; box-shadow: 0 0 0 2px var(--tanda), 0 0 0 200vmax rgba(6, 14, 32, .64); pointer-events: none; }
+.tur-k { position: fixed; width: min(400px, calc(100vw - 24px)); padding: 20px 22px 16px; border-radius: var(--r-card); background: var(--lembar); color: var(--ink-95); --fk: light-dark(#19305c, #b4c8f4);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .2), 0 24px 60px rgba(0, 0, 0, .34); outline: none;
+  & h2 { margin: 0; font: 400 24px/1.25 var(--serif); }
+  & p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.55; }
+  & .tur-n { margin: 0 0 4px; font-size: 14px; color: light-dark(#55534b, #b3bdd0); }
+}
+.tur.tengah .tur-k { position: static; width: min(480px, 100%); padding: 26px 28px 20px; }
+.tur-t { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 18px; & > span { flex: 1; } & .btn-text { margin-left: -10px; } }
+
+body:has(.hub) .ai-fab { visibility: hidden; }
+.modal:has(> .hub) { width: min(700px, 100%); outline: none; }
+.hub { color: var(--ink-95);
+  & h2 { margin: 0; font: 400 26px/1.2 var(--serif); }
+  & h3 { margin: 0; font: 600 18px/1.4 var(--font); }
+  & ol, & ul { list-style: none; margin: 0; padding: 0; }
+  & .hub-l { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 16px 0 22px; }
+  & .hub-l button { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 8px 0 0; border: 0; border-top: 3px solid light-dark(#dcd8cc, #35435f); background: none; color: light-dark(#55534b, #b3bdd0); font: 600 14.5px/1.35 var(--font); text-align: left; cursor: pointer; }
+  & .hub-l button:disabled { cursor: default; }
+  & .hub-l i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1.25px light-dark(#8d897c, #6f7e9c); font: 600 13px/1 var(--font); }
+  & .hub-l [aria-current] { border-top-color: var(--accent); color: var(--ink-95); }
+  & .hub-l [aria-current] i { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  & .hub-l .beres { border-top-color: var(--good); }
+  & .hub-l .beres i { font-size: 0; color: var(--good); box-shadow: inset 0 0 0 1.25px var(--good); &::after { content: '✓'; font-size: 14px; } }
+  & .hub-i { min-height: 300px; }
+  & .hub-p { margin: 0; font-size: 15px; line-height: 1.55; max-width: 68ch; }
+  & .hub-c { display: grid; gap: 10px; margin: 16px 0; }
+  & .hub-c button { width: 100%; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 16px; border: 0; border-radius: 6px; background: light-dark(#f4f1e8, #222e49); box-shadow: inset 0 0 0 1px light-dark(#cfcab9, #3a4968); color: inherit; font: 15px/1.5 var(--font); text-align: left; cursor: pointer; transition: background-color .15s ease-out; }
+  & .hub-c [aria-pressed="true"] { background: var(--accent-tint); box-shadow: inset 0 0 0 2px var(--accent); }
+  @media (hover: hover) and (pointer: fine) { & .hub-c button:hover { background: var(--accent-tint); } }
+  & .hub-c b { font-size: 16px; }
+  & .hub-c em { display: inline-block; white-space: nowrap; margin-left: 10px; padding: 1px 8px; border-radius: 3px; background: var(--tanda); color: var(--tanda-ink); font: 600 13px/1.5 var(--font); }
+  & .hub-pk { display: block; }
+  & .hub-lg :is(svg, img) { width: 32px; height: 32px; display: block; }
+  & .hub-s { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 14.5px; color: light-dark(#55534b, #b3bdd0);
+    &::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: light-dark(#8d897c, #8391ad); }
+    &.ok { color: var(--good); font-weight: 600; &::before { background: var(--good); } }
+    &.tunggu::before { animation: hub-denyut 1.4s ease-in-out infinite; } }
+  & p.hub-s { margin-top: 18px; font-size: 15px; overflow-wrap: anywhere; }
+  & .hub-o { display: grid; gap: 14px; margin-top: 14px; counter-reset: hub; font-size: 15px; line-height: 1.55; }
+  & .hub-o li { position: relative; padding-left: 28px; counter-increment: hub; &::before { content: counter(hub) '.'; position: absolute; left: 0; font-weight: 600; } }
+  & .hub-k { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 12px 12px 12px 16px; border-radius: 6px; background: #0c1424; color: #e8edf8; font: 14px/1.5 Consolas, ui-monospace, monospace; }
+  & .hub-k > span { color: #9fb0d0; } & .hub-k code { flex: 1; min-width: 0; font: inherit; overflow-wrap: anywhere; }
+  & .hub-k button { flex: none; min-width: 84px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 5px; background: #e8edf8; color: #14233f; font: 600 14px/1.35 var(--font); cursor: pointer; }
+  & .hub-b { margin-top: 12px; font-size: 14.5px; line-height: 1.55; & summary { min-height: 26px; cursor: pointer; } & p { margin: 4px 0 0; } }
+  & .hub-ln { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  & .hub-a { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  & .hub-m { margin: 12px 0; border-top: 1px solid light-dark(#dcd8cc, #303d5a); }
+  & .hub-m li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid light-dark(#dcd8cc, #303d5a); font-size: 15px; & b { font-size: 16px; } }
+  & .hub-g { margin: 12px 0 0; font-size: 15px; color: var(--bad); &:empty { display: none; } }
+  & .hub-t { display: flex; align-items: center; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid light-dark(#dcd8cc, #303d5a); & > span { flex: 1; } & .btn-text { margin-left: -10px; } }
+  @media (max-width: 600px) { & .hub-l button { flex-direction: column; align-items: flex-start; gap: 4px; } & .hub-k { flex-wrap: wrap; } & .hub-k code { flex-basis: calc(100% - 50px); } & .hub-t { gap: 6px; } & .hub-t .btn { padding: 0 10px; } }
+}
+@keyframes hub-denyut { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .hub .hub-s.tunggu::before { animation: none; } }
+/* pembuka tutorial di panduan */
+.pnd-mulai { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; & p { flex: 1 1 320px; } }
 
 #pv { position: relative; z-index: 90; flex: none; background: #060c1a; color: #fff; font: 14.5px/1.35 var(--font); border-bottom: 1px solid rgba(255,255,255,.14); }
 #pv p { margin: 0; }
@@ -5790,7 +5855,7 @@ const kuisCfg = (code) => ls.get('kuis_cfg_' + code) || { n: 10, topic: '', only
       <p class="br-d">Aktuarium tidak membawa soal ujian. Anda mengunduhnya sendiri dari situs PAI, sekali saja. Materi dan graf pengetahuan bisa langsung dipakai tanpa langkah ini.</p>
       <ol>${langkah(soal && kunci, 'Unduh dari situs PAI', 'Pilih <b>ASAI</b>, lalu unduh ZIP dari tab <b>Soal</b> dan tab <b>Kunci Jawaban</b>.', '<a href="https://newweb.aktuaris.or.id/ujian/soal-dan-kunci-jawaban" target="_blank" rel="noopener">Buka situs PAI</a>')}
       ${langkah(soal && kunci, 'Masukkan ke Aktuarium', soal ? '<b>Soalnya sudah ada, kuncinya belum.</b> Impor ZIP kunci supaya jawaban Anda bisa dinilai.' : kunci ? '<b>Kuncinya sudah ada, soalnya belum.</b> Impor ZIP soal supaya kuis dan ujian bisa dibuka.' : 'Seret semua ZIP ke halaman Impor tanpa diekstrak, periksa daftarnya, lalu simpan.', '<a href="#/kelola/impor">Buka halaman Impor</a>')}
-      ${langkah(false, 'Hubungkan AI, bila mau', 'Mentor AI dan Asisten butuh akun, kunci API, atau model di laptop Anda. Kuis dan ujian berjalan tanpa AI.', '<a href="#/kelola/ai">Buka Pengaturan AI</a>', 'brAwalAi')}</ol></section>`;
+      ${langkah(false, 'Hubungkan AI, bila mau', 'Mentor AI dan Asisten butuh akun, kunci API, atau model di laptop Anda. Kuis dan ujian berjalan tanpa AI.', '<button type="button" data-hubung>Hubungkan AI</button>', 'brAwalAi')}</ol></section>`;
   }
   /** Langkah AI ditandai selesai bila ada satu saja yang siap dipakai; diperiksa di belakang karena bisa butuh beberapa detik. */
   async function awalAi(akar) {
@@ -6197,7 +6262,7 @@ const kuisCfg = (code) => ls.get('kuis_cfg_' + code) || { n: 10, topic: '', only
       <div class="br-kid"><p class="br-kmr">${$('.brand-mark')?.outerHTML || ''}Aktuarium</p>
         <p>Belajar, berlatih, dan simulasi untuk tujuh ujian profesi aktuaris, dari CF1 sampai TA3.</p>
         <p>Riwayat belajar tersimpan di komputer Anda. Percakapan dengan AI dikirim ke penyedia model hanya bila Anda memakai CLI atau API.</p>
-        <p class="br-kat"><a href="#/tentang">About me</a><button type="button" data-masukan>Kirim masukan</button></p></div>
+        <p class="br-kat"><a href="#/tentang">About me</a><button type="button" data-masukan>Kirim masukan</button><button type="button" data-tur>Lihat tur</button></p></div>
       <nav class="br-kn" aria-label="Tautan kaki halaman">${KAKI().map(([j, t]) => `<div><h2>${j}</h2><ul>${t.map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul></div>`).join('')}</nav></div>
       <div class="br-khk"><p>Perangkat lunak bebas berlisensi AGPL-3.0, bukan produk resmi Persatuan Aktuaris Indonesia.</p><p>Soal, buku, dan logo layanan AI adalah milik pemiliknya masing-masing.</p></div></div></footer>`;
 
@@ -6307,6 +6372,7 @@ const kuisCfg = (code) => ls.get('kuis_cfg_' + code) || { n: 10, topic: '', only
     pasangRak(akar, R, L, hidup);
     pasangGulir(akar);
     awalAi(akar);
+    Tur.awal(P.sessions, hidup);
     const muat3d = () => hidup() && PV.modul('three').catch(() => {});   // dipakai rak di bawah dan halaman Mata Ujian; dibaca selagi menganggur
     setTimeout(() => window.requestIdleCallback ? requestIdleCallback(muat3d) : muat3d(), 1200);
 
@@ -9135,6 +9201,11 @@ window.PanduanAI = (() => {
     if (/belum diuji/i.test(k)) return { kelas: 'warn', teks: 'Belum diuji', ket: k };
     return { kelas: '', teks: 'Belum terpasang', ket: k };
   }
+  /** Salin ke papan klip; di dalam dialog, kolom cadangannya ditaruh di dialog itu supaya fokusnya tidak lepas. */
+  async function salin(teks) {
+    try { await navigator.clipboard.writeText(teks); }
+    catch { const f = document.activeElement, t = document.createElement('textarea'); t.value = teks; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); f?.focus?.(); }
+  }
   const adaYangSiap = (atur) => ['claude', 'openai', 'gemini', 'api'].some((id) => statusSumber(atur, id).kelas === 'ok');
 
   const kode = (teks) => `<div class="pnd-kode"><code>${esc(teks)}</code><button type="button" class="pnd-salin" data-salin="${esc(teks)}" aria-label="Salin perintah">${IKON_SALIN}<span>Salin</span></button></div>`;
@@ -9288,7 +9359,8 @@ Bila ada galat atau laptop terasa sangat lambat, jelaskan penyebabnya dan cara m
       ${tetap ? `<div class="pnd-atas">${ringkas}</div>` : `<summary><span class="pnd-judul"><b>Panduan memasang AI</b><span class="tiny muted">CLI langganan, API berbayar, atau model lokal</span></span>
         ${ringkas}</summary>`}
       <div class="pnd-isi">
-        <p class="tiny muted m-0">Mentor AI memakai CLI (Claude Code, Codex, atau Gemini) atau API. Asisten juga bisa memakai <b>Model lokal</b> yang berjalan di laptop Anda. Cukup pasang <b>satu</b> sumber; yang paling teruji untuk Mentor adalah Claude Code (Sonnet).</p>
+        ${ME.hp ? '' : `<div class="pnd-mulai"><p class="tiny muted m-0">Baru pertama kali? Tutorial ini memandu Anda memasang CLI dan login, dan memeriksa tiap langkahnya.</p><button type="button" class="btn btn-primary" data-hubung>Mulai tutorial</button></div>`}
+        <p class="tiny muted m-0 mt-12">Mentor AI memakai CLI (Claude Code, Codex, atau Gemini) atau API. Asisten juga bisa memakai <b>Model lokal</b> yang berjalan di laptop Anda. Cukup pasang <b>satu</b> sumber; yang paling teruji untuk Mentor adalah Claude Code (Sonnet).</p>
         <div class="row mt-12"><div class="seg" role="tablist" aria-label="Sumber AI">${sumber.map((s) => `<button type="button" role="tab" id="pndT-${s.id}" data-tab="${s.id}" aria-controls="pndP-${s.id}"
             aria-selected="${s.id === tabKini}" class="${s.id === tabKini ? 'on' : ''}">${esc(s.nama)}</button>`).join('')}</div>
           <span class="fill"></span><button type="button" class="btn btn-ghost" id="pndPeriksa">Periksa lagi</button></div>
@@ -9320,8 +9392,7 @@ Bila ada galat atau laptop terasa sangat lambat, jelaskan penyebabnya dan cara m
       const b = e.target.closest('.pnd-salin');
       if (!b) return;
       const teks = b.dataset.salin ?? $('.pnd-prompt', $('#' + b.dataset.salinDari))?.value ?? '';
-      try { await navigator.clipboard.writeText(teks); }
-      catch { const t = document.createElement('textarea'); t.value = teks; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+      await salin(teks);
       const sp = $('span', b), lama = sp.textContent;
       sp.textContent = 'Tersalin'; b.classList.add('tersalin');
       setTimeout(() => { sp.textContent = lama; b.classList.remove('tersalin'); }, 1500);
@@ -9356,6 +9427,13 @@ Bila ada galat atau laptop terasa sangat lambat, jelaskan penyebabnya dan cara m
       });
     }
     pasangApi();
+    // terpasang belum tentu sudah login: status login dibaca di belakang, lalu label "Siap" dibetulkan
+    api('ai/akun').catch(() => null).then((r) => {
+      for (const c of r?.cli || []) {
+        const b = $(`[data-st="${c.id}"]`, root);
+        if (b?.classList.contains('ok') && c.akun.every((a) => a.status === 'belum')) { b.className = 'pnd-st'; b.textContent = `${c.nama.split(' ')[0]}: Belum login`; b.title = `${c.nama}: Belum login`; }
+      }
+    });
     // spesifikasi laptop: panel digambar ulang hanya bila datanya berubah. Dari HP atau EXE lama (belum ada alamatnya): saran umum
     api('spek').catch(() => null).then((r) => {
       const beda = JSON.stringify(r) !== JSON.stringify(spek);
@@ -9372,7 +9450,7 @@ Bila ada galat atau laptop terasa sangat lambat, jelaskan penyebabnya dan cara m
     });
   }
 
-  return { kartu, pasang, adaYangSiap };
+  return { CLI, kartu, pasang, adaYangSiap, salin, pilihTab: (id) => { tabKini = id; } };
 })();
 
 </script>
@@ -9446,11 +9524,33 @@ window.PengaturanAI = (() => {
     return k === 'CLI tidak ada' ? 'Belum terpasang' : k || 'Model ini belum ada di daftar akun Anda';
   };
   /** Tab awal: Claude yang siap atau paket Codex berbayar berarti pengguna berlangganan. */
-  let paketCodex = '';
+  let paketCodex = '', keBagian = '';
   const paketAwal = (atur) => (atur.model.some((m) => m.penyedia === 'claude' && !m.kendala) || (paketCodex && !/free|go/i.test(paketCodex)) ? 'bayar' : 'gratis');
 
+  /** Isi permintaan ai/pengaturan untuk satu saran: model utama untuk Mentor, model ringan (bila ada) untuk Asisten dan Ringkasan. */
+  const tugasSaran = (atur, x, m, r) => Object.fromEntries(atur.tugas.map((t) => {
+    const ringan = !t.mentor || t.id === 'ringkasan';
+    return [t.id, { model: (ringan ? r : m).id, usaha: (ringan && x.ringan || x.isi).usaha }];
+  }));
+  /** Saran untuk satu CLI yang bisa dipakai akun ini sekarang (berbayar didahulukan), atau null. Untuk tutorial Hubungkan AI. */
+  function saranCli(atur, cli) {
+    for (const x of [...SARAN.bayar, ...SARAN.gratis]) {
+      if (x.cli !== cli || !x.isi) continue;
+      const m = cariSaran(atur, cli, x.isi), r = x.ringan ? cariSaran(atur, cli, x.ringan) : m;
+      if (!m || !r || m.kendala || r.kendala) continue;
+      return { tugas: tugasSaran(atur, x, m, r), isi: x.ringan ? [{ nama: namaSaran(m, x.isi), usaha: x.isi.usaha, untuk: 'Untuk Mentor' }, { nama: namaSaran(r, x.ringan), usaha: x.ringan.usaha, untuk: 'Untuk Asisten dan Ringkasan' }]
+        : [{ nama: namaSaran(m, x.isi), usaha: x.isi.usaha, untuk: 'Untuk Asisten dan Mentor' }] };
+    }
+    return null;
+  }
+  /** Buka tab Panduan memasang di sumber tertentu, dari halaman mana pun. */
+  function keRincian(id) {
+    PanduanAI.pilihTab(id); keBagian = 'pasang';
+    if (location.hash === '#/kelola/ai') page(); else location.hash = '#/kelola/ai';
+  }
+
   /** Dialog Saran model: pilih paket, lalu satu tombol memasang saran untuk semua tugas (bisa diurungkan). */
-  function saranModel(kini, terima, kePanduan) {
+  function saranModel(kini, terima) {
     let paket = paketAwal(kini()), lama = null, dipakai = '', sibuk = false;
     modal(`<div class="srn"><h2>Saran model</h2><p class="srn-k">Untuk CLI yang memakai akun langganan Anda. Pilih paket yang Anda punya.</p>
       <div class="srn-p" role="group" aria-label="Paket langganan"><button type="button" data-p="gratis">Gratis</button><button type="button" data-p="bayar">Berbayar</button></div>
@@ -9484,15 +9584,12 @@ window.PengaturanAI = (() => {
       $('.srn', bg).onclick = (e) => {
         const b = e.target.closest('button'); if (!b) return;
         if (b.dataset.p) { paket = b.dataset.p; gambar(); }
-        else if ('pasang' in b.dataset) { close(); kePanduan(b.dataset.pasang); }
+        else if ('pasang' in b.dataset) { close(); HubungAI.buka(b.dataset.pasang); }
         else if (b.id === 'srnUrung') kirim(lama, 'Dikembalikan ke pilihan sebelumnya.', '');
         else if (b.dataset.i) {
           const a = kini(), x = SARAN[paket][+b.dataset.i], m = cariSaran(a, x.cli, x.isi), r = x.ringan ? cariSaran(a, x.cli, x.ringan) : m;
           if (!dipakai) lama = Object.fromEntries(a.tugas.map((t) => [t.id, { model: t.model, usaha: t.usaha }]));
-          kirim(Object.fromEntries(a.tugas.map((t) => {
-            const ringan = !t.mentor || t.id === 'ringkasan';
-            return [t.id, { model: (ringan ? r : m).id, usaha: (ringan && x.ringan || x.isi).usaha }];
-          })), `${NAMA_CLI[x.cli]} sekarang dipakai untuk Asisten dan Mentor.`, `${paket}-${b.dataset.i}`);
+          kirim(tugasSaran(a, x, m, r), `${NAMA_CLI[x.cli]} sekarang dipakai untuk Asisten dan Mentor.`, `${paket}-${b.dataset.i}`);
         }
       };
       gambar();
@@ -9503,6 +9600,7 @@ window.PengaturanAI = (() => {
     const masih = penanda();
     // datang dari halaman lain: mulai dari Pilih AI; digambar ulang di tempat: tetap di bagiannya
     if (!$('.pg-ai', app)) { bagian = 'model'; lanjutBuka = false; }
+    if (keBagian) { bagian = keBagian; keBagian = ''; }
     let atur, pakai;
     try { [atur, pakai] = await Promise.all([api('ai/pengaturan'), api('ai/pemakaian?hari=' + hari)]); }
     catch (e) { if (masih()) app.innerHTML = klMap('ai', klKepala('Pengaturan AI') + `<p class="kl-ksg kl-bad">${esc(e.message)}</p>`, { kelas: 'pg-ai' }); return; }
@@ -9515,7 +9613,7 @@ window.PengaturanAI = (() => {
       <div data-sek="model">
         ${bisaUbah ? '' : '<p class="kl-ket ai-hp">Pengaturan ini hanya bisa diubah dari laptop.</p>'}
         <div class="ai-atas"><p>Klik kotak besar untuk mengganti AI satu kelompok, atau kotak kecil untuk satu tugas saja.</p>
-          ${bisaUbah ? '<button type="button" class="btn btn-ghost" id="paiSaran">Saran model</button>' : ''}</div>
+          ${bisaUbah ? '<div class="ai-tb"><button type="button" class="btn btn-ghost" data-hubung>Hubungkan AI</button><button type="button" class="btn btn-ghost" id="paiSaran">Saran model</button></div>' : ''}</div>
         <div class="ai-klp" id="paiKelompok"></div>
         <details class="ai-lanjut" id="paiLanjut"${lanjutBuka ? ' open' : ''}><summary>Pengaturan lanjutan</summary>
         <span class="kl-ket ai-simpan" id="paiSimpan" role="status"></span>
@@ -9625,7 +9723,7 @@ window.PengaturanAI = (() => {
     const terima = (a) => { atur = a; isiKelompok(); segarBaris(); Asisten?.segarkanStatus?.(); };
     isiKelompok();
     box.onclick = (e) => { const b = e.target.closest('button[data-ids]'); if (b) melayang(b, { ids: b.dataset.ids.split(','), model: true, sederhana: true, onUbah: terima }); };
-    $('#paiSaran')?.addEventListener('click', () => saranModel(() => atur, terima, (cli) => { tampil('pasang'); const t = $(`#pndT-${cli}`); t?.click(); t?.focus(); }));
+    $('#paiSaran')?.addEventListener('click', () => saranModel(() => atur, terima));
 
     let antre = Promise.resolve();
     const simpan = (body) => {
@@ -10125,7 +10223,275 @@ window.PengaturanAI = (() => {
     return { gambar, segarkan };
   }
 
-  return { page, pilihan, melayang, sisaKuota, tutupMenu, usahaBerlaku, susun, berjudul, bernomor, isiBaris, judulBaris, pintasan };
+  return { page, saranCli, keRincian, pilihan, melayang, sisaKuota, tutupMenu, usahaBerlaku, susun, berjudul, bernomor, isiBaris, judulBaris, pintasan };
+})();
+
+</script>
+<script>
+/* Aktuarium — tutorial menghubungkan CLI AI: pilih penyedia, pasang, login, lalu pakai model yang disarankan.
+   Statusnya dibaca dari ai/akun selama dialog terbuka, jadi tiap langkah tercentang sendiri. Aplikasi tidak pernah
+   menjalankan pemasang: perintahnya disalin dan dijalankan pengguna. Perintah dan syarat paket diambil dari panduan-ai.js,
+   saran model dari pengaturan-ai.js. Dibuka lewat [data-hubung] (nilainya boleh id CLI). */
+'use strict';
+window.HubungAI = (() => {
+  const CLI = {
+    claude: { cap: 'Paling teruji', paket: 'Perlu langganan Claude Pro atau yang lebih tinggi.', login: 'Browser membuka halaman Claude. Masuk dengan akun langganan Anda, lalu setujui aksesnya.' },
+    gemini: { cap: 'Bisa gratis', paket: 'Cukup akun Google. Paket gratis bisa dipakai.', login: 'Bila ditanya cara masuk, pilih <b>Continue with Google</b>. Browser terbuka; pilih akun Google Anda, lalu setujui aksesnya.' },
+    openai: { cap: '', paket: 'Perlu ChatGPT Plus atau yang lebih tinggi. Untuk paket gratis, keterangan OpenAI belum jelas.', login: 'Browser membuka halaman ChatGPT. Masuk dengan akun Anda, lalu setujui aksesnya.' },
+  };
+  const LANGKAH = ['Pilih AI', 'Pasang', 'Login', 'Pakai'];
+  const USAHA = { rendah: 'Rendah', sedang: 'Sedang', tinggi: 'Tinggi' };
+  function buka(cliAwal = '') {
+    if ($('.modal-bg:not(.closing) .hub')) return;
+    if (ME.hp) { toast('AI hanya bisa dihubungkan dari laptop.'); return; }
+    let cli = CLI[cliAwal] ? cliAwal : '', i = cli ? 1 : 0, d = null, atur = null, galat = '', sibuk = false, lama = null, selesai = false, jam = 0, sidik = '', bacaAtur = 0;
+    const kini = () => d?.cli.find((c) => c.id === cli);
+    /** Akun yang paling jauh kemajuannya: akun utama, kecuali hanya akun tambahan yang sudah login. */
+    const akunDari = (c) => c && (c.akun.find((a) => a.status === 'siap') || c.akun[0]);
+    const st = (c) => (!c ? '' : !c.ada ? 'tak_ada' : akunDari(c).status);
+    const siap = () => st(kini()) === 'siap';
+    const nama = (id) => PanduanAI.CLI.find((s) => s.id === id).nama;
+
+    modal(`<div class="hub"><h2>Hubungkan AI</h2><ol class="hub-l">${LANGKAH.map((t, k) => `<li><button type="button" data-ke="${k}"><i>${k + 1}</i><span>${t}</span></button></li>`).join('')}</ol>
+      <div class="hub-i"></div><p class="hub-g" role="alert"></p><div class="hub-t"></div></div>`, (bg, close) => {
+      const isi = $('.hub-i', bg), kaki = $('.hub-t', bg);
+      const jalan = () => bg.isConnected && !bg.classList.contains('closing');
+
+      const status = (kelas, teks) => `<p class="hub-s ${kelas}" role="status">${teks}</p>`;
+      const kode = (k) => `<div class="hub-k"><span aria-hidden="true">PS&gt;</span><code>${esc(k)}</code><button type="button" data-salin="${esc(k)}">Salin</button></div>`;
+
+      function layar() {
+        const c = kini(), s = st(c);
+        if (i === 0) {
+          const TANDA = { siap: ['ok', 'Sudah terhubung'], belum: ['', 'Terpasang, belum login'], tak_ada: ['', 'Belum terpasang'], memeriksa: ['', 'Memeriksa…'], tak_terbaca: ['', 'Terpasang, status login tidak terbaca'] };
+          return `<p class="hub-p">Aktuarium memakai CLI, yaitu program resmi kecil dari penyedia AI, supaya jawaban memakai kuota akun Anda sendiri. Pilih satu yang akunnya Anda punya.</p>
+            <ul class="hub-c">${Object.entries(CLI).map(([id, x]) => { const t = d ? TANDA[st(d.cli.find((y) => y.id === id))] || TANDA.tak_terbaca : TANDA.memeriksa;
+              return `<li><button type="button" data-cli="${id}" aria-pressed="${id === cli}"><span class="hub-lg" aria-hidden="true">${window.Asisten?.logo?.(id) || ''}</span>
+                <span><b>${nama(id)}</b>${x.cap ? `<em>${x.cap}</em>` : ''}<span class="hub-pk">${x.paket}</span><span class="hub-s ${t[0]}">${t[1]}</span></span></button></li>`; }).join('')}</ul>
+            <p class="hub-p">Tidak punya ketiganya? <button type="button" class="hub-ln" data-rinci="api">Pakai kunci API</button> atau <button type="button" class="hub-ln" data-rinci="lokal">model di laptop ini</button>.</p>`;
+        }
+        const x = CLI[cli], cmd = PanduanAI.CLI.find((y) => y.id === cli).langkah.find((l) => /^(irm|powershell) /.test(l[1] || ''))[1];
+        if (i === 1) return `<h3>Pasang ${nama(cli)}</h3>
+          <ol class="hub-o"><li>Tekan tombol <b>Start</b>, ketik <b>PowerShell</b>, lalu Enter. Jendela berisi teks akan terbuka.</li>
+            <li>Salin perintah ini, klik kanan di jendela PowerShell untuk menempelkannya, lalu Enter.${kode(cmd)}</li>
+            <li>Tunggu sampai pemasangannya selesai. Halaman ini mendeteksinya sendiri.</li></ol>
+          ${!d ? status('', 'Memeriksa…') : c.ada ? status('ok', `${nama(cli)} sudah terpasang.`) : status('tunggu', `Menunggu ${nama(cli)} terpasang…`)}
+          ${d && !c.ada ? `<details class="hub-b"><summary>Sudah dipasang tetapi belum terdeteksi?</summary><p>Tutup Aktuarium, buka lagi, lalu lanjutkan tutorial ini dari Kelola › Pengaturan AI. Bila perintahnya gagal, <button type="button" class="hub-ln" data-rinci="${cli}">buka panduan lengkap</button>; di sana ada prompt untuk meminta bantuan chatbot.</p></details>` : ''}`;
+        if (i === 2) {
+          const a = akunDari(c), buka = a?.login_terbuka;
+          return `<h3>Login ke ${nama(cli)}</h3>
+          <ol class="hub-o"><li>Tekan <b>Buka jendela login</b>. Jendela hitam terbuka; biarkan sampai loginnya selesai.</li>
+            <li>${x.login}</li><li>Kembali ke sini. Statusnya berubah sendiri.</li></ol>
+          ${!c?.ada ? status('', `${nama(cli)} belum terpasang. Selesaikan langkah 2 dulu.`)
+            : s === 'siap' ? status('ok', `Login berhasil${a.email ? ` sebagai ${esc(a.email)}` : ''}.`)
+            : buka ? status('tunggu', 'Menunggu Anda menyelesaikan login…')
+            : s === 'memeriksa' ? status('tunggu', 'Memeriksa status login…')
+            : s === 'tak_terbaca' ? status('', 'Status login tidak terbaca. Bila Anda sudah login, lanjutkan saja.') : status('', 'Belum login.')}
+          ${c?.ada && s !== 'siap' ? `<div class="hub-a"><button type="button" class="btn btn-ghost" data-a="login" ${buka || sibuk || !d.bisa_ubah ? 'disabled' : ''}>${buka ? 'Jendela login terbuka' : 'Buka jendela login'}</button><button type="button" class="btn btn-text" data-a="periksa" ${sibuk ? 'disabled' : ''}>Periksa lagi</button></div>` : ''}`;
+        }
+        if (selesai) return `<h3>AI sudah terhubung</h3><p class="hub-p">${esc(selesai)} sekarang dipakai untuk Asisten dan Mentor. Anda bisa menggantinya kapan saja di Kelola › Pengaturan AI.</p>
+          <div class="hub-a"><a class="btn btn-ghost" href="#/mentor" data-a="tutup">Buka Mentor AI</a><button type="button" class="btn btn-text" data-a="urung">Urungkan</button></div>`;
+        const sr = atur && PengaturanAI.saranCli(atur, cli);
+        const membaca = akunDari(c)?.model?.membaca;
+        return `<h3>Pakai ${nama(cli)}</h3>${!siap() && s !== 'tak_terbaca' ? status('', `${nama(cli)} belum terhubung. Selesaikan langkah sebelumnya dulu.`)
+          : sr ? `<p class="hub-p">Model yang disarankan untuk akun ini:</p>
+            <ul class="hub-m">${sr.isi.map((m) => `<li><b>${esc(m.nama)}</b><span>${m.untuk}, reasoning ${USAHA[m.usaha]}</span></li>`).join('')}</ul>
+            <p class="hub-p">Tombol di bawah memasang model ini untuk semua tugas Asisten dan Mentor.</p>`
+          : !atur || membaca ? status('tunggu', 'Membaca daftar model akun Anda…')
+          : status('', 'Model yang disarankan belum ada di daftar akun ini. Tekan Selesai, lalu pilih sendiri modelnya di Kelola › Pengaturan AI.')}`;
+      }
+
+      function tombol() {
+        const c = kini(), s = st(c), sr = i === 3 && atur && PengaturanAI.saranCli(atur, cli);
+        const bisa = i === 0 ? !!cli : i === 1 ? !!c?.ada : i === 2 ? s === 'siap' || s === 'tak_terbaca' : true;
+        const maju = i < 3 ? `<button type="button" class="btn btn-primary" data-a="lanjut" ${bisa ? '' : 'disabled'}>Lanjut</button>`
+          : selesai || !sr || (s !== 'siap' && s !== 'tak_terbaca') ? '<button type="button" class="btn btn-primary" data-a="tutup">Selesai</button>'
+          : `<button type="button" class="btn btn-primary" data-a="pakai" ${sibuk ? 'disabled' : ''}>Pakai model ini</button>`;
+        return `${selesai ? '' : '<button type="button" class="btn btn-text" data-a="tutup">Nanti saja</button>'}<span></span>${i && !selesai ? '<button type="button" class="btn btn-ghost" data-a="kembali">Kembali</button>' : ''}${maju}`;
+      }
+
+      /** Digambar ulang hanya bila ada yang berubah, supaya fokus, pilihan teks, dan rincian yang dibuka tidak hilang. */
+      function gambar(pindah = false) {
+        if (!jalan()) return;
+        const a = layar(), b = tombol(), baru = a + b + i + galat;
+        if (baru === sidik && !pindah) return;
+        sidik = baru;
+        const f = bg.contains(document.activeElement) ? document.activeElement : null, kunci = f && ['a', 'cli', 'ke', 'salin', 'rinci'].map((k) => f.dataset?.[k] != null && `[data-${k}="${CSS.escape(f.dataset[k])}"]`).find(Boolean);
+        const buka = !pindah && $('.hub-b', isi)?.open;
+        isi.innerHTML = a; kaki.innerHTML = b; $('.hub-g', bg).textContent = galat;
+        if (buka && $('.hub-b', isi)) $('.hub-b', isi).open = true;
+        const c = kini(), beres = [!!cli, !!c?.ada, siap(), !!selesai];
+        $$('.hub-l button', bg).forEach((x, k) => {
+          x.toggleAttribute('aria-current', k === i); if (k === i) x.setAttribute('aria-current', 'step');
+          x.classList.toggle('beres', beres[k] && k !== i); x.disabled = (k > 0 && !cli) || (!!selesai && k < 3);
+        });
+        if (pindah && !matchMedia('(prefers-reduced-motion: reduce)').matches) isi.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
+        if (f && !f.isConnected) ((kunci && $$(kunci, bg).find((x) => !x.disabled)) || $('.btn-primary:not(:disabled)', kaki) || bg.firstElementChild).focus({ preventScroll: true });
+      }
+      const ke = (k) => { i = k; galat = ''; gambar(true); if (i === 3) { bacaAtur = 0; periksa(); } };
+
+      async function periksa(segar = false) {
+        clearTimeout(jam);
+        if (!jalan()) return;
+        if (!document.hidden || !d) {
+          try {
+            d = await api('ai/akun' + (segar ? '?segar=1' : ''));
+            // daftar model baru lengkap sesudah login; server menyimpan status terpasang 60 detik, jadi dibaca berkala
+            if (i === 3 && !selesai && Date.now() - bacaAtur > 3000) { atur = await api('ai/pengaturan'); bacaAtur = Date.now(); }
+          } catch (e) { if (!d) galat = e.message; }
+        }
+        gambar();
+        clearTimeout(jam); jam = setTimeout(periksa, 1500);
+      }
+
+      async function kirim(tugas) { atur = await api('ai/pengaturan', { method: 'POST', body: { tugas } }); Asisten?.segarkanStatus?.(); }
+      async function aksi(a) {
+        if (a === 'lanjut') {
+          // langkah yang sudah beres dilompati saat maju dari pilihan awal
+          if (i === 0) return ke(siap() ? 3 : kini()?.ada ? 2 : 1);
+          return ke(i === 1 && siap() ? 3 : i + 1);
+        }
+        if (a === 'kembali') return ke(i - 1);
+        if (a === 'tutup') return close();
+        if (sibuk) return;
+        sibuk = true; galat = ''; gambar();
+        try {
+          if (a === 'periksa') { d = await api('ai/akun?segar=1'); }
+          else if (a === 'login') { d = { ...d, ...await api(`ai/akun/${encodeURIComponent(akunDari(kini()).id)}/login`, { method: 'POST' }) }; }
+          else if (a === 'pakai') {
+            const s = PengaturanAI.saranCli(atur, cli);
+            lama = Object.fromEntries(atur.tugas.map((t) => [t.id, { model: t.model, usaha: t.usaha }]));
+            await kirim(s.tugas); selesai = s.isi.map((m) => m.nama).join(' dan '); segarkanHalaman();
+          } else if (a === 'urung') { await kirim(lama); selesai = false; segarkanHalaman(); }
+        } catch (e) { galat = e.message; }
+        sibuk = false; gambar();
+      }
+      /** Halaman di belakang dialog ikut memperlihatkan model yang baru. */
+      const segarkanHalaman = () => { if (/^#\/(kelola\/ai|mentor)$/.test(location.hash)) router(); };
+
+      $('.hub', bg).addEventListener('click', async (e) => {
+        const b = e.target.closest('button, a[data-a]'); if (!b) return;
+        if (b.dataset.cli) { cli = b.dataset.cli; gambar(); }
+        else if (b.dataset.ke) ke(+b.dataset.ke);
+        else if (b.dataset.rinci) { close(); PengaturanAI.keRincian(b.dataset.rinci); }
+        else if (b.dataset.salin != null) { await PanduanAI.salin(b.dataset.salin); b.textContent = 'Tersalin'; setTimeout(() => { b.textContent = 'Salin'; }, 1500); }
+        else if (b.dataset.a) aksi(b.dataset.a);
+      });
+      gambar();
+      periksa().then(() => { if (cliAwal && i === 1 && kini()?.ada) ke(siap() ? 3 : 2); });
+    });
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-hubung]'); if (b) buka(b.dataset.hubung); });
+  return { buka };
+})();
+
+</script>
+<script>
+/* Aktuarium — tur singkat saat aplikasi pertama kali dibuka (bisa dilewati), dan tombol [data-tur] untuk mengulangnya.
+   Tur menyorot tombol yang sebenarnya di bilah atas. Tanda "sudah pernah tampil" disimpan di cookie, bukan localStorage:
+   EXE memakai port acak tiap dibuka, dan cookie tidak terikat port (lihat tema.js). */
+'use strict';
+window.Tur = (() => {
+  const pernah = () => /(?:^|;\s*)tur=1(?:;|$)/.test(document.cookie);
+  const tandai = () => { document.cookie = 'tur=1; path=/; max-age=31536000; SameSite=Lax'; };
+  let tutupKini = null;
+
+  const langkah = ({ soal }) => [
+    { ke: '[data-nav="mu"]', j: 'Mata Ujian', t: 'Pilih mata ujian dari CF1 sampai TA3. Materi, kuis, dan simulasi ujian 180 menit ada di halaman masing-masing.' },
+    { ke: '[data-nav="kelola"]', j: 'Kelola', t: soal ? 'Tempat soal, kunci jawaban, dan pengaturan AI. Soal dan kuncinya sudah ada di aplikasi ini.' : 'Tempat soal, kunci jawaban, dan pengaturan AI. Soal ujian diunduh dari situs PAI, lalu dimasukkan lewat <b>Impor</b>.' },
+    { ke: '[data-nav="mentor"]', j: 'Mentor AI', t: 'Mentor mengukur pemahaman Anda dulu, mengajar dari batasnya, lalu melatih Anda dengan soal ujian. Fitur ini perlu AI yang terhubung.' },
+    { ke: '[data-nav="graf"]', j: 'Graf pengetahuan', t: 'Peta hubungan antartopik. Klik satu topik untuk melihat kaitannya dan jalur belajarnya.' },
+    { ke: '.ai-fab', j: 'Asisten', t: 'Tanyakan apa saja tentang materi atau soal yang sedang Anda buka. Tombolnya tidak muncul selama simulasi ujian.' },
+    { ke: '#navKabar', j: 'Notifikasi dan tampilan', t: 'Lonceng memberi tahu jadwal ujian dan versi baru. Tombol di sebelahnya mengganti mode terang dan gelap.' },
+  ];
+
+  /** Satu siap saja cukup: akun CLI yang sudah login, atau API yang sudah diisi. */
+  async function aiSiap() {
+    const [k, a] = await Promise.all([api('ai/akun').catch(() => null), api('ai/pengaturan').catch(() => null)]);
+    return !!(k?.cli.some((c) => c.akun.some((x) => x.status === 'siap')) || a?.model.some((m) => m.id === 'api' && !m.kendala));
+  }
+
+  function mulai() {
+    if (tutupKini) return;
+    tandai(); closeMenus(); scrollTo(0, 0);
+    const pemicu = document.activeElement, soal = !!OV?.subjects?.some((s) => s.exams), L = langkah({ soal }), n = L.length;
+    let i = -1, ai = null;   // -1 = sambutan, n = penutup
+    aiSiap().then((x) => { ai = x; if (i === n) gambar(); });
+    const lapis = document.createElement('div');
+    lapis.className = 'tur';
+    lapis.innerHTML = '<div class="tur-sorot" hidden></div><div class="tur-k" role="dialog" aria-modal="true" aria-labelledby="turJ" aria-describedby="turT" tabindex="-1"></div>';
+    document.body.append(lapis);
+    const sorot = lapis.firstElementChild, kartu = lapis.lastElementChild;
+
+    const tutup = () => {
+      if (tutupKini !== tutup) return;
+      tutupKini = null;
+      removeEventListener('resize', letak); removeEventListener('hashchange', tutup); document.removeEventListener('keydown', tekan, true);
+      lapis.classList.add('usai'); setTimeout(() => lapis.remove(), 150);
+      if (pemicu?.isConnected) pemicu.focus({ preventScroll: true });
+    };
+    tutupKini = tutup;
+
+    /** Kartu di bawah tombol yang disorot, atau di atasnya bila tidak muat; selalu di dalam layar. */
+    function letak() {
+      const el = L[i] && $(L[i].ke), r = el?.getBoundingClientRect(), ada = !!r?.width;
+      sorot.hidden = !ada; lapis.classList.toggle('tengah', !ada);
+      if (!ada) { kartu.style.left = kartu.style.top = ''; return; }
+      const p = 6, W = innerWidth, H = innerHeight, w = kartu.offsetWidth, h = kartu.offsetHeight;
+      Object.assign(sorot.style, { left: `${r.left - p}px`, top: `${r.top - p}px`, width: `${r.width + 2 * p}px`, height: `${r.height + 2 * p}px` });
+      const bawah = r.bottom + p + 12;
+      kartu.style.left = `${Math.max(12, Math.min(W - w - 12, r.left + r.width / 2 - w / 2))}px`;
+      kartu.style.top = `${bawah + h < H - 12 ? bawah : Math.max(12, r.top - p - 12 - h)}px`;
+    }
+
+    function gambar() {
+      const x = L[i];
+      kartu.innerHTML = i < 0 ? `<h2 id="turJ">Selamat datang di Aktuarium</h2>
+          <p id="turT">Tur singkat ini menunjukkan letak fitur utamanya dalam ${n} langkah. Anda bisa melewatinya kapan saja, dan mengulangnya lewat <b>Lihat tur</b> di bagian bawah Beranda.</p>
+          <div class="tur-t"><button type="button" class="btn btn-text" data-t="lewati">Lewati</button><button type="button" class="btn btn-primary" data-t="lanjut">Mulai tur</button></div>`
+        : x ? `<p class="tur-n">${i + 1} dari ${n}</p><h2 id="turJ">${x.j}</h2><p id="turT">${x.t}</p>
+          <div class="tur-t"><button type="button" class="btn btn-text" data-t="lewati">Lewati</button><span></span>
+            <button type="button" class="btn btn-ghost" data-t="kembali">Kembali</button><button type="button" class="btn btn-primary" data-t="lanjut">Lanjut</button></div>`
+        : ai || ME.hp ? `<h2 id="turJ">Tur selesai</h2><p id="turT">${ME.hp ? 'Selamat belajar.' : 'AI sudah terhubung di laptop ini, jadi Mentor AI dan Asisten bisa langsung dipakai.'}</p>
+          <div class="tur-t"><button type="button" class="btn btn-ghost" data-t="kembali">Kembali</button><button type="button" class="btn btn-primary" data-t="lewati">Selesai</button></div>`
+        : `<h2 id="turJ">Terakhir, hubungkan AI</h2>
+          <p id="turT">Mentor AI dan Asisten memakai akun Claude, ChatGPT, atau Google milik Anda. Tutorialnya memandu Anda dari pemasangan sampai login. Materi, kuis, dan ujian tetap bisa dipakai tanpa AI.</p>
+          <div class="tur-t"><button type="button" class="btn btn-text" data-t="lewati">Nanti saja</button><span></span>
+            <button type="button" class="btn btn-ghost" data-t="kembali">Kembali</button><button type="button" class="btn btn-primary" data-t="ai">Hubungkan AI</button></div>`;
+      letak();
+      $('.btn-primary', kartu).focus({ preventScroll: true });
+    }
+    const ke = (j) => { i = Math.max(-1, Math.min(n, j)); gambar(); };
+    const tekan = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return tutup(); }
+      if (e.key === 'ArrowRight' && i < n) { e.preventDefault(); return ke(i + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); return ke(i - 1); }
+      if (e.key !== 'Tab') return;
+      const f = $$('button', kartu), k = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    };
+    kartu.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-t]')?.dataset.t;
+      if (t === 'lanjut') ke(i + 1);
+      else if (t === 'kembali') ke(i - 1);
+      else if (t) { tutup(); if (t === 'ai') HubungAI.buka(); }
+    });
+    addEventListener('resize', letak); addEventListener('hashchange', tutup); document.addEventListener('keydown', tekan, true);
+    gambar();
+  }
+
+  /** Dipanggil Beranda sesudah digambar. Hanya untuk pengguna baru: belum pernah melihat tur dan belum punya riwayat apa pun. */
+  function awal(sesi, masih) {
+    if (ME.hp || pernah() || sesi || Object.keys(ls.get('materi_selesai') || {}).length) return;
+    const tunggu = () => {
+      if (!masih()) return;
+      if (app.classList.contains('ditahan') || dialogAtas()) return setTimeout(tunggu, 200);
+      mulai();
+    };
+    setTimeout(tunggu, 500);
+  }
+  document.addEventListener('click', (e) => { if (e.target.closest?.('[data-tur]')) mulai(); });
+  return { mulai, awal };
 })();
 
 </script>
