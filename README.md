@@ -99,7 +99,7 @@ AI bersifat pilihan. Materi, kuis, dan simulasi berjalan tanpa AI. Kalau ingin m
 
 ## Laporan aplikasi
 
-Laporan 23 halaman ini memuat gambaran aplikasi, panduan pemakaian, dan hasil uji empat model AI sebagai tutor. Isinya sesuai keadaan aplikasi per 27 Desember 2026; hasil uji AI diambil pada 24 Desember 2026.
+Laporan 23 halaman ini memuat gambaran aplikasi, panduan pemakaian, dan hasil uji empat model AI sebagai tutor. Isinya sesuai keadaan aplikasi per 27 Desember 2026; hasil uji AI diambil pada 24 dan 28 Desember 2026.
 
 <table>
   <tr>
