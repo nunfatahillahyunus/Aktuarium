@@ -8,7 +8,7 @@ Versi pertama.
 
 - Materi untuk CF1, CF2, CF4, TA1, TA2, dan TA3, dengan visual interaktif dan cek pemahaman
 - Kuis, simulasi ujian 180 menit, ulang soal berjarak, dan statistik per topik
-- Graf pengetahuan yang menunjukkan hubungan antartopik
+- Graf pengetahuan yang menunjukkan hubungan antartopik beserta alasannya, topik yang siap dipelajari, dan topik yang perlu diuji lagi
 - Mentor AI dan Asisten, memakai akun, kunci API, atau model lokal milik Anda
 - Mentor AI menyusun rencana belajar, memberi kesempatan kedua di Latihan, dan menguji lagi topik yang sudah dikuasai
 - Pilih AI untuk Asisten dan Mentor, dengan saran model untuk paket gratis dan berbayar

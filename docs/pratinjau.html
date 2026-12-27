@@ -2623,7 +2623,7 @@ body.tanpa-asisten .ai-fab, body.tanpa-asisten .ai-panel { display: none !import
 /* panel navy */
 :is(.pg-mentor, .pg-ruang, .pg-graf) :is(.pn, .kpg, .lg) {
   --tk: #fff; --tm: #b7c3da; --gk: #2a3c64; --gk2: #7f8eae; --bt: #fff; --on: #2a3f6d; --hv: rgba(255, 255, 255, .07); --fk: #fff; --k2: #0e1a33;
-  --c-celah: #ff9d88; --c-latih: #f0c65a; --c-cukup: #86d9a5; --c-belum: #a5b2cb; color: var(--tk);
+  --c-celah: #ff9d88; --c-latih: #f0c65a; --c-cukup: #86d9a5; --c-belum: #a5b2cb; --c-uji: #8fd3ff; color: var(--tk);
 }
 :is(.pg-mentor, .pg-ruang, .pg-graf) .pn {
   min-width: 0; min-height: 0; padding: 8px 20px 20px; border-radius: 18px; background: var(--ruang-panel); scrollbar-width: thin; scrollbar-color: var(--gk2) transparent; overscroll-behavior: contain;
@@ -3014,7 +3014,7 @@ body.simulasi .mtr-kembali-baris { display: none; }   /* tidak ada jalan ke AI s
   & .kvb { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-radius: 18px; background: light-dark(#121f3d, #0c1630); overflow: hidden; container: mtr-kv / inline-size; }
   & #grafKanvas { flex: 1; min-height: 0; border-radius: 18px 18px 0 0; }
   & #grafKanvas:focus-visible { outline-offset: -3px; }
-  & .lg { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 20px 14px; color: var(--tm); font-size: 13px; }
+  & .lg { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 10px 20px 14px; color: var(--tm); font-size: 13px; }
   & .lg span { display: inline-flex; align-items: center; gap: 7px; }
   & .lg .lg-ket { flex-basis: 100%; display: grid; }   /* tempatnya selalu ada: tinggi kanvas tidak berubah saat fokus berpindah */
   & .lg p { grid-area: 1 / 1; margin: 0; } & .lg p[hidden] { display: block !important; visibility: hidden; }
@@ -3025,6 +3025,7 @@ body.simulasi .mtr-kembali-baris { display: none; }   /* tidak ada jalan ke AI s
   & .lg i.l4 { width: 20px; height: 0; border-radius: 0; border-top: 1.75px solid #b7c3da; }
   & .lg i.l5 { border-top-style: dashed; }
   & .l6 { width: 11px; height: 11px; box-shadow: inset 0 0 0 2px var(--w1); }
+  & .lg i.l7 { width: 8px; height: 8px; margin: 0 2px; border-radius: 1px; background: var(--c-uji); rotate: 45deg; }
   & .lg i.l6.s-belum { box-shadow: none; border: 1.5px dashed var(--w1); }
   & .lg .arah-sempit { display: none; }
 
@@ -3036,6 +3037,12 @@ body.simulasi .mtr-kembali-baris { display: none; }   /* tidak ada jalan ke AI s
   & #grafDaftar h3 button { min-height: 30px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   & #grafDaftar h3 button:hover { text-decoration: underline; text-underline-offset: 4px; }
   & .otl li { border-top: 1px solid var(--gk); }
+  & .uj { color: var(--c-uji); font-weight: 600; }
+  & .ket + .otl { margin-top: 8px; }
+  & .pn [data-topik] { scroll-margin-block: 64px 12px; }   /* tidak tertutup bilah tab yang menempel */
+  & #grafDaftar header:not(:first-child) { margin-top: 24px; }
+  & #grafDaftar h2 + .ket { margin-top: 0; }
+  & #siapSemua { min-height: 36px; margin-top: 4px; }
   & :is(.otl, .rte) button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 8px; border: 0; background: none; color: var(--tk); font: inherit; text-align: left; cursor: pointer; }
   & .otl button > span:first-child { min-width: 0; }
   & :is(.otl, .rte) b { display: block; font-weight: 500; font-size: 14.5px; line-height: 1.35; }
@@ -3068,7 +3075,11 @@ body.simulasi .mtr-kembali-baris { display: none; }   /* tidak ada jalan ke AI s
   & .rkp { margin-top: 14px; color: var(--tm); font-size: 14px; }
   & .rkp b { display: block; color: var(--tk); font-size: 16px; font-weight: 600; }
   & .rte { margin-top: 14px; }
-  & .rte li { border-top: 1px solid var(--gk); }
+  & .rte li { display: flex; align-items: center; border-top: 1px solid var(--gk); }
+  & .rte li > button { flex: 1; min-width: 0; }
+  & .rte li > .tb { flex: none; margin-right: 8px; text-decoration: none; }
+  & .ukr { margin-top: 14px; }
+  & .ukr b { color: var(--tk); font-weight: 600; }
   & .rte button > span:nth-of-type(1) { flex: 1; min-width: 0; }
   & .rte i { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; color: #14161a; font: 700 12.5px var(--font); }
   & .rte + .ket { margin-top: 14px; }
@@ -3117,7 +3128,7 @@ body.simulasi .mtr-kembali-baris { display: none; }   /* tidak ada jalan ke AI s
 
 /* ---------------- kanvas graf (graf.js). --gp = warna latar kanvas (bisa diganti lewat --gp-latar) */
 .graf-peta {
-  --gp: var(--gp-latar, light-dark(#121f3d, #0c1630)); --g-celah: #ff9d88; --g-latih: #f0c65a; --g-cukup: #86d9a5; --g-belum: #8d9bb8;
+  --gp: var(--gp-latar, light-dark(#121f3d, #0c1630)); --g-celah: #ff9d88; --g-latih: #f0c65a; --g-cukup: #86d9a5; --g-belum: #8d9bb8; --g-uji: #8fd3ff;
   position: relative; overflow: hidden; cursor: grab; touch-action: none; background: var(--gp);
   &:active { cursor: grabbing; }
   &.diam { cursor: default; touch-action: auto; }
@@ -3146,6 +3157,7 @@ body.simulasi .mtr-kembali-baris { display: none; }   /* tidak ada jalan ke AI s
   & .simpul .cincin { fill: var(--gp); stroke-width: 2; }
   & .simpul circle:not(.cincin) { stroke: var(--gp); stroke-width: 1.5; }
   & .simpul:hover circle:not(.cincin) { stroke: #fff; }
+  & .t-uji { fill: var(--g-uji); stroke: var(--gp); stroke-width: 1.5; }
   & .t-mu, & .t-no { text-rendering: geometricPrecision; }
   & .t-mu { text-anchor: middle; font: 700 11.5px var(--font); fill: #14161a; pointer-events: none; }
   & .label { pointer-events: none; }
@@ -4007,10 +4019,15 @@ const PV = (() => {
       for (const i of g.items) if (i.choice) { const x = salah.get(i.qid) || { qid: i.qid, number: i.number, topic: i.topic, exam_id: i.exam_id, label: ex(i.exam_id).label, wrong: 0, tries: 0 }; x.tries++; if (!i.correct) x.wrong++; salah.set(i.qid, x); } }
     const BOBOT = { mudah: [1, 2], sedang: [1.5, 1.5], sulit: [2, 1], lain: [1.5, 1.5] };   // sama dengan statistik.BOBOT
     for (const v of Object.values(acc)) { let b = 0, s = 0; for (const [t, [x, y]] of Object.entries(v.tingkat)) { b += BOBOT[t][0] * x; s += BOBOT[t][1] * (y - x); } v.nilai = bulat(100 * b / (b + s)); }
+    // status topik dengan aturan statistik._status_topik: Ukur berlaku sampai ada 5 jawaban yang lebih baru
+    const status = (v) => (v.nilai < 50 ? (Object.entries(v.tingkat).some(([t, [x, y]]) => t !== 'sulit' && y > x) ? 'celah' : 'latih') : v.nilai >= 70 && (v.tingkat.sedang?.[0] || 0) + (v.tingkat.sulit?.[0] || 0) >= 2 ? 'cukup' : 'latih'), stp = {};
+    for (const [t, v] of Object.entries(acc)) if (v.total >= 5) stp[t] = { status: status(v), dari: 'jawaban' };
+    for (const u of M.ukur.filter((u) => u.kode === c)) { const baru = G.filter((g) => g.created_at > u.waktu).reduce((a, g) => a + (g.by_topic[u.topik]?.total || 0), 0);
+      stp[u.topik] = { ...(baru >= 5 && stp[u.topik] || { status: u.status, dari: 'ukur' }), alasan: u.alasan, waktu: u.waktu, uji_lagi: u.uji_lagi || null }; }
     const n = E.reduce((a, e) => a + e.nq, 0), ulang = E.flatMap((e) => e.q).filter((q) => mirip.has(q.id));
     return { code: c, name: SIL[c].name, type: SIL[c].type, topics: SIL[c].topics, periods, total, n_questions: n, letters, anulir: 0, multi: 0,
       history: G.map((g) => ({ id: g.id, mode: g.mode, created_at: g.created_at, score: g.score, correct: g.correct, graded: g.graded, total: g.total, label: namaSesi(g) })),
-      topic_acc: acc, topic_time: wkt, target_s: Math.round(10800 / jumlah(c)),
+      topic_acc: acc, status_topik: stp, yakin_topik: c === ISI ? { 'CF1-2': { yakin: [3, 6], ragu: [1, 2], menebak: [1, 1] } } : {}, topic_time: wkt, target_s: Math.round(10800 / jumlah(c)),
       repeat: { periods: E.map((e, i) => ({ id: e.id, label: e.label, year: e.year, month: e.month, n: e.nq, terbaca: e.nq, sama: 0, mirip: e.q.filter((q) => mirip.has(q.id)).length, first: !i })),
         clusters: ulang.slice(0, 6).map((q) => [mirip.get(q.id), q.id].map((id) => { const x = Q.get(id); return { qid: id, number: x.number, exam_id: x.e.id, label: x.e.label }; })), n_repeat: ulang.length, usable: n, total: n },
       missed: [...salah.values()].filter((x) => x.wrong).sort((a, b) => b.wrong - a.wrong || b.tries - a.tries).slice(0, 12) };
@@ -4051,7 +4068,7 @@ const PV = (() => {
   // ------------------------------------------------------------------ Mentor
   let noM = 10; const M = { ukur: [], catatan: [], sesi: [], profil: { target: {}, gaya: 'contoh', catatan: '' } }, lalu = (h) => kini() - h * 86400;
   const nmTopik = (id) => SIL[id.slice(0, 3)].topics.find((t) => t.id === id)?.name || id;
-  [['CF1-1', 'cukup', 'Lancar mendiskontokan dan mengubah tingkat nominal ke efektif.', 12], ['CF1-2', 'latih', 'Benar untuk anuitas akhir, masih ragu pada anuitas awal.', 10], ['CF1-3', 'celah', 'Spot rate dan forward rate masih tertukar.', 3]].forEach(([topik, status, alasan, h]) => M.ukur.push({ kode: topik.slice(0, 3), topik, status, alasan, waktu: lalu(h) }));
+  [['CF1-1', 'cukup', 'Lancar mendiskontokan dan mengubah tingkat nominal ke efektif.', 12], ['CF1-2', 'latih', 'Benar untuk anuitas akhir, masih ragu pada anuitas awal.', 10], ['CF1-3', 'celah', 'Spot rate dan forward rate masih tertukar.', 3]].forEach(([topik, status, alasan, h]) => M.ukur.push({ kode: topik.slice(0, 3), topik, status, alasan, waktu: lalu(h), ...(status === 'cukup' ? { uji_lulus: 1, uji_lagi: new Date(Date.now() - 864e5).toLocaleDateString('sv') } : {}) }));
   [['CF1-2', 'Mendiskontokan anuitas awal seperti anuitas akhir.', 2, 10], ['CF1-3', 'Memakai spot rate dua tahun sebagai bunga tahun kedua.', 0, 3]].forEach(([topik, teks, benar, h], i) => M.catatan.push({ id: i + 1, kode: topik.slice(0, 3), topik, teks, benar, dibuat: lalu(h), aktif: 1 }));
   const sesiLama = (topik, h, ringkasan, pesan) => M.sesi.push({ id: ++noM, kode: topik.slice(0, 3), jenis: 'belajar', topik, judul: `Belajar ${nmTopik(topik)}`, ringkasan, diubah: lalu(h), pesan, st: { tahap: 'belajar', n: 3, no: 0 } });
   sesiLama('CF1-2', 10, 'Mempelajari anuitas awal dan akhir. Rumus anuitas akhir sudah benar. Faktor (1 + i) untuk anuitas awal masih terlupa; perlu dua soal lagi.', [{ role: 'user', content: 'Apa beda anuitas awal dan anuitas akhir?' }, { role: 'assistant', content: 'Waktu pembayarannya. Anuitas akhir membayar di **akhir** setiap periode, anuitas awal di **awal** periode.\n\nKarena setiap pembayaran anuitas awal datang satu periode lebih cepat, nilai kininya $(1+i)$ kali nilai kini anuitas akhir.\n\nJika nilai kini anuitas akhir 4.212 pada bunga 6%, berapa nilai kini anuitas awalnya?' }, { role: 'user', content: '4.212 × 1,06 = 4.465' }, { role: 'assistant', content: 'Benar. Pembayarannya sama, hanya digeser satu tahun lebih awal.' }]);
@@ -10708,6 +10725,7 @@ const GrafPeta = (() => {
       const el = mk('g', { class: `simpul s-${n.jenis}`, 'data-id': n.id, 'data-tip': o.tip ? o.tip(n) : '', tabindex: -1 }, kSimpul.get(n.kode),
         (st ? `<circle r="${R.topik + 3.5}" class="cincin" style="stroke:${st.warna}" ${n.st === 'belum' ? 'stroke-dasharray="3 2.5"' : ''}/>` : '')
         + `<circle r="${R[n.jenis]}" style="fill:${n.jenis === 'pel' ? 'var(--ink-40)' : o.warna(n.kode)}"/>`
+        + (n.uji ? `<path class="t-uji" d="M${R.topik + 2} ${-R.topik - 9}l6.5 6.5-6.5 6.5-6.5-6.5z"/>` : '')   // bukan <circle>: gaya simpul menghitung lingkarannya
         + (n.jenis === 'topik' ? '<text class="t-no" dy="2.7"></text>' : '')
         + (n.jenis === 'mu' ? `<text class="t-mu${o.gelap(n.kode) ? '' : ' terang'}" dy="4.2">${n.kode}</text>` : ''));
       return { n, el };
@@ -12345,6 +12363,8 @@ window.Mentor = (() => {
   let grafSaring = 'semua', grafPR = [];   // grafPR: sisi peta prasyarat {id, dari, ke, alasan, status}
   let grafTab = 'daftar';      // 'daftar' | 'jalur' | 'pra'
   let grafTopik = null;        // id simpul topik yang kartunya terbuka di atas isi tab
+  let grafAsal = 'daftar';     // bagian tempat kartu dibuka: 'siap' atau 'daftar'; fokus kembali ke barisnya
+  let grafSiapSemua = false;   // daftar Siap dipelajari dibuka penuh
   let grafTujuan = null, grafPool = {};   // tujuan jalur belajar (id topik); jumlah soal berkunci per mata ujian
   let peta = null;   // gambar yang sedang tampil (static/graf.js)
   const kodeTopik = (tid) => Object.keys(SYL).find((k) => (SYL[k].topics || []).some((t) => t.id === tid));
@@ -12379,7 +12399,7 @@ window.Mentor = (() => {
         ${adaUsul ? '<button type="button" class="tb u" id="praSetuju">Setujui semua usulan</button>' : ''}</div>
       <p id="praPesan" class="psn" role="status"></p>
       <ul class="prl">${per.map(({ t, sisi }) => `<li data-sorot="${K}:${esc(t.id)}"><h3>${esc(t.name)}</h3>
-        ${sisi.length ? `<ul>${sisi.map((x) => `<li class="${x.status}"><div><span title="${esc(x.alasan || '')}">${esc(nama(x.dari, K))}</span>${x.status === 'usulan' ? `<p>Usulan. ${esc(x.alasan || '')}</p>` : ''}</div>
+        ${sisi.length ? `<ul>${sisi.map((x) => `<li class="${x.status}"><div><span>${esc(nama(x.dari, K))}</span>${x.status === 'usulan' || x.alasan ? `<p>${x.status === 'usulan' ? 'Usulan. ' : ''}${esc(x.alasan || '')}</p>` : ''}</div>
           ${x.status === 'usulan' ? `<button type="button" class="tb kcl" data-ok="${x.id}" aria-label="Setujui prasyarat ${esc(namaT(x.dari))}">Setujui</button>` : ''}
           <button type="button" class="ikb" data-hapus="${x.id}" title="Hapus" aria-label="Hapus prasyarat ${esc(namaT(x.dari))}">${ik('tutup')}</button></li>`).join('')}</ul>`
           : '<p class="ket">Belum ada prasyarat</p>'}</li>`).join('')}</ul>
@@ -12409,7 +12429,7 @@ window.Mentor = (() => {
       node.push(mu);
       for (const t of SYL[c].topics || []) {
         const acc = S[c]?.topic_acc?.[t.id], st = statusTopik(S[c], t.id);
-        const n = { id: c + ':' + t.id, jenis: 'topik', label: t.name, kode: c, st, acc, ukur: S[c]?.status_topik?.[t.id], href: `#/mentor/${c}/belajar/${encodeURIComponent(t.id)}`, bobot: `${t.min}–${t.max}%` };
+        const n = { id: c + ':' + t.id, jenis: 'topik', label: t.name, kode: c, st, acc, ukur: S[c]?.status_topik?.[t.id], uji: waktunyaUji(S[c]?.status_topik?.[t.id]), yakin: S[c]?.yakin_topik && (S[c].yakin_topik[t.id] || {}), href: `#/mentor/${c}/belajar/${encodeURIComponent(t.id)}`, bobot: `${t.min}–${t.max}%` };
         node.push(n); edge.push([mu.id, n.id]);
         const m = modulTopik(c, t.id);
         for (const l of m?.pelajaran || []) {
@@ -12422,7 +12442,7 @@ window.Mentor = (() => {
     const pra = [], ada = new Set(node.map((n) => n.id));
     for (const x of grafPR) {
       const a = kodeTopik(x.dari) + ':' + x.dari, b = kodeTopik(x.ke) + ':' + x.ke;
-      if (ada.has(a) && ada.has(b)) pra.push([a, b, x.status]);
+      if (ada.has(a) && ada.has(b)) pra.push([a, b, x.status, x.alasan || '']);
     }
     return { node, edge, pra };
   }
@@ -12435,7 +12455,9 @@ window.Mentor = (() => {
     const [S, pr] = await Promise.all([semuaStats(), api('ai/mentor/prasyarat').catch(() => ({ sisi: [] }))]);
     if (!masih() || !kanvas.isConnected) return null;
     grafPR = pr.sisi || [];
-    return GrafPeta.buat({ ...bahanGraf(), kanvas, data: dataGraf(S), fokus: 'semua', diam: true, onBuka: (n) => { location.hash = n.href; }, ...o });
+    const data = dataGraf(S);
+    data.node.forEach((n) => { n.uji = false; });   // tanpa legenda, jadi tanpa tanda uji lagi
+    return GrafPeta.buat({ ...bahanGraf(), kanvas, data, fokus: 'semua', diam: true, onBuka: (n) => { location.hash = n.href; }, ...o });
   }
 
   async function graf() {
@@ -12456,6 +12478,7 @@ window.Mentor = (() => {
             <span><i class="l1"></i>Mata ujian</span><span><i class="l2"></i>Topik</span><span><i class="l3"></i>Pelajaran</span>
             <span><i class="l4"></i>Prasyarat</span><span><i class="l4 l5"></i>Usulan</span>
             ${Object.keys(STATUS).map((s) => `<span><i class="l6 s-${s}"></i>${STATUS[s].nama}</span>`).join('')}
+            <span><i class="l7"></i>Uji lagi</span>
             <div class="lg-ket"><p id="grafArah" hidden><span class="arah-lebar">Kiri: topik yang dibutuhkan. Kanan: topik yang membutuhkannya.</span><span class="arah-sempit">Atas: topik yang dibutuhkan. Bawah: topik yang membutuhkannya.</span></p>
             <p id="grafUrut" hidden>Angka menunjukkan urutan belajar.</p></div>
           </div>
@@ -12503,7 +12526,7 @@ window.Mentor = (() => {
       const butuh = pra.filter((x) => x[1] === n.id).map((x) => { const p = by.get(x[0]); return (p.kode === n.kode ? '' : p.kode + ' ') + p.label + (x[2] === 'usulan' ? ' (usulan)' : ''); });
       const nPel = edge.filter((x) => x[0] === n.id).length;
       return `<b>${esc(n.label)}</b><br>${n.kode} · bobot ${n.bobot}${nPel ? ` · ${nPel} pelajaran` : ''}<br>${STATUS[n.st].nama}${n.ukur?.dari === 'ukur' ? ' (hasil Ukur)' : ''}${n.acc?.total ? ` · kemampuan ${mampu(n.acc)}% dari ${n.acc.total} jawaban` : ''}`
-        + (butuh.length ? `<br>Prasyarat: ${esc(butuh.join('; '))}` : '') + '<br>Klik untuk melihat rinciannya';
+        + (n.uji ? '<br>Perlu diuji lagi' : '') + (butuh.length ? `<br>Prasyarat: ${esc(butuh.join('; '))}` : '') + '<br>Klik untuk melihat rinciannya';
     };
     peta?.hancur();
     peta = GrafPeta.buat({ ...bahanGraf(), kanvas: $('#grafKanvas'), data, tip,
@@ -12559,14 +12582,28 @@ window.Mentor = (() => {
     const belum = m.pelajaran.filter((l) => !Materi.isDone(n.kode, m, l));
     return { m, n: m.pelajaran.length, d: m.pelajaran.length - belum.length, sisa: belum.reduce((a, l) => a + (l.menit || 0), 0), lanjut: belum[0] || m.pelajaran[0] };
   }
-  const barisTopik = (n, dari) => `<li data-sorot="${n.id}"><button type="button" data-topik="${n.id}"><span><b>${esc(n.label)}</b>${n.kode === dari ? '' : `<small>${n.kode} ${esc(SYL[n.kode].name)}</small>`}</span>${stt(n.st)}</button></li>`;
-  const pasangTopik = (S, box) => $$('[data-topik]', box).forEach((b) => b.onclick = (e) => bukaKartu(S, b.dataset.topik, e.detail === 0));
+  const tandaUji = (n) => (n.uji ? '<small class="uj">Perlu diuji lagi</small>' : '');
+  const barisTopik = (n, dari, ket = '') => `<li data-sorot="${n.id}"><button type="button" data-topik="${n.id}"><span><b>${esc(n.label)}</b>${n.kode === dari ? '' : `<small>${n.kode} ${esc(SYL[n.kode].name)}</small>`}${ket ? `<small>${esc(kalimat(ket))}</small>` : ''}${tandaUji(n)}</span>${stt(n.st)}</button></li>`;
+  const pasangTopik = (S, box) => $$('[data-topik]', box).forEach((b) => b.onclick = (e) => {
+    if (!grafTopik) grafAsal = b.closest('.siap') ? 'siap' : 'daftar';
+    bukaKartu(S, b.dataset.topik, e.detail === 0);
+  });
+  /** Keyakinan yang dipilih di Latihan dibanding hasilnya. y = {yakin|ragu|menebak: [benar, total]}; server lama tidak mengirimnya. */
+  function isiYakin(y, aktif) {
+    if (!y || !aktif) return '';
+    const n = Object.values(y).reduce((a, x) => a + x[1], 0), [yb, yn] = y.yakin || [0, 0], [mb, mn] = y.menebak || [0, 0], [rb, rn] = y.ragu || [0, 0];
+    if (!n) return '<h3>Keyakinan di Latihan</h3><p class="ket">Belum ada data. Pilih Yakin, Ragu, atau Menebak saat menjawab di Latihan Mentor.</p>';
+    const pesan = n < MIN_SOAL ? `Baru ${n} jawaban, jadi belum bisa disimpulkan.` : [
+      yn - yb >= 2 && (yn - yb) * 3 >= yn ? 'Anda beberapa kali yakin tetapi salah. Periksa lagi konsepnya, bukan hanya hitungannya.' : '',
+      mb >= 2 ? 'Sebagian jawaban benar berasal dari menebak, jadi belum tentu sudah paham.' : ''].filter(Boolean).join(' ') || 'Keyakinan Anda sejalan dengan hasilnya.';
+    return `<h3>Keyakinan di Latihan</h3><dl class="fkt">${yn ? `<div><dt>Yakin tetapi salah</dt><dd>${yn - yb} dari ${yn}</dd></div>` : ''}${rn ? `<div><dt>Ragu tetapi benar</dt><dd>${rb} dari ${rn}</dd></div>` : ''}${mn ? `<div><dt>Benar karena menebak</dt><dd>${mb} dari ${mn}</dd></div>` : ''}</dl><p class="ket">${pesan}</p>`;
+  }
 
   function gambarKartu(S, { node, pra }) {
     const box = $('#grafKartu'), n = node.find((x) => x.id === grafTopik);
     if (!n) { grafTopik = null; box.innerHTML = ''; return; }
-    const tid = n.id.split(':')[1], by = new Map(node.map((x) => [x.id, x])), sah = pra.filter((x) => x[2] !== 'usulan');
-    const butuh = sah.filter((x) => x[1] === n.id).map((x) => by.get(x[0])), lemah = butuh.filter((x) => x.st !== 'cukup'), buka = sah.filter((x) => x[0] === n.id).map((x) => by.get(x[1]));
+    const tid = n.id.split(':')[1], by = new Map(node.map((x) => [x.id, x])), sah = pra.filter((x) => x[2] !== 'usulan'), sebab = new Map(sah.filter((x) => x[1] === n.id).map((x) => [x[0], x[3]]));
+    const butuh = [...sebab.keys()].map((id) => by.get(id)).sort((a, b) => (a.st === 'cukup') - (b.st === 'cukup')), lemah = butuh.filter((x) => x.st !== 'cukup'), buka = sah.filter((x) => x[0] === n.id).map((x) => by.get(x[1]));
     const mt = materiTopik(n), balik = adaRute() ? 'Jalur belajar' : grafTab === 'pra' ? 'Prasyarat' : 'Semua topik', habis = mt && mt.d === mt.n;
     box.innerHTML = `<button type="button" class="ln blk" id="kartuBalik">${ik('kiri')}${balik}</button>
       <div class="kjd">${kd(n.kode)}<h2 id="kartuJudul" tabindex="-1">${esc(n.label)}</h2></div>
@@ -12577,14 +12614,16 @@ window.Mentor = (() => {
         <div><dt>Bobot ujian</dt><dd>${n.bobot}</dd></div>
         <div><dt>Soal berkunci</dt><dd id="kartuSoal">…</dd></div>
         <div><dt>Materi</dt><dd>${mt ? (habis ? `${mt.n} pelajaran selesai` : `${mt.d} dari ${mt.n} pelajaran selesai`) : 'Belum tersedia'}</dd></div></dl>
+      ${n.uji ? '<p class="ket"><b class="uj">Perlu diuji lagi.</b> Uji mandiri 3 soal baru memastikan Anda masih ingat.</p>' : n.ukur?.uji_lagi ? `<p class="ket">Uji mandiri berikutnya mulai ${tglPendek(n.ukur.uji_lagi)}.</p>` : ''}
       ${n.ukur?.alasan ? `<p class="ket">Ukur terakhir, ${waktuPendek(n.ukur.waktu)}: ${esc(kalimat(n.ukur.alasan))}</p>` : ''}
       <div class="aks">${mt ? `<a class="tb u" href="#/materi/${n.kode}/${mt.m.id}/${mt.lanjut.id}">${habis ? 'Baca ulang materi' : mt.d ? 'Lanjutkan materi' : 'Baca materi'}</a>` : ''}
         <button type="button" class="tb" id="kartuKuis" disabled>Kuis topik ini</button>
-        ${AKTIF.includes(n.kode) ? `<a class="tb" href="${n.href}">Belajar dengan Mentor</a>` : ''}</div>
-      <h3>Prasyarat yang belum kuat</h3>
-      ${lemah.length ? `<ul class="otl">${lemah.map((x) => barisTopik(x, n.kode)).join('')}</ul>` : `<p class="ket">${butuh.length ? 'Semua prasyaratnya sudah cukup.' : 'Topik ini tidak punya prasyarat, jadi bisa langsung dipelajari.'}</p>`}
+        ${AKTIF.includes(n.kode) ? `<a class="tb" href="${n.href}">${n.uji ? 'Uji lagi' : n.st === 'belum' ? 'Ukur' : 'Belajar'} dengan Mentor</a>` : ''}</div>
+      <h3>Prasyarat</h3>
+      ${butuh.length ? `<p class="ket">${lemah.length ? `${lemah.length} dari ${butuh.length} belum cukup.` : 'Semuanya sudah cukup, jadi topik ini siap dipelajari.'}</p><ul class="otl">${butuh.map((x) => barisTopik(x, n.kode, sebab.get(x.id))).join('')}</ul>` : '<p class="ket">Topik ini tidak punya prasyarat, jadi bisa langsung dipelajari.</p>'}
       ${lemah.length && grafTujuan !== tid || lemah.length && !adaRute() ? '<button type="button" class="tb jlr" id="kartuJalur">Susun jalur belajar ke topik ini</button>' : ''}
       ${buka.length ? `<h3>Dibutuhkan untuk</h3><ul class="otl">${buka.map((x) => barisTopik(x, n.kode)).join('')}</ul>` : ''}
+      ${isiYakin(n.yakin, AKTIF.includes(n.kode))}
       ${mt ? `<h3>Pelajaran</h3><ol class="plj">${mt.m.pelajaran.map((l) => { const sd = Materi.isDone(n.kode, mt.m, l); return `<li><a href="#/materi/${n.kode}/${mt.m.id}/${l.id}"><i class="${sd ? 'sd' : ''}" aria-hidden="true">${sd ? ik('cek') : ''}</i><span>${esc(l.judul)}${sd ? '<em class="sr">, selesai</em>' : ''}</span><small>${l.menit} menit</small></a></li>`; }).join('')}</ol>` : ''}`;
     $('#kartuBalik').onclick = (e) => tutupKartu(S, e.detail === 0);
     pasangTopik(S, box);
@@ -12622,7 +12661,7 @@ window.Mentor = (() => {
   }
   function tutupKartu(S, papanTik) {
     const id = grafTopik; grafTopik = null; peta.pilih(null);
-    const isi = tampilIsi(), b = $(`[data-topik="${id}"]`, isi);
+    const isi = tampilIsi(), b = grafAsal === 'siap' && $(`.siap [data-topik="${id}"]`, isi) || $(`:not(.siap) > li > [data-topik="${id}"]`, isi);
     if (!papanTik) animasiMasuk(isi, false);
     if (b) { b.scrollIntoView({ block: 'nearest' }); b.focus({ preventScroll: true }); } else $('.pg-graf .pn').focus({ preventScroll: true });
   }
@@ -12655,13 +12694,15 @@ window.Mentor = (() => {
       box.innerHTML = `<header><h2>Jalur belajar</h2></header><p class="ket">Pilih topik yang ingin dikuasai. Graf menunjukkan topik mana yang dipelajari lebih dulu, termasuk dari mata ujian lain.</p>${pilihan}`;
     } else {
       const tuju = by.get(idTopik(grafTujuan)), { ids, lewati } = jalurKe(data, tuju.id), urut = GrafPeta.susunRute(ids, data.pra).urut.map((id) => by.get(id));
+      const bisaUkur = (n) => n.st === 'belum' && AKTIF.includes(n.kode), ukur = urut.filter(bisaUkur);
       const mt = new Map(urut.map((n) => [n.id, materiTopik(n)])), sisa = [...mt.values()].reduce((a, x) => a + (x?.sisa || 0), 0), kosong = urut.filter((n) => !mt.get(n.id)).length;
       const mulai = urut.find((n) => mt.get(n.id)?.sisa), mm = mulai && mt.get(mulai.id);
       const waktu = (x) => (!x ? 'Belum ada materi' : !x.sisa ? 'Materi selesai, tinggal kuis' : `${lamaMateri(x.sisa)}${x.d ? ` lagi, ${x.d} dari ${x.n}\u00a0pelajaran selesai` : `, ${x.n}\u00a0pelajaran`}`);
       box.innerHTML = `<header><h2>Jalur belajar</h2></header>${pilihan}
         <p class="rkp"><b>${urut.length} topik${sisa ? `, sekitar ${lamaMateri(sisa)}` : ''}</b>${sisa ? 'Waktu membaca materi, di luar latihan soal.' : 'Semua materinya sudah dibaca. Lanjutkan dengan kuis per topik.'}${kosong ? ` ${kosong} topik belum punya materi, jadi waktunya tidak dihitung.` : ''}</p>
         ${mm ? `<a class="tb u jlr" href="#/materi/${mulai.kode}/${mm.m.id}/${mm.lanjut.id}">${mulai === urut[0] && !mm.d ? 'Mulai' : 'Lanjutkan'}: ${esc(mulai.label)}</a>` : ''}
-        <ol class="rte">${urut.map((n, i) => `<li data-sorot="${n.id}"><button type="button" data-topik="${n.id}"><i style="background:${malam(n.kode)}" aria-hidden="true">${i + 1}</i><span><b>${esc(n.label)}</b><small>${n.kode} · ${waktu(mt.get(n.id))}</small></span>${stt(n.st)}</button></li>`).join('')}</ol>
+        ${ukur.length ? `<p class="ket ukr"><b>${ukur.length} topik belum diukur.</b> Ukur dulu yang mungkin sudah Anda kuasai, mulai dari yang paling dekat ke tujuan. Topik yang hasilnya Cukup dilewati, dan prasyaratnya bisa ikut dilewati. Setiap Ukur memakai kuota AI.</p>` : ''}
+        <ol class="rte">${urut.map((n, i) => `<li data-sorot="${n.id}"><button type="button" data-topik="${n.id}"><i style="background:${malam(n.kode)}" aria-hidden="true">${i + 1}</i><span><b>${esc(n.label)}</b><small>${n.kode} · ${bisaUkur(n) ? 'belum diukur · ' : ''}${waktu(mt.get(n.id))}</small>${tandaUji(n)}</span>${bisaUkur(n) ? '' : stt(n.st)}</button>${bisaUkur(n) ? `<a class="tb kcl" href="${n.href}" aria-label="Ukur ${esc(n.label)}">Ukur</a>` : ''}</li>`).join('')}</ol>
         ${lewati.length ? `<p class="ket">Dilewati karena sudah cukup: ${esc(lewati.map((n) => `${n.kode} ${n.label}`).join(', '))}.</p>` : ''}`;
       pasangTopik(S, box);
     }
@@ -12675,13 +12716,40 @@ window.Mentor = (() => {
     Object.assign(pil.style, { width: b.offsetWidth + 'px', height: b.offsetHeight + 'px', opacity: rute ? 0 : 1, transform: `translate(${b.offsetLeft}px, ${b.offsetTop}px)`, background: semua ? 'var(--ruang-panel2)' : malam(grafSaring) });
     if (diam) { pil.offsetWidth; pil.style.transition = ''; }
   }
+  const SIAP_TAMPIL = 5;
+  /** Topik yang belum cukup dan semua prasyaratnya sudah cukup; yang membuka paling banyak topik lain lebih dulu. */
+  function siapDipelajari({ node, pra }) {
+    const by = new Map(node.map((n) => [n.id, n])), sah = pra.filter((x) => x[2] !== 'usulan'), butuh = new Map(), anak = new Map();
+    for (const [a, b] of sah) { butuh.set(b, [...(butuh.get(b) || []), a]); anak.set(a, [...(anak.get(a) || []), b]); }
+    const buka = (id) => { const x = new Set(), antre = [id]; while (antre.length) for (const b of anak.get(antre.pop()) || []) if (!x.has(b)) { x.add(b); antre.push(b); } return x.size; };
+    const sisa = node.filter((n) => n.jenis === 'topik' && n.st !== 'cukup' && (grafSaring === 'semua' || n.kode === grafSaring));
+    const kurang = (n) => (butuh.get(n.id) || []).filter((a) => by.get(a).st !== 'cukup');
+    // bila belum ada yang siap: prasyarat paling dasar (bisa dari mata ujian lain) yang membukanya
+    const naik = new Set(), antre = [...sisa];
+    while (antre.length) for (const a of kurang(antre.pop())) if (!naik.has(a)) { naik.add(a); antre.push(by.get(a)); }
+    return { ada: sah.length > 0, sisa, halang: [...naik].map((id) => by.get(id)).filter((n) => !kurang(n).length),
+      siap: sisa.filter((n) => !kurang(n).length).map((n) => ({ n, dasar: !butuh.has(n.id), buka: buka(n.id) })).sort((p, q) => q.buka - p.buka) };
+  }
+  function isiSiap(data) {
+    const { ada, sisa, siap, halang } = siapDipelajari(data);
+    if (!ada) return '';
+    const uji = data.node.filter((n) => n.uji && (grafSaring === 'semua' || n.kode === grafSaring)), dari = grafSaring === 'semua' ? '' : grafSaring;
+    const tampil = grafSiapSemua ? siap : siap.slice(0, SIAP_TAMPIL);
+    const baris = ({ n, dasar, buka }) => barisTopik(n, dari, [dasar && 'Tanpa prasyarat', buka && `Dasar untuk ${buka} topik lain`].filter(Boolean).join('. '));
+    return (uji.length ? `<header><h2>Perlu diuji lagi</h2></header><ul class="otl siap">${uji.map((n) => barisTopik({ ...n, uji: false }, dari, 'Jadwal ujinya sudah tiba')).join('')}</ul>` : '')
+      + `<header><h2>Siap dipelajari</h2></header>`
+      + (siap.length ? `<p class="ket">Belum cukup, tetapi semua prasyaratnya sudah.</p><ul class="otl siap">${tampil.map(baris).join('')}</ul>${siap.length > SIAP_TAMPIL ? `<button type="button" class="ln" id="siapSemua" aria-expanded="${grafSiapSemua}">${grafSiapSemua ? 'Tampilkan sedikit' : `Tampilkan semua (${siap.length})`}</button>` : ''}`
+        : !sisa.length ? '<p class="ket">Semua topik di sini sudah cukup.</p>'
+          : `<p class="ket">Belum ada topik ${dari} yang siap. Mulai dari prasyarat yang paling dasar.</p><ul class="otl siap">${halang.slice(0, SIAP_TAMPIL).map((n) => barisTopik(n, dari)).join('')}</ul>`);
+  }
   /** Daftar topik per mata ujian (atau hanya yang sedang difokus): juga menjadi pengganti graf untuk papan tik dan pembaca layar. */
-  function gambarDaftarGraf(S, { node, edge, pra }) {
-    const box = $('#grafDaftar');
-    box.innerHTML = `<header><h2>Daftar topik</h2></header><p class="ket">Klik topik untuk melihat rinciannya.</p>`
+  function gambarDaftarGraf(S, data) {
+    const box = $('#grafDaftar'), { node, edge, pra } = data;
+    box.innerHTML = isiSiap(data) + `<header><h2>Daftar topik</h2></header><p class="ket">Klik topik untuk melihat rinciannya.</p>`
       + (grafSaring === 'semua' ? Object.keys(SYL) : [grafSaring]).map((c) => `<h3>${kd(c)}<button type="button" data-fokus="${c}">${esc(SYL[c].name)}</button></h3>
-        <ul class="otl">${node.filter((n) => n.jenis === 'topik' && n.kode === c).map((n) => `<li data-sorot="${n.id}"><button type="button" data-topik="${n.id}"><span><b>${esc(n.label)}</b><small>${pra.filter((x) => x[1] === n.id).length} prasyarat, ${edge.filter(([a]) => a === n.id).length} pelajaran</small></span>${stt(n.st)}</button></li>`).join('')}</ul>`).join('');
+        <ul class="otl">${node.filter((n) => n.jenis === 'topik' && n.kode === c).map((n) => `<li data-sorot="${n.id}"><button type="button" data-topik="${n.id}"><span><b>${esc(n.label)}</b><small>${pra.filter((x) => x[1] === n.id).length} prasyarat, ${edge.filter(([a]) => a === n.id).length} pelajaran</small>${tandaUji(n)}</span>${stt(n.st)}</button></li>`).join('')}</ul>`).join('');
     pasangTopik(S, box);
+    $('#siapSemua')?.addEventListener('click', () => { grafSiapSemua = !grafSiapSemua; gambarDaftarGraf(S, data); $('#siapSemua').focus({ preventScroll: true }); });
     $$('[data-fokus]', box).forEach((b) => b.onclick = () => pilihGraf(S, b.dataset.fokus));
   }
   /** Jumlah isi, daftar topik, dan panel prasyarat untuk pilihan sekarang. */
