@@ -4051,19 +4051,19 @@ const PV = (() => {
   // ------------------------------------------------------------------ AI: pilihan model, kuota, dan pemakaian contoh
   const US = ['rendah', 'sedang', 'tinggi', 'sangat', 'maks'], mdl = (id, nama, penyedia, usaha = US) => ({ dasar: id, nama_dasar: nama, penyedia, usaha, lama: false, sama: '', lencana: '', akun_nama: '', nama, jenis: penyedia === 'lokal' ? 'lokal' : 'cli', kendala: '', kendala_pendek: '', id });
   const MODEL = [mdl('lokal', 'Model lokal (LM Studio)', 'lokal', ['ikut', 'rendah', 'sedang', 'tinggi']), mdl('claude:opus', 'Claude Opus 5.6', 'claude'), mdl('claude-sonnet', 'Claude Sonnet 5.6', 'claude'), mdl('claude-haiku', 'Claude Haiku 5.5', 'claude'), mdl('codex', 'GPT-6-Luna', 'openai'), mdl('openai:gpt-6.1-terra', 'GPT-6.1-Terra', 'openai'), mdl('gemini:gemini-helium', 'Gemini Helium', 'gemini', US.slice(0, 4))];
-  const tgs = (id, nama, ket, model, mentor) => ({ id, nama, ket, bawaan: { model }, ...(mentor ? { mentor: true } : {}), model, usaha: 'ikut', rujukan: true, riwayat: 12, batas_harian: 0, cadangan: mentor ? 'henti' : 'lokal' });
+  const tgs = (id, nama, ket, model, mentor) => ({ id, nama, ket, bawaan: { model }, ...(mentor ? { mentor: true } : {}), model, usaha: 'tinggi', rujukan: true, riwayat: 12, batas_harian: 0, cadangan: mentor ? 'henti' : 'lokal' });
   const API0 = { url: '', model: '', ada_kunci: false, siap: false, kunci: '' };
-  const ATUR = { tugas: [tgs('asisten_umum', 'Asisten: tanya umum', 'Pertanyaan di panel Asisten tanpa soal yang terbuka', 'claude-haiku'), tgs('asisten_soal', 'Asisten: bahas soal', 'Pertanyaan saat kartu soal atau kuis terbuka', 'claude-haiku'), tgs('mentor_ukur', 'Mentor: ukur', 'Pertanyaan pengukuran di awal sesi Belajar', 'claude-sonnet', 1), tgs('mentor_belajar', 'Mentor: belajar', 'Pengajaran langkah demi langkah sesudah Ukur', 'claude-sonnet', 1), tgs('mentor_latihan', 'Mentor: latihan', 'Soal dari arsip tanpa petunjuk topik', 'claude-sonnet', 1), tgs('ringkasan', 'Ringkasan sesi dan memori', 'Ringkasan pendek setelah sesi Mentor', 'claude-haiku', 1)],
+  const ATUR = { tugas: [tgs('asisten_umum', 'Asisten: tanya umum', 'Pertanyaan di panel Asisten tanpa soal yang terbuka', 'claude-haiku'), tgs('asisten_soal', 'Asisten: bahas soal', 'Pertanyaan saat kartu soal atau kuis terbuka', 'claude-haiku'), tgs('mentor_ukur', 'Mentor: ukur', 'Pertanyaan pengukuran di awal sesi Belajar', 'claude-haiku', 1), tgs('mentor_belajar', 'Mentor: belajar', 'Pengajaran langkah demi langkah sesudah Ukur', 'claude-haiku', 1), tgs('mentor_latihan', 'Mentor: latihan', 'Soal dari arsip tanpa petunjuk topik', 'claude-haiku', 1), tgs('ringkasan', 'Ringkasan sesi dan memori', 'Ringkasan pendek setelah sesi Mentor', 'claude-haiku', 1)],
     model: MODEL, usaha: ['ikut', ...US], peringatan_kuota: 80, usaha_model: Object.fromEntries(MODEL.map((m) => [m.id, m.usaha])), model_codex: '', api: API0 };
   let sumber = 'claude-haiku';
-  const statusAI = () => ({ ok: true, url: '', dimuat: true, menyalakan: { sedang: false, langkah: '', galat: '', mulai: 0 }, bisa_nyalakan: false, pesan: '', sumber, asisten: { umum: ATUR.tugas[0].model, soal: ATUR.tugas[1].model }, usaha_cli: { umum: 'sedang', soal: 'sedang' }, model_info: Object.fromEntries(MODEL.map(({ id, ...m }) => [id, m])), api: API0,
+  const statusAI = () => ({ ok: true, url: '', dimuat: true, menyalakan: { sedang: false, langkah: '', galat: '', mulai: 0 }, bisa_nyalakan: false, pesan: '', sumber, asisten: { umum: ATUR.tugas[0].model, soal: ATUR.tugas[1].model }, usaha_cli: { umum: 'tinggi', soal: 'tinggi' }, model_info: Object.fromEntries(MODEL.map(({ id, ...m }) => [id, m])), api: API0,
     cli: { claude: { nama: 'Claude Code', ada: true, teruji: true }, openai: { nama: 'OpenAI (Codex)', ada: true, teruji: true }, gemini: { nama: 'Gemini (Antigravity)', ada: true, teruji: true } }, peringatan: '' });
   const kuota = () => ({ penyedia: [['codex', 'Codex', [['Mingguan', 83, 90]]], ['claude', 'Claude', [['Sesi 5 jam', 62, 3], ['Mingguan', 79, 70]]], ['gemini', 'Antigravity', [['Mingguan', 91, 110]]]].map(([id, nama, j]) => ({ id, penyedia: id, nama, akun: '', jendela: j.map(([label, sisa, jam]) => ({ label, sisa, reset: kini() + jam * 3600 })) })), waktu: kini(), dari_simpanan: false });
   const akun = () => ({ bisa_ubah: false, memeriksa: false, cli: [['claude', 'Claude Code', 3], ['openai', 'OpenAI (Codex)', 1], ['gemini', 'Gemini (Antigravity)', 1]].map(([id, nama, n]) => ({ id, nama, ada: true, akun: [{ id, nama: 'Akun contoh', inisial: 'C', bawaan: true, status: 'siap', model: { jumlah: n, waktu: kini() - 3600, membaca: false, gagal: false }, uji: [], login_terbuka: false, email: 'akun@contoh.id', sama: '' }] })) });
   const pakai = (hari) => { const tgl = (h) => { const d = new Date(Date.now() - h * MS); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }, h = [];
     for (let i = Math.min(hari, 14) - 1; i >= 0; i--) { const r = PVSoal.acak(50 + i); for (const [m, k] of [['claude-sonnet', 3000], ['claude-haiku', 1500]]) { const j = Math.floor(r() * 9); if (j) h.push({ hari: tgl(i), model_id: m, jawaban: j, masuk: j * k, cache: 0, keluar: j * 700, efektif: j * (k + 700) }); } }
     const jm = (m, k) => h.filter((x) => x.model_id === m).reduce((a, x) => a + x[k], 0), brs = (tugas, m, b) => ({ tugas, model_id: m, jawaban: jm(m, 'jawaban'), masuk: jm(m, 'masuk'), cache: 0, keluar: jm(m, 'keluar'), efektif: jm(m, 'efektif'), biaya: b, perkiraan: 1, detik: 6.4 });
-    return { hari, harian: h, per_tugas: [brs('mentor_belajar', 'claude-sonnet', null), brs('asisten_umum', 'claude-haiku', null)], hari_ini: {}, kuota_claude: null }; };
+    return { hari, harian: h, per_tugas: [brs('mentor_belajar', 'claude-haiku', null), brs('asisten_umum', 'claude-haiku', null)], hari_ini: {}, kuota_claude: null }; };
 
   // ------------------------------------------------------------------ Mentor
   let noM = 10; const M = { ukur: [], catatan: [], sesi: [], profil: { target: {}, gaya: 'contoh', catatan: '' } }, lalu = (h) => kini() - h * 86400;
@@ -9215,8 +9215,9 @@ window.PanduanAI = (() => {
       ],
     },
   ];
-  // alamat API yang kompatibel OpenAI (/chat/completions); nama model dicek ke daftar /models penyedia saat disimpan
+  // alamat API yang kompatibel OpenAI (/chat/completions), kecuali Claude yang dipanggil lewat API aslinya (src/api_claude.py); nama model dicek ke daftar /models penyedia saat disimpan
   const PENYEDIA = [
+    { nama: 'Claude', url: 'https://api.anthropic.com/v1', kunci: 'https://platform.claude.com/settings/keys' },
     { nama: 'OpenAI', url: 'https://api.openai.com/v1', kunci: 'https://platform.openai.com/api-keys' },
     { nama: 'OpenRouter', url: 'https://openrouter.ai/api/v1', kunci: 'https://openrouter.ai/keys' },
     { nama: 'Google AI Studio', url: 'https://generativelanguage.googleapis.com/v1beta/openai', kunci: 'https://aistudio.google.com/apikey' },
@@ -9412,7 +9413,7 @@ Bila ada galat atau laptop terasa sangat lambat, jelaskan penyebabnya dan cara m
         ${ringkas}</summary>`}
       <div class="pnd-isi">
         ${ME.hp ? '' : `<div class="pnd-mulai"><p class="tiny muted m-0">Baru pertama kali? Tutorial ini memandu Anda memasang CLI dan login, dan memeriksa tiap langkahnya.</p><button type="button" class="btn btn-primary" data-hubung>Mulai tutorial</button></div>`}
-        <p class="tiny muted m-0 mt-12">Mentor AI memakai CLI (Claude Code, Codex, atau Gemini) atau API. Asisten juga bisa memakai <b>Model lokal</b> yang berjalan di laptop Anda. Cukup pasang <b>satu</b> sumber; yang paling teruji untuk Mentor adalah Claude Code (Sonnet).</p>
+        <p class="tiny muted m-0 mt-12">Mentor AI memakai CLI (Claude Code, Codex, atau Gemini) atau API. Asisten juga bisa memakai <b>Model lokal</b> yang berjalan di laptop Anda. Cukup pasang <b>satu</b> sumber; saran modelnya ada di tombol <b>Saran model</b>, untuk paket gratis dan berbayar.</p>
         <div class="row mt-12"><div class="seg" role="tablist" aria-label="Sumber AI">${sumber.map((s) => `<button type="button" role="tab" id="pndT-${s.id}" data-tab="${s.id}" aria-controls="pndP-${s.id}"
             aria-selected="${s.id === tabKini}" class="${s.id === tabKini ? 'on' : ''}">${esc(s.nama)}</button>`).join('')}</div>
           <span class="fill"></span><button type="button" class="btn btn-ghost" id="pndPeriksa">Periksa lagi</button></div>
@@ -9545,7 +9546,7 @@ window.PengaturanAI = (() => {
     return { logo, nama: m.nama_dasar || m.nama, lewat: (NAMA_CLI[m.penyedia] || '') + (m.akun_nama ? `, akun ${m.akun_nama}` : '') };
   }
 
-  /* Saran model per paket langganan CLI. Dasarnya uji Aktuarium 2026-12-24: 38 soal dan 42 percakapan bimbingan
+  /* Saran model per paket langganan CLI. Dasarnya uji Aktuarium 2026-12-24 (Haiku tinggi: 2026-12-28): 38 soal dan 42 percakapan bimbingan
      (laporan/uji-cli); ketentuan paket dibaca dari situs resmi pada SARAN_TGL. pola dicocokkan dengan daftar model akun. */
   const SARAN_TGL = '25 Desember 2026';
   const SUMBER_PAKET = { claude: 'https://claude.com/pricing', openai: 'https://help.openai.com/en/articles/11369540', gemini: 'https://antigravity.google/docs/plans' };
@@ -9557,8 +9558,8 @@ window.PengaturanAI = (() => {
       { cli: 'openai', isi: LUNA, uji: 'Benar 34 dari 38 soal uji.', ket: 'Hanya dengan reasoning Tinggi; pada Rendah dan Sedang, model ini benar 23 dari 38. Halaman bantuan OpenAI menyebut Codex ada di paket gratis, tetapi tabel harganya mencantumkan CLI hanya untuk paket berbayar. Coba masuk dulu untuk memastikan.' },
       { cli: 'claude', tidak: 'Claude Code tidak termasuk paket gratis. Perlu langganan Pro atau yang lebih tinggi.' }],
     bayar: [
-      { cli: 'claude', cap: 'Disarankan', isi: { pola: /sonnet/i, nama: 'Claude Sonnet 5.6', usaha: 'rendah' }, ringan: { pola: /haiku/i, nama: 'Claude Haiku 5.5', usaha: 'rendah' },
-        uji: 'Sonnet 5.6 benar 38 dari 38 soal uji, Haiku 5.5 benar 35 dari 38.', ket: 'Sonnet untuk Mentor. Haiku untuk Asisten dan Ringkasan, supaya kuota lebih awet.' },
+      { cli: 'claude', cap: 'Disarankan', isi: { pola: /haiku/i, nama: 'Claude Haiku 5.5', usaha: 'tinggi' },
+        uji: 'Benar 37 dari 38 soal uji dan lulus 40 dari 42 percakapan bimbingan.', ket: 'Untuk Asisten dan Mentor. Untuk API, sarannya sama: claude-haiku-5-5 dengan reasoning Tinggi.' },
       { cli: 'gemini', isi: HELIUM, uji: 'Benar 37 dari 38 soal uji.', ket: 'Google AI Pro ke atas memberi kuota lebih besar, yang pulih tiap 5 jam. Model lain di paket itu belum diuji di Aktuarium.' },
       { cli: 'openai', isi: TERRA, uji: 'Tersedia di paket Plus ke atas.', ket: 'Belum diuji di Aktuarium, jadi belum ada angka benarnya.' }],
   };
@@ -9674,7 +9675,7 @@ window.PengaturanAI = (() => {
         <div class="ai-cat"><label class="ai-amb">Peringatan bila kuota CLI terpakai di atas (%)
             <input type="number" id="paiAmbang" min="0" max="100" value="${atur.peringatan_kuota}" ${bisaUbah ? '' : 'disabled'}>
             <span>Claude: jendela 5 jam; Codex dan Gemini: jendela yang paling penuh</span></label>
-          <p><b>Reasoning</b> (effort): makin tinggi makin teliti, tetapi makin lambat dan makin banyak memakai token atau kuota. Model CLI (Claude, Codex, Gemini) bisa Rendah sampai Maksimum; bawaannya Sedang, tingkat yang dipakai uji 20 soal. Model lokal dan API sampai Tinggi; "Ikut slider" mengikuti slider mode di panel (Cepat rendah, Lengkap sedang, Berpikir tinggi), dan tingkat tetap dinaikkan satu tahap bila slider di Berpikir. Slider panel tidak mengubah effort model CLI.
+          <p><b>Reasoning</b> (effort): makin tinggi makin teliti, tetapi makin lambat dan makin banyak memakai token atau kuota. Model CLI (Claude, Codex, Gemini) bisa Rendah sampai Maksimum; bawaannya Tinggi untuk Claude Haiku dan Sedang untuk model lain. Model lokal dan API sampai Tinggi; "Ikut slider" mengikuti slider mode di panel (Cepat rendah, atau sedang untuk API; Lengkap sedang; Berpikir tinggi), dan tingkat tetap dinaikkan satu tahap bila slider di Berpikir. Slider panel tidak mengubah effort model CLI.
             <b>Batas</b> dihitung dalam token efektif (lihat Pemakaian token); 0 = tanpa batas. <b>Riwayat</b> adalah jumlah pesan sebelumnya yang ikut dikirim.${atur.model_codex ? ` Codex memakai model <code>${esc(atur.model_codex)}</code> dari konfigurasi Codex Anda.` : ''}</p></div></details>
       </div>
 
@@ -11481,7 +11482,7 @@ window.Mentor = (() => {
   }
   const LABEL_USAHA = { rendah: 'Low', sedang: 'Medium', tinggi: 'High', sangat: 'XHigh', maks: 'Max' };
   const SESI_TUGAS = ['mentor_ukur', 'mentor_belajar', 'mentor_latihan'];
-  const KET_IKUT = 'Ikut slider (di Mentor: rendah)';   // Mentor tidak punya slider: "ikut" berjalan sebagai rendah
+  const KET_IKUT = 'Ikut slider (di Mentor: sedang)';   // Mentor tidak punya slider: "ikut" berjalan sebagai sedang
   /** "Model · effort" untuk tugas-tugas sesi ini; bila berbeda antar jenis sesi, dikatakan apa adanya. */
   function labelModel(atur, ids) {
     if (!atur) return 'Pilih model';

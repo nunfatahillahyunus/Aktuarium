@@ -94,7 +94,7 @@ AI bersifat pilihan. Materi, kuis, dan simulasi berjalan tanpa AI. Kalau ingin m
 | Sumber | Yang dibutuhkan |
 |:--|:--|
 | Claude, ChatGPT, atau Gemini | Akun Anda, lewat program CLI resminya |
-| API | Kunci API dari layanan yang kompatibel dengan OpenAI |
+| API | Kunci API dari Claude atau layanan yang kompatibel dengan OpenAI |
 | Model lokal | LM Studio. Pertanyaan diproses di laptop |
 
 ## Laporan aplikasi
@@ -110,7 +110,7 @@ Laporan 23 halaman ini memuat gambaran aplikasi, panduan pemakaian, dan hasil uj
   </tr>
 </table>
 
-**[Buka laporan (PDF, 5,0 MB)](docs/laporan-aktuarium.pdf)**
+**[Buka laporan (PDF, 5,1 MB)](docs/laporan-aktuarium.pdf)**
 
 ## Peringatan Windows
 
