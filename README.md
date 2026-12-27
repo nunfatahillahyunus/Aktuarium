@@ -56,8 +56,8 @@ Aktuarium membantu Anda menyiapkan ujian Persatuan Aktuaris Indonesia (PAI): pel
 </picture><br><b>Mata ujian.</b> Setiap modul adalah buku di rak. Klik untuk melihat pelajarannya.</td>
     <td width="50%" valign="top"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/gambar/mentor-gelap.webp">
-  <img src="docs/gambar/mentor-terang.webp" alt="Sesi Mentor AI yang sedang mengukur pemahaman topik obligasi" width="100%">
-</picture><br><b>Mentor AI.</b> Peta topik di kiri, percakapan di tengah, catatan mentor di kanan.</td>
+  <img src="docs/gambar/mentor-terang.webp" alt="Sesi Mentor AI pada langkah 2 dari 3 rencana belajar topik obligasi" width="100%">
+</picture><br><b>Mentor AI.</b> Peta topik di kiri, percakapan dan langkah belajar di tengah, catatan mentor di kanan.</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><picture>
@@ -66,8 +66,8 @@ Aktuarium membantu Anda menyiapkan ujian Persatuan Aktuaris Indonesia (PAI): pel
 </picture><br><b>Simulasi ujian.</b> Soal di kiri, lembar jawaban dan sisa waktu di kanan.</td>
     <td width="50%" valign="top"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/gambar/graf-gelap.webp">
-  <img src="docs/gambar/graf-terang.webp" alt="Graf pengetahuan yang menghubungkan topik tujuh mata ujian" width="100%">
-</picture><br><b>Graf pengetahuan.</b> Tujuh mata ujian, 38 topik, dan kaitan di antaranya.</td>
+  <img src="docs/gambar/graf-terang.webp" alt="Graf pengetahuan tujuh mata ujian dengan daftar topik yang siap dipelajari" width="100%">
+</picture><br><b>Graf pengetahuan.</b> Tujuh mata ujian, 38 topik, kaitan di antaranya, dan topik yang siap dipelajari.</td>
   </tr>
 </table>
 
