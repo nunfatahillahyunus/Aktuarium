@@ -10,6 +10,7 @@ Versi pertama.
 - Kuis, simulasi ujian 180 menit, ulang soal berjarak, dan statistik per topik
 - Graf pengetahuan yang menunjukkan hubungan antartopik
 - Mentor AI dan Asisten, memakai akun, kunci API, atau model lokal milik Anda
+- Mentor AI menyusun rencana belajar, memberi kesempatan kedua di Latihan, dan menguji lagi topik yang sudah dikuasai
 - Pilih AI untuk Asisten dan Mentor, dengan saran model untuk paket gratis dan berbayar
 - Impor soal dan kunci dari ZIP situs PAI, dengan perbaikan untuk PDF yang potongan atau kuncinya keliru
 - Tur singkat saat aplikasi pertama kali dibuka, bisa dilewati dan diulang

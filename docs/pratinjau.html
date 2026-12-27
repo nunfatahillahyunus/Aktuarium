@@ -2766,11 +2766,34 @@ body:has(> main > .pg-ruang) > main { flex: 1; min-height: 0; display: flex; fle
   & .ksg p { color: var(--tm); max-width: 58ch; margin-bottom: 24px; }
   & .mtr-pilih-topik select { max-width: min(420px, 70vw); }
   & .mtr-lanjut { margin-top: 16px; }
+  & .mtr-mulai { display: flex; flex-wrap: wrap; gap: 10px; }
+  & .mtr-bantu { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+  & .mtr-bantu span { margin-right: 4px; color: var(--tm); font-size: 14px; }
+  & .mtr-rencana summary { display: flex; align-items: center; gap: 8px; min-height: 32px; border-radius: 8px; cursor: pointer; list-style: none; }
+  & .mtr-rencana summary::-webkit-details-marker { display: none; }
+  & .mtr-rencana summary b { flex: none; margin: 0; }
+  & .mtr-rencana summary .ik { flex: none; width: 14px; margin-left: auto; transition: transform .18s var(--eo); }
+  & .mtr-rencana[open] summary .ik { transform: rotate(180deg); }
+  & .mtr-rcn-nama { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  & .mtr-rcn-titik { flex: none; display: inline-flex; gap: 4px; }
+  & .mtr-rcn-titik i { width: 14px; height: 5px; border-radius: 3px; background: var(--gk2); }
+  & .mtr-rcn-titik i.ok { background: var(--c-cukup); }
+  & .mtr-rcn-titik i.kini { background: var(--bt); }
+  & .mtr-rencana ol { max-height: 34vh; margin: 4px 0 6px; padding: 0; overflow-y: auto; list-style: none; }
+  & .mtr-rencana li { display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 14.5px; }
+  & .mtr-rencana li > .ik, & .mtr-rencana li > span:first-child:not(.sr) { flex: none; width: 18px; text-align: center; }
+  & .mtr-rencana li > .ik { color: var(--c-cukup); }
+  & .mtr-rencana li.kini { color: var(--tk); font-weight: 600; }
+  & .mtr-yakin { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; padding: 0 2px; }
+  & .mtr-yakin span { margin-right: 4px; color: var(--tm); font-size: 14px; }
+  & .mtr-yakin button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 9px; background: none; box-shadow: inset 0 0 0 1px var(--gk2); color: var(--tk); font: 500 14px var(--font); cursor: pointer; transition: transform .16s var(--eo), background-color .12s ease-out; }
+  & .mtr-yakin button:active { transform: scale(.96); }
+  & .mtr-yakin button[aria-pressed="true"] { background: var(--bt); color: var(--on-accent); box-shadow: none; }
+  & .mtr-mulai [hidden], & .mtr-huruf [hidden], & .mtr-yakin[hidden] { display: none; }
   & .mtr-fase { font-size: 14px; color: var(--tm); margin: 0 4px 8px; }
   & .mtr-fase b { color: var(--tk); font-weight: 600; margin-right: 6px; }
   & .kbw { position: absolute; left: 50%; width: 40px; height: 40px; margin-left: -20px; display: grid; place-items: center; border: 0; border-radius: 50%; background: light-dark(#fff, #2f3f63); color: var(--bt); cursor: pointer; z-index: 3;
     bottom: 158px; box-shadow: inset 0 0 0 1px var(--gk), 0 6px 18px rgba(14, 26, 51, .2); }
-  & .rg:has(.mtr-huruf) .kbw { bottom: 218px; }
   & .kbw { transition: opacity .15s ease-out, transform .16s var(--eo), display .15s allow-discrete; @starting-style { opacity: 0; transform: translateY(6px); } }
   & .kbw[hidden] { opacity: 0; transform: translateY(6px); pointer-events: none; }
   & .kbw:active { transform: scale(.94); }
@@ -2802,6 +2825,7 @@ body:has(> main > .pg-ruang) > main { flex: 1; min-height: 0; display: flex; fle
   & .mtr-hasil { margin-top: 10px; padding: 11px 16px; border-radius: 12px; font-size: 15px; font-weight: 500; }
   & .mtr-hasil.benar { background: light-dark(#e4f3e9, #1b3a2c); color: light-dark(#1c5433, #a3e2b9); }
   & .mtr-hasil.salah { background: light-dark(#fdece6, #43231f); color: light-dark(#8d2407, #ffb7a5); }
+  & .mtr-hasil small { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 400; }
   & .mtr-temuan { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; color: var(--c-cukup); font-size: 14.5px; font-weight: 500; }
   & .mtr-temuan .ik { margin-top: 3px; }
   & .ai-galat { margin-top: 10px; padding: 12px 16px; border-radius: 12px; background: light-dark(#fdece6, #43231f); color: light-dark(#8d2407, #ffb7a5); font-size: 15px; }
@@ -2890,8 +2914,6 @@ body:has(> main > .pg-ruang) > main { flex: 1; min-height: 0; display: flex; fle
     & .ktk > .ket { display: none; }
     & .cip select { max-width: 110px; }
     & .mdl span { max-width: 110px; }
-    & .kbw { bottom: 116px; }
-    & .rg:has(.mtr-huruf) .kbw { bottom: 176px; }
     & .mtr-huruf > div { gap: 6px; }
     & .mtr-huruf [data-h] { width: 40px; }
   }
@@ -4052,38 +4074,51 @@ const PV = (() => {
   const baca = (t, s) => { const h = t.trim().match(/^([a-e])(?:[.)\s]|$)/i), pol = (x) => x.toLowerCase().replace(/\s+/g, ' ').trim(); if (h) { const i = 'ABCDE'.indexOf(h[1].toUpperCase()); return i < s.o.length ? i : -1; }
     const i = s.o.findIndex((x) => pol(t) === pol(x)); if (i >= 0) return i; return s.o.map((x, k) => [k, x.replace(/[^\d.,%]/g, '')]).filter(([, x]) => x && pol(t).split(/[^\d.,%]+/).includes(x)).map(([k]) => k)[0] ?? (/tidak tahu|belum (yakin|tahu)|nggak tahu|gak tahu/i.test(t) ? s.o.length : -1); };
   let chip = []; const beri = (xs, ket = 'Pilih jawaban') => { chip = xs; dispatchEvent(new CustomEvent('pv:saran', { detail: { xs, ket } })); };
+  let tunda = null;
+  const catatLatihan = (b) => { let a = AT.find((x) => x.id === b.attempt); if (!a) AT.push(a = { id: ++noSesi, mode: 'mentor', code: b.kode, exam: null, created_at: kini(), duration_s: 0, finished: true, items: [] });
+    a.items.push({ qid: b.soal, choice: b.jawaban, flagged: 0, seconds: b.detik || 0 }); a.duration_s += Math.round(b.detik || 0); return a.id; };
+  const lepasTunda = () => { const b = tunda; tunda = null; return b && catatLatihan(b); };
   function mentorJawab(b) {
-    const akhir = b.pesan.at(-1).content, out = { baris: [], teks: '', tutup: {} };
+    const akhir = b.pesan.at(-1).content.replace(/\nKeyakinan: \w+$/, ''), out = { baris: [], teks: '', tutup: {} };
     if (b.jenis === 'samping') { out.baris.push({ sesi: 900 }); out.teks = 'Di aplikasi, Sidechat menjawab pertanyaan sampingan tanpa mengubah sesi utama. Di pratinjau ini jawabannya belum ditulis oleh model AI.'; return out; }
     if (b.jenis === 'latihan') {
       const q = Q.get(b.soal); out.baris.push({ sesi: 901 });
       if (b.bahas) { out.teks = b.pesan.length > 1 ? 'Di pratinjau, pertanyaan lanjutan belum dijawab model AI. Di aplikasi, Anda bisa menanyakan langkah mana pun dari pembahasan ini.'
         : `Ini soal dummy, jadi tidak ada hitungan yang bisa dibahas. Di aplikasi, pembahasannya tersusun seperti ini.\n\n**Yang ditanya:** inti pertanyaan dalam satu kalimat.\n\n**Hitung:** langkah penyelesaian satu per satu.\n\n**Jawaban:** ${q.key}\n\n**Cek:** pemeriksaan singkat terhadap hasilnya.`; }
-      else if (b.jawaban) { const ok = b.jawaban === q.key; let a = AT.find((x) => x.id === b.attempt); if (!a) AT.push(a = { id: ++noSesi, mode: 'mentor', code: b.kode, exam: null, created_at: kini(), duration_s: 0, finished: true, items: [] });
-        a.items.push({ qid: q.id, choice: b.jawaban, flagged: 0, seconds: b.detik || 0 }); a.duration_s += Math.round(b.detik || 0);
-        out.baris.push({ hasil: { jawaban: b.jawaban, kunci: q.key, benar: ok, attempt: a.id, topik: nmTopik(q.topic) } });
-        out.teks = `${ok ? 'Hurufnya benar.' : `Kuncinya ${q.key}.`} Topiknya **${nmTopik(q.topic)}**.\n\nIni soal dummy, jadi alasan Anda belum diperiksa. Di aplikasi, Mentor menilai alasan itu lalu ${ok ? 'memastikan langkahnya benar, bukan hanya hurufnya' : 'menunjukkan di bagian mana langkahnya mulai keliru'}.`; }
+      else if (b.salah && !b.jawaban && !b.menyerah && !b.dijawab) out.teks = 'Di aplikasi, Mentor memberi satu petunjuk lagi tanpa membuka jawabannya. Pilih huruf lain, atau tekan **Lihat penyelesaian**.';
+      else if (b.salah && !b.dijawab) { const ok = b.jawaban === q.key, aid = lepasTunda() || b.attempt;
+        out.baris.push({ hasil: { jawaban: b.salah, kunci: q.key, benar: false, attempt: aid, topik: nmTopik(q.topic), ...(b.jawaban ? { kedua: b.jawaban, benar2: ok } : {}) } });
+        out.teks = `${ok ? 'Sekarang hurufnya benar.' : `Kuncinya ${q.key}.`} Topiknya **${nmTopik(q.topic)}**.\n\nIni soal dummy. Di aplikasi, penyelesaiannya ditulis lengkap di sini, dari yang diketahui sampai jawabannya.`; }
+      else if (b.jawaban) { const ok = b.jawaban === q.key, aid = ok ? catatLatihan(b) : (tunda = b, b.attempt || null);   // salah: ditahan sampai percobaan kedua, sama seperti mentor.py
+        out.baris.push({ hasil: ok ? { jawaban: b.jawaban, kunci: q.key, benar: true, attempt: aid, topik: nmTopik(q.topic) } : { jawaban: b.jawaban, benar: false, kesempatan: true, attempt: aid } });
+        out.teks = ok ? `Hurufnya benar. Topiknya **${nmTopik(q.topic)}**.\n\nIni soal dummy, jadi alasan Anda belum diperiksa. Di aplikasi, Mentor memastikan langkahnya benar, bukan hanya hurufnya.`
+          : 'Belum tepat. Di aplikasi, Mentor menunjukkan di bagian mana langkah Anda mulai keliru, tanpa membuka jawabannya.\n\nCoba sekali lagi dengan huruf lain, atau tekan **Lihat penyelesaian**.'; }
       else out.teks = 'Pilih dulu hurufnya, lalu tulis alasan singkat. Setelah itu saya periksa jalan pikirannya.';
       return out;
     }
     let s = M.sesi.find((x) => x.id === b.sesi);
-    if (!s || !s.st) { s = s || { id: ++noM, kode: b.kode, jenis: 'ukur', topik: b.topik, judul: `Ukur ${nmTopik(b.topik)}`, ringkasan: '' }; s.st = { tahap: b.jenis, n: 0, benar: 0, no: b.jenis === 'belajar' ? 3 : 0, cat: [] }; if (!M.sesi.includes(s)) M.sesi.push(s); }
+    if (!s || !s.st) { s = s || { id: ++noM, kode: b.kode, jenis: b.jenis, topik: b.topik, judul: `${{ ukur: 'Ukur', uji: 'Uji mandiri' }[b.jenis] || 'Belajar'} ${nmTopik(b.topik)}`, ringkasan: '' }; s.st = { tahap: b.jenis, n: 0, benar: 0, no: { belajar: 3, uji: 4 }[b.jenis] || 0, awal: { uji: 4 }[b.jenis] || 0, cat: [] }; if (!M.sesi.includes(s)) M.sesi.push(s); }
     const st = s.st, tp = s.topik; st.cat ??= []; out.baris.push({ sesi: s.id }); s.diubah = kini();
     const tanya = (awal = '') => { const x = soalM(tp, st.no); st.tunggu = x; out.saran = saran(x); return `${awal}${x.t}\n\n${opsi(x)}`; };
-    if (!st.tunggu) out.teks = st.tahap === 'ukur' ? tanya(`Kita ukur dulu pemahaman Anda tentang **${nmTopik(tp)}** dengan beberapa pertanyaan pendek; di pratinjau ini cukup tiga. Tidak apa-apa kalau salah; dari situ saya tahu harus mulai dari mana.\n\n**Pertanyaan 1 dari 3.** `) : tanya('Kita lanjut dengan satu soal. ');
+    if (st.tahap === 'belajar') { const ls = (Materi.DATA[s.kode]?.modul || []).find((m) => m.topik === tp)?.pelajaran || [];
+      s.rencana ??= { langkah: [...ls.slice(0, 2).map((l) => l.judul), 'Soal ujian'], selesai: 0 }; out.tutup.rencana = s.rencana; }
+    if (/^Belum paham:/.test(akhir) && st.tunggu) { out.teks = `Di aplikasi, Mentor menjelaskan ulang bagian tadi sesuai pilihan Anda. Pertanyaannya masih sama:\n\n${st.tunggu.t}\n\n${opsi(st.tunggu)}`; out.saran = saran(st.tunggu); }
+    else if (!st.tunggu && st.tahap === 'uji') out.teks = tanya('**Pertanyaan 1 dari 3.** ');
+    else if (!st.tunggu) out.teks = st.tahap === 'ukur' ? tanya(`Kita ukur dulu pemahaman Anda tentang **${nmTopik(tp)}** dengan beberapa pertanyaan pendek; di pratinjau ini cukup tiga. Tidak apa-apa kalau salah; dari situ saya tahu harus mulai dari mana.\n\n**Pertanyaan 1 dari 3.** `) : tanya('Kita lanjut dengan satu soal. ');
     else {
       const x = st.tunggu, i = baca(akhir, x);
       if (i < 0) { out.teks = 'Ini pratinjau, jadi saya hanya mengenali jawaban contoh. Tulis hurufnya, misalnya **A**, atau pilih salah satu jawaban di atas. Di aplikasi, Anda bisa bertanya dan menjawab dengan bebas.'; out.saran = saran(x); return out; }
       const ok = i === x.k; let t = ok ? x.ya : x.tdk; st.no++; st.tunggu = null;
-      if (st.tahap === 'ukur') { st.benar += ok;
+      if (st.tahap !== 'belajar') { const uji = st.tahap === 'uji', ke = st.no - st.awal; st.benar += ok;
         if (!ok) { const c = { id: ++noM, kode: s.kode, topik: tp, teks: x.c, benar: 0, dibuat: kini(), aktif: 1 }; M.catatan.push(c); st.cat.push(c); out.tutup.catatan_baru = [{ topik: tp, teks: x.c }]; }
-        if (st.no < 3) t = tanya(`${t}\n\n**Pertanyaan ${st.no + 1} dari 3.** `);
-        else { const status = st.benar === 3 ? 'cukup' : st.benar ? 'latih' : 'celah', nama = { cukup: 'Cukup', latih: 'Perlu latihan', celah: 'Celah' }[status], alasan = `${st.benar} dari 3 pertanyaan benar.${st.cat[0] ? ' ' + st.cat[0].teks : ''}`;
-          M.ukur = M.ukur.filter((u) => u.topik !== tp); M.ukur.push({ kode: s.kode, topik: tp, status, alasan, waktu: kini() }); out.tutup.ukur = { [tp]: { status, alasan } };
-          s.jenis = 'belajar'; s.judul = `Belajar ${nmTopik(tp)}`; st.tahap = 'belajar';
-          t += `\n\n**Hasil Ukur: ${nama}**, ${st.benar} dari 3 benar. ${st.cat.length ? 'Kita mulai dari catatan pertama di panel kanan.' : 'Dasarnya kuat, jadi kita langsung ke penerapannya.'}`; out.saran = [['Lanjut belajar', 'Lanjut belajar']]; out.ket = 'Langkah berikutnya'; } }
+        if (ke < 3) t = tanya(`${uji ? (ok ? 'Benar.' : 'Kurang tepat.') : t}\n\n**Pertanyaan ${ke + 1} dari 3.** `);
+        else { const status = st.benar === 3 ? 'cukup' : st.benar ? 'latih' : 'celah', nama = { cukup: 'Cukup', latih: 'Perlu latihan', celah: 'Celah' }[status], lagi = uji && status === 'cukup' ? new Date(Date.now() + 3 * 864e5).toLocaleDateString('sv') : null, alasan = `${uji ? 'Uji mandiri ' : ''}${st.benar} dari 3 ${uji ? 'soal' : 'pertanyaan'} benar.${st.cat[0] ? ' ' + st.cat[0].teks : ''}`;
+          M.ukur = M.ukur.filter((u) => u.topik !== tp); M.ukur.push({ kode: s.kode, topik: tp, status, alasan, waktu: kini(), uji_lulus: lagi ? 1 : 0, uji_lagi: lagi }); out.tutup.ukur = { [tp]: { status, alasan, ...(uji ? { uji: st.benar, lagi } : {}) } };
+          s.jenis = 'belajar'; if (!uji) s.judul = `Belajar ${nmTopik(tp)}`; st.tahap = 'belajar';
+          t += `\n\n**Hasil ${uji ? 'uji mandiri' : 'Ukur'}: ${nama}**, ${st.benar} dari 3 benar. ${uji ? (status === 'cukup' ? 'Topik ini diuji lagi tiga hari lagi.' : 'Bagian yang belum benar kita pelajari lagi.') : st.cat.length ? 'Kita mulai dari catatan pertama di panel kanan.' : 'Dasarnya kuat, jadi kita langsung ke penerapannya.'}`; if (!uji || status !== 'cukup') { out.saran = [['Lanjut belajar', 'Lanjut belajar']]; out.ket = 'Langkah berikutnya'; } } }
       else { const c = st.cat.find((c) => c.aktif) || M.catatan.find((c) => c.topik === tp && c.aktif);
         if (ok && c) { c.benar++; if (c.benar >= 3) c.aktif = 0; out.tutup.catatan_maju = [{ id: c.id, teks: c.teks, benar: c.benar, selesai: c.benar >= 3 }]; }
+        if (ok && s.rencana.selesai < s.rencana.langkah.length) { s.rencana = { ...s.rencana, selesai: s.rencana.selesai + 1 }; out.tutup.rencana = s.rencana; }
         t += ok ? '\n\nMau satu soal lagi, atau berhenti di sini?' : '\n\nCoba satu soal lagi supaya langkahnya menempel.'; out.saran = [['Satu soal lagi', 'Satu soal lagi']]; out.ket = 'Langkah berikutnya'; }
       out.teks = t;
     }
@@ -4183,7 +4218,7 @@ const PV = (() => {
         if (a[2] === 'ukur') { M.ukur = M.ukur.filter((u) => u.topik !== a[4]); return { ok: true }; }
         if (a[2] === 'catatan') { const c = M.catatan.find((x) => x.id === +a[3]); if (m === 'DELETE') M.catatan = M.catatan.filter((x) => x !== c); else if (a[4]) c.aktif = 0; else { if (b.teks) c.teks = b.teks; if ('aktif' in b) { c.aktif = b.aktif ? 1 : 0; if (b.aktif) c.benar = 0; } } return { ok: true }; }
         if (a[2] === 'sesi') { const s = M.sesi.find((x) => x.id === +a[3]); if (!s) throw new Tolak('Sesi tidak ditemukan.', 404); if (G) { const { st, ringkasan, ...x } = s; if (st?.tunggu) setTimeout(() => beri(saran(st.tunggu)), 200); return x; } if (m === 'DELETE') { M.sesi = M.sesi.filter((x) => x !== s); return { ok: true }; } s.judul = b.judul; return { ok: true, judul: s.judul }; }
-        if (a[2] === 'latihan') { const sudah = new Set(b.kecuali || []), xs = kolam(b.kode, b.topik).filter((i) => !sudah.has(i)); if (!xs.length) throw new Tolak('Tidak ada soal latihan yang tersisa untuk pilihan ini.', 404); const x = Q.get(xs[Math.floor(Math.random() * xs.length)]); return { id: x.id, label: `${b.kode} ${x.e.label} no. ${x.number}`, gambar: kartu(x.id), sisa: xs.length - 1 }; }
+        if (a[2] === 'latihan') { lepasTunda(); if (a[3] === 'lepas') return { ok: true }; const sudah = new Set(b.kecuali || []), xs = kolam(b.kode, b.topik).filter((i) => !sudah.has(i)); if (!xs.length) throw new Tolak('Tidak ada soal latihan yang tersisa untuk pilihan ini.', 404); const x = Q.get(xs[Math.floor(Math.random() * xs.length)]); return { id: x.id, label: `${b.kode} ${x.e.label} no. ${x.number}`, gambar: kartu(x.id), sisa: xs.length - 1 }; }
       }
       hanya('pengaturan ini');
     }
@@ -11377,7 +11412,7 @@ window.Mentor = (() => {
   // teks yang belum dikirim, posisi gulir), dan halaman lain menampilkan tombol "Kembali ke Mentor AI".
   const HANYA_LAMPIRAN = 'Ini lampiran saya.';   // isi pesan bila pengguna hanya mengirim lampiran
   let tinggal = null, kembali = null, hapusSamping = null;
-  let segar = null;   // gambar ulang obrolan di ruang yang tampil sekarang (jawaban yang selesai setelah ganti tab)
+  let segar = null;   // (obrolan, selesai): samakan ruang yang tampil sekarang dengan jawaban yang masih mengalir dari ruang sebelumnya
   const gerakOk = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const RUANG_RE = /^#?\/mentor\/\w+\/(belajar|latihan)(\/|$)/;
   /* Halaman yang dibuka dari Graf pengetahuan, dan halaman lanjutannya, juga punya jalan kembali ke kartu atau jalur
@@ -11471,7 +11506,8 @@ window.Mentor = (() => {
     const tombolModel = () => `<button type="button" class="cip mtr-pilih-model" aria-haspopup="dialog" aria-expanded="false" title="Ganti model dan effort mentor (Belajar dan Latihan)">${isiChip(atur, SESI_TUGAS)}</button>`;
     // model mentor belum bisa dipakai (CLI belum terpasang, API belum diatur): panduan pemasangan dibuka
     const panduan = mm.atur ? PanduanAI.kartu(mm.atur, { buka: !!mm.kendala, kelas: 'mtr-pnd' }) : '';
-    const lanjut = (mem?.sesi || []).filter((x) => SYL[x.kode] && (x.jenis === 'belajar' || x.jenis === 'ukur')).slice(0, 4);
+    const lanjut = (mem?.sesi || []).filter((x) => SYL[x.kode] && ['belajar', 'ukur', 'uji'].includes(x.jenis)).slice(0, 4);
+    const uji = (mem?.ukur || []).filter((u) => SYL[u.kode] && waktunyaUji(u));
     app.innerHTML = `<div class="pg-mentor wadah">
       <section class="ptih" aria-label="Mata ujian">
         <header class="kpl"><div><h1>Mentor AI</h1>
@@ -11482,11 +11518,12 @@ window.Mentor = (() => {
         <p class="ket kaki">Status topik diambil dari hasil Ukur mentor serta jawaban kuis, ujian, dan Latihan Anda. Peta seluruh topik ada di <a class="ln" href="#/graf">Graf pengetahuan</a>.</p>
       </section>
       <aside class="pn" aria-label="Lanjutkan sesi, model, dan memori">
+        ${uji.length ? `<section class="kt"><header><h2>Waktunya diuji lagi</h2></header><ul class="lnj">${uji.map((u) => `<li><a href="#/mentor/${u.kode}/belajar/${encodeURIComponent(u.topik)}">${kd(u.kode)}<span><b>${esc(SYL[u.kode].topics.find((t) => t.id === u.topik)?.name || u.topik)}</b><small>Uji mandiri, ${UJI_SOAL} soal baru</small></span></a></li>`).join('')}</ul></section>` : ''}
         <section class="kt"><header><h2>Lanjutkan</h2></header>${lanjut.length
-    ? `<ul class="lnj">${lanjut.map((x) => `<li><a href="#/mentor/${x.kode}/belajar${x.topik ? '/' + encodeURIComponent(x.topik) : ''}" data-sesi="${x.id}">${kd(x.kode)}<span><b>${esc(x.judul || 'Sesi')}</b><small>${x.jenis === 'ukur' ? 'Ukur belum selesai' : 'Belajar'}, ${waktuPendek(x.diubah)}</small></span></a></li>`).join('')}</ul>`
+    ? `<ul class="lnj">${lanjut.map((x) => `<li><a href="#/mentor/${x.kode}/belajar${x.topik ? '/' + encodeURIComponent(x.topik) : ''}" data-sesi="${x.id}">${kd(x.kode)}<span><b>${esc(x.judul || 'Sesi')}</b><small>${labelSesi(x.jenis)}, ${waktuPendek(x.diubah)}</small></span></a></li>`).join('')}</ul>`
     : '<p class="ket">Sesi yang pernah Anda buka muncul di sini.</p>'}</section>
         <section class="kt"><header><h2>Model mentor</h2></header>${tombolModel()}<p class="ket">Dipakai untuk Belajar (termasuk Ukur) dan Latihan.</p></section>
-        <section class="kt"><header><h2>Cara kerjanya</h2></header><ol class="alu">${[['Pilih topik', 'di peta topik mata ujian'], ['Ukur', 'sekitar 6 pertanyaan pendek, wajib sebelum belajar'], ['Belajar', 'dari batas pemahaman Anda, satu langkah, satu cek'], ['Latihan', 'soal ujian asli tanpa nama topiknya']]
+        <section class="kt"><header><h2>Cara kerjanya</h2></header><ol class="alu">${[['Pilih topik', 'di peta topik mata ujian'], ['Ukur', 'sekitar 6 pertanyaan pendek, wajib sebelum belajar'], ['Belajar', 'rencana 3 sampai 6 langkah dari batas pemahaman Anda'], ['Uji mandiri', '3 soal baru tanpa petunjuk, diulang beberapa hari kemudian'], ['Latihan', 'soal ujian asli tanpa nama topiknya']]
     .map(([n, k]) => `<li><b>${n}</b> ${k}</li>`).join('')}</ol></section>
         <section class="kt"><header><h2>Memori</h2><a class="ln" href="#/mentor/memori">Memori mentor</a></header><p class="ket">Lihat dan ubah semua yang diingat mentor tentang Anda.</p></section>
       </aside></div>`;
@@ -11529,14 +11566,22 @@ window.Mentor = (() => {
   // ------------------------------------------------------------ Belajar / Latihan: kiri peta topik, tengah obrolan + kolom ketik, kanan catatan
   const belajar = (code, tid) => ruang(code, tid, 'belajar');
   const latihan = (code, tid) => ruang(code, tid, 'latihan');
-  const SEMBUNYI_RE = /<catatan[\s\S]*?(<\/catatan>|$)|<hasil_ukur>[\s\S]*?(<\/hasil_ukur>|$)|<benar[^>]*(>|$)|<periksa>[\s\S]*?(<\/periksa>|$)/g;   // blok untuk server, tidak ditampilkan
+  const SEMBUNYI_RE = /<catatan[\s\S]*?(<\/catatan>|$)|<hasil_ukur>[\s\S]*?(<\/hasil_ukur>|$)|<hasil_uji[\s\S]*?(<\/hasil_uji>|$)|<rencana>[\s\S]*?(<\/rencana>|$)|<\/?(?:benar|langkah)[^>]*(>|$)|<periksa>[\s\S]*?(<\/periksa>|$)/g;   // blok untuk server, tidak ditampilkan
   const IKON_KIRIM = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const IKON_PENA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5l3 3L8 15H5v-3l7.5-7.5zM11 6l3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const IKON_HAPUS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4.5h4V6M6 6l.7 9.5h6.6L14 6M8.5 9v4M11.5 9v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const IKON_HENTI = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="currentColor"/></svg>';
   /** Kemajuan catatan menuju arsip otomatis: tiga titik, terisi sesuai berapa kali benar. */
-  const titikBenar = (n) => `<span class="mtr-benar" title="Benar ${n || 0} dari 3; catatan diarsipkan otomatis setelah 3 kali benar" aria-label="Benar ${n || 0} dari 3">${[0, 1, 2].map((i) => `<i class="${i < (n || 0) ? 'on' : ''}"></i>`).join('')}<span>${n || 0}/3 benar</span></span>`;
+  const titikBenar = (n) => `<span class="mtr-benar" title="Benar di ${n || 0} dari 3 hari; catatan diarsipkan otomatis setelah benar di 3 hari yang berbeda" aria-label="Benar ${n || 0} dari 3">${[0, 1, 2].map((i) => `<i class="${i < (n || 0) ? 'on' : ''}"></i>`).join('')}<span>${n || 0}/3 benar</span></span>`;
   const waktuPendek = (t) => { const d = new Date(t * 1000); return d.toDateString() === new Date().toDateString() ? d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }); };
+
+  const UJI_SOAL = 3;   // sama dengan UJI_SOAL di mentor.py
+  const YAKIN = { yakin: 'Yakin', ragu: 'Ragu', menebak: 'Menebak' };
+  const BANTU = [['Contoh angka', 'beri satu contoh dengan angka kecil.'], ['Langkah lebih kecil', 'pecah penjelasan tadi menjadi langkah yang lebih kecil.'], ['Ulangi dasarnya', 'jelaskan dulu konsep dasar yang dipakai di bagian tadi.']];
+  const hariIni = () => new Date().toLocaleDateString('sv');   // 2026-12-27, waktu setempat
+  const tglPendek = (iso) => new Date(iso + 'T00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long' });
+  const waktunyaUji = (u) => !!u?.uji_lagi && u.uji_lagi <= hariIni();
+  const labelSesi = (j) => ({ ukur: 'Ukur belum selesai', uji: 'Uji mandiri belum selesai' })[j] || 'Belajar';
 
   async function ruang(code, tid, jenis) {
     if (!SYL[code]) { location.hash = '#/mentor'; return; }
@@ -11552,23 +11597,25 @@ window.Mentor = (() => {
     const aktif = !!R?.aktif;
     const adaFolder = aktif && !!AR?.soal?.length;
     const TUGAS = jenis === 'latihan' ? ['mentor_latihan'] : ['mentor_ukur', 'mentor_belajar'];
-    const modelKini = () => atur?.model.find((x) => x.id === atur.tugas.find((t) => t.id === 'mentor_' + fase())?.model);
+    const modelKini = () => atur?.model.find((x) => x.id === atur.tugas.find((t) => t.id === 'mentor_' + (fase() === 'uji' ? 'ukur' : fase()))?.model);
     const namaModel = () => modelKini()?.nama || null;
     let kuota = null;   // tombol sisa kuota di kepala ruang
     const ketKirim = () => { const model = namaModel(); return aktif ? `Enter mengirim, Shift+Enter baris baru. Pertanyaan, lampiran, kartu memori, dan rujukan materi dikirim ke ${esc(model || 'model mentor')}.` : `Mentor untuk ${code} belum tersambung (pratinjau).`; };
     const topik = SYL[code].topics || [];
     let pilih = topik.find((t) => t.id === tid) || null;
-    let obrolan = [], sesi = null, kendali = null;
-    // Belajar: 'ukur' sampai mentor memberi hasil untuk topik ini (pesan bertanda terukur), sesudah itu 'belajar'
+    let obrolan = [], sesi = null, kendali = null, aliranLama = null;   // aliranLama: jawaban yang masih mengalir dari ruang sebelumnya
+    // Belajar: 'ukur' atau 'uji' (Uji mandiri) sampai hasilnya keluar (pesan bertanda terukur), sesudah itu 'belajar'
     let faseAwal = jenis;
     const fase = () => obrolan.some((m) => m.terukur) ? 'belajar' : faseAwal;
-    let soalKini = null, huruf = '', dinilai = false, bahas = false, folder = null, mulaiSoal = 0, attemptId = null;   // attemptId: satu kunjungan Latihan = satu sesi di Statistik
+    let soalKini = null, huruf = '', dinilai = false, bahas = false, folder = null, mulaiSoal = 0,
+      salah = '', yakin = '', rencana = null,   // salah: huruf pertama yang salah (kesempatan kedua berjalan); rencana: {langkah, selesai} sesi Belajar
+      attemptId = null;   // attemptId: satu kunjungan Latihan = satu sesi di Statistik
     const sudah = [];   // soal Latihan yang sudah tampil di halaman ini (tidak diulang)
     const lama = !sesiId && tinggal && tinggal.code === code && tinggal.jenis === jenis
       && (jenis === 'latihan' || !tid || tid === tinggal.pilih) ? tinggal : null;   // Belajar: sesi milik satu topik
     tinggal = null; kembali = null;
     if (lama) {
-      ({ obrolan, sesi, faseAwal, soalKini, huruf, dinilai, bahas, mulaiSoal, attemptId } = lama);
+      ({ obrolan, sesi, faseAwal, soalKini, huruf, dinilai, bahas, mulaiSoal, attemptId, salah, yakin, rencana } = lama);
       sudah.push(...lama.sudah);
       if (!tid && lama.pilih) pilih = topik.find((t) => t.id === lama.pilih) || null;
     }
@@ -11608,15 +11655,17 @@ window.Mentor = (() => {
         <div class="obr" id="mtrGulir"><div class="alr">
           <div class="ksg" id="mtrKosong"><h1 id="mtrJudul"></h1><p id="mtrKet"></p>
             ${jenis === 'belajar' ? `<label class="cip pl mtr-pilih-topik" id="mtrPilihTopik"><span class="sr">Topik</span><select><option value="">Pilih topik</option>${topik.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('')}</select>${ik('turun')}</label>` : ''}
-            <div id="mtrMulai"><button type="button" class="tb u bsr" id="mtrMulaiBtn">Mulai Latihan</button></div></div>
+            <div class="mtr-mulai" id="mtrMulai"><button type="button" class="tb u bsr" id="mtrMulaiBtn">Mulai Latihan</button>${jenis === 'belajar' ? '<button type="button" class="tb bsr" id="mtrUjiBtn" hidden>Uji mandiri</button><button type="button" class="tb bsr" id="mtrUkurBtn" hidden>Ukur ulang</button>' : ''}</div></div>
           <div class="mtr-obrolan" id="mtrObrolan" aria-live="polite" hidden></div>
         </div></div>
         <button type="button" class="kbw" id="mtrBawah" aria-label="Ke pesan terakhir" title="Ke pesan terakhir" hidden>${ik('turun')}</button>
         <form class="mtr-ketik ktk" id="mtrKetik" hidden>
-          <p class="mtr-fase" id="mtrFase" hidden></p>
+          <div class="mtr-fase" id="mtrFase" hidden></div>
           <div class="kot">
             ${jenis === 'latihan' ? `<div class="mtr-huruf" id="mtrHuruf"><div role="group" aria-label="Pilih jawaban">${'ABCDE'.split('').map((h) => `<button type="button" data-h="${h}" aria-pressed="false">${h}</button>`).join('')}</div>
+              <button type="button" class="tb" id="mtrMenyerah" hidden>Lihat penyelesaian</button>
               <button type="button" class="tb u" id="mtrSoalLagi" hidden>Soal berikutnya</button></div>` : ''}
+            <div class="mtr-yakin" id="mtrYakin" role="group" aria-label="Seberapa yakin Anda" title="Membantu mentor membedakan paham dari menebak" hidden><span>Keyakinan</span>${Object.entries(YAKIN).map(([k, v]) => `<button type="button" data-y="${k}" aria-pressed="false">${v}</button>`).join('')}</div>
             <textarea id="mtrTanya" rows="1" placeholder="Alasan atau langkah Anda (boleh kosong)" aria-label="Alasan atau langkah Anda"></textarea>
             <div class="bwh">
               <button type="button" class="ikb" id="mtrKlip" title="Lampirkan foto atau PDF" aria-label="Lampirkan foto atau PDF">${ik('klip')}</button>
@@ -11711,12 +11760,12 @@ window.Mentor = (() => {
       $('#mtrCatatan').innerHTML = `<header><h2>Catatan mentor</h2><a class="ln" href="#/mentor/memori">Memori</a></header>
         ${cat.length ? `<ul class="mtr-cat">${cat.map((c) => `<li><p class="ket">${esc(topik.find((t) => t.id === c.topik)?.name || 'Umum')}${c.baru ? ' <span class="bru">baru</span>' : ''}</p>
           <p>${esc(c.teks)}</p><div>${titikBenar(c.benar)}<button type="button" class="ln mtr-cat-ok" data-id="${c.id}" title="Tandai sudah dipahami; catatan tidak lagi dikirim ke mentor">Sudah paham</button></div></li>`).join('')}</ul>`
-        : '<p class="ket mtr-kosong">Belum ada catatan. Miskonsepsi yang ditemukan mentor muncul di sini dan diingat di sesi berikutnya. Catatan selesai sendiri setelah Anda 3 kali menjawab benar.</p>'}`;
+        : '<p class="ket mtr-kosong">Belum ada catatan. Miskonsepsi yang ditemukan mentor muncul di sini dan diingat di sesi berikutnya. Catatan selesai sendiri setelah Anda menjawabnya benar di 3 hari yang berbeda.</p>'}`;
       $$('[data-laci="mtrKanan"][data-ke="mtrCatatan"]').forEach((b) => { $('small', b)?.remove(); if (cat.length) b.insertAdjacentHTML('beforeend', `<small>${cat.length}</small>`); });
       $('#mtrRiwayat').innerHTML = `<header><h2>Riwayat sesi</h2></header>
         ${ses.length ? `<ul class="mtr-riw">${ses.map((x) => `<li data-id="${x.id}" class="${sesi === x.id ? 'aktif' : ''}"><button type="button" class="mtr-riw-buka" data-id="${x.id}">
           <span class="mtr-riw-judul">${esc(x.judul || '')}</span>
-          <span class="mtr-riw-bawah">${x.jenis === 'ukur' ? 'Ukur belum selesai' : 'Belajar'} · ${waktuPendek(x.diubah)}</span></button>
+          <span class="mtr-riw-bawah">${labelSesi(x.jenis)} · ${waktuPendek(x.diubah)}</span></button>
           <button type="button" class="mtr-riw-aksi mtr-riw-ganti" data-id="${x.id}" title="Ganti nama" aria-label="Ganti nama sesi ${esc(x.judul || '')}">${IKON_PENA}</button>
           <button type="button" class="mtr-riw-aksi mtr-riw-hapus" data-id="${x.id}" title="Hapus sesi" aria-label="Hapus sesi ${esc(x.judul || '')}">${IKON_HAPUS}</button></li>`).join('')}</ul>`
         : '<p class="ket mtr-kosong">Belum ada sesi. Sesi tersimpan otomatis setelah dimulai.</p>'}`;
@@ -11767,7 +11816,7 @@ window.Mentor = (() => {
         const id = +b.dataset.id, li = b.closest('li');
         try { await api('ai/mentor/sesi/' + id, { method: 'DELETE' }); } catch (e) { toast(e.message); return; }
         R.sesi = R.sesi.filter((x) => x.id !== id);
-        if (sesi === id) { if (kendali) kendali.abort(); sesi = null; obrolan = []; gambarObrolan(); }
+        if (sesi === id) { if (kendali) kendali.abort(); sesi = null; obrolan = []; rencana = null; gambarObrolan(); }
         await lipatBaris(li);
         gambarKanan();
         toast('Sesi dihapus');
@@ -11778,14 +11827,16 @@ window.Mentor = (() => {
       $('#mtrJudul').textContent = jenis === 'latihan' ? `Latihan soal ujian asli ${pilih ? '· ' + pilih.name : code}`
         : !pilih ? `Topik ${code} apa yang ingin Anda pelajari?` : u ? `Mau mendalami apa di ${pilih.name}?` : `Ukur dulu: ${pilih.name}`;
       $('#mtrKet').textContent = jenis === 'latihan'
-        ? `Soal diambil dari periode ${code === 'CF4' ? 'April 2024 (silabus baru) sampai Oktober 2024' : 'sampai 2024'}, ${pilih ? 'dari topik ini' : 'diutamakan dari topik yang paling lemah'}, tanpa menyebut topiknya. Pilih huruf, tulis alasan Anda, lalu mentor menilai jalan pikiran Anda dan menunjukkan penyelesaiannya.${adaFolder ? ' Untuk memilih soalnya sendiri, buka Folder soal.' : ''}`
+        ? `Soal diambil dari periode ${code === 'CF4' ? 'April 2024 (silabus baru) sampai Oktober 2024' : 'sampai 2024'}, ${pilih ? 'dari topik ini' : 'diutamakan dari topik yang paling lemah'}, tanpa menyebut topiknya. Pilih huruf dan tulis alasan Anda. Bila salah, mentor menunjukkan letak kekeliruannya dan Anda boleh mencoba sekali lagi sebelum melihat penyelesaiannya.${adaFolder ? ' Untuk memilih soalnya sendiri, buka Folder soal.' : ''}`
         : !pilih ? 'Pilih satu topik. Mentor mengukur pemahaman Anda dulu, lalu mengajar dari batas itu.'
-        : u ? `Hasil Ukur: ${STATUS[u.status].nama}. ${kalimat(u.alasan)} Ketik hal yang ingin Anda dalami; mentor menjelaskannya satu langkah demi satu langkah, dengan satu pertanyaan cek di setiap langkah.`
+        : u ? `Status: ${STATUS[u.status].nama}. ${kalimat(u.alasan)} ${waktunyaUji(u) ? 'Sudah waktunya diuji lagi, untuk memastikan Anda masih ingat.' : `Mulai belajar, atau ketik hal yang ingin Anda dalami; mentor menyusun rencana 3 sampai 6 langkah.${u.uji_lagi ? ` Uji mandiri berikutnya mulai ${tglPendek(u.uji_lagi)}.` : ''}`}`
         : 'Sebelum belajar, mentor mengajukan sekitar 6 pertanyaan pendek yang makin sulit bila Anda benar dan makin mudah bila Anda salah, untuk menemukan batas pemahaman Anda. Sesudah itu pelajaran dimulai dari bagian yang belum Anda kuasai.';
       if (jenis === 'belajar') {
         $('#mtrPilihTopik').hidden = !!pilih; $('#mtrPilihTopik select').value = '';
         $('#mtrMulai').hidden = !pilih;
-        $('#mtrMulaiBtn').textContent = u ? 'Ukur ulang' : 'Mulai Ukur'; $('#mtrMulaiBtn').className = u ? 'tb' : 'tb u bsr';
+        const uji = waktunyaUji(u);   // waktunya diuji lagi: tombol itu yang utama
+        $('#mtrMulaiBtn').textContent = u ? 'Mulai belajar' : 'Mulai Ukur'; $('#mtrMulaiBtn').classList.toggle('u', !uji);
+        $('#mtrUjiBtn').hidden = $('#mtrUkurBtn').hidden = !u; $('#mtrUjiBtn').classList.toggle('u', uji);
       }
       $('#mtrTopik').value = pilih ? pilih.id : '';
       tandaiPilihan();
@@ -11824,7 +11875,7 @@ window.Mentor = (() => {
         if (id === (pilih?.id || '')) return;
         if (kendali) kendali.abort();
         if (obrolan.length) toast('Sesi sebelumnya tersimpan di Riwayat.');
-        sesi = null; obrolan = [];
+        sesi = null; obrolan = []; rencana = null;
         pilih = topik.find((t) => t.id === id) || null;
         history.replaceState(null, '', alamat());
         gambarObrolan(); gambarPeta(); gambarKanan(); masuk($('#mtrKosong'));
@@ -11845,7 +11896,7 @@ window.Mentor = (() => {
     const elPesan = (m) => {
       const el = document.createElement('div');
       el.className = 'mtr-pesan ' + (m.role === 'user' ? 'saya' : m.role === 'soal' ? 'soal' : 'mentor');
-      isiPesan(el, m);
+      isiPesan(el, m, !!obrolan.kendali && m.role === 'assistant' && m === obrolan[obrolan.length - 1]);
       return el;
     };
     const isiPesan = (el, m, menunggu) => {
@@ -11853,7 +11904,9 @@ window.Mentor = (() => {
       if (m.role === 'soal') {
         const h = m.hasil;
         el.innerHTML = `<div class="mtr-soal-kepala"><span class="mtr-siapa">${m.bahas ? 'Pembahasan soal' : 'Soal latihan'} · ${esc(m.label)}</span>${jenis === 'latihan' ? `<button type="button" class="mtr-soal-tutup" aria-label="Tutup soal ini" title="Tutup soal ini">${ik('tutup')}</button>` : ''}</div><div class="mtr-soal-bungkus"><img class="mtr-soal-img" src="${esc(m.gambar)}" alt="Soal ${esc(m.label)}"></div><p class="ket mtr-soal-petunjuk">Ketuk gambar untuk memperbesar, lalu geser ke samping.</p>`
-          + (h ? `<div class="mtr-hasil ${h.benar ? 'benar' : 'salah'}">${h.benar ? '✓ Benar' : '✗ Salah'} · Anda memilih ${esc(h.jawaban)}, kunci ${esc(h.kunci)} · Topik: ${esc(h.topik)}</div>`
+          + (h?.kesempatan ? `<div class="mtr-hasil salah">✗ ${esc(h.jawaban)} belum tepat. Masih ada satu kesempatan: perbaiki langkahnya, lalu pilih huruf lain.</div>`
+            : h?.kedua ? `<div class="mtr-hasil ${h.benar2 ? 'benar' : 'salah'}">${h.benar2 ? '✓ Benar di percobaan kedua' : '✗ Salah'} · Anda memilih ${esc(h.jawaban)}, lalu ${esc(h.kedua)}, kunci ${esc(h.kunci)} · Topik: ${esc(h.topik)}<small>Statistik memakai jawaban pertama.</small></div>`
+            : h ? `<div class="mtr-hasil ${h.benar ? 'benar' : 'salah'}">${h.benar ? '✓ Benar' : '✗ Salah'} · Anda memilih ${esc(h.jawaban)}, kunci ${esc(h.kunci)} · Topik: ${esc(h.topik)}</div>`
             : m.bahas ? '' : '<p class="ket">Pilih huruf di bawah dan tulis alasan Anda bila ada, lalu kirim. Ketik pertanyaan tanpa memilih huruf untuk meminta petunjuk. Jawaban dicatat di Statistik dan jadwal Ulang.</p>');
         $('.mtr-soal-tutup', el)?.addEventListener('click', tutupSoal);
         // HP: ketuk gambar soal untuk memperbesar 2× (bisa digeser), ketuk lagi untuk kembali; sama seperti kartu kuis
@@ -11865,32 +11918,64 @@ window.Mentor = (() => {
         return;
       }
       const tampil = (m.content || '').replace(SEMBUNYI_RE, '').trim();
+      const akhir = !menunggu && !m.galat && m === obrolan[obrolan.length - 1];
+      const tuntas = !!rencana && rencana.selesai >= rencana.langkah.length;
       el.innerHTML = `<span class="mtr-siapa sr">Mentor</span>`
         + (m.catatan ? `<span class="ai-label">${esc(m.catatan)}</span>` : '')
         + (!tampil && menunggu ? '<span class="ai-titik" aria-label="Menunggu jawaban"><i></i><i></i><i></i></span>' : md(tampil))
         + (m.galat ? `<div class="ai-galat">${esc(m.galat)}</div>` : '')
         + (m.galat && !menunggu && m === obrolan[obrolan.length - 1] ? '<button type="button" class="tb mtr-ulang">Coba lagi</button>' : '')
         + (m.temuan ? `<div class="mtr-temuan">${ik('cek')}<span>${m.temuan}</span></div>` : '')
-        + (m.terukur && !menunggu && m === obrolan[obrolan.length - 1] ? '<button type="button" class="tb u bsr mtr-lanjut">Mulai belajar</button>' : '')
+        + (!akhir || jenis !== 'belajar' ? ''
+          : m.terukur ? (m.uji?.status === 'cukup' ? `<a class="tb u bsr mtr-lanjut" href="#/mentor/${code}/latihan/${encodeURIComponent(pilih?.id || '')}">Latihan soal ujian</a>`
+            : `<button type="button" class="tb u bsr mtr-lanjut" data-pesan="${m.uji ? 'Mulai belajar dari bagian yang belum benar di Uji mandiri.' : 'Mulai belajar dari bagian yang belum saya kuasai.'}">${m.uji ? 'Pelajari yang belum benar' : 'Mulai belajar'}</button>`)
+          : fase() !== 'belajar' ? '' : tuntas ? '<button type="button" class="tb u bsr mtr-lanjut" data-uji>Uji mandiri</button>'
+          : `<div class="mtr-bantu" role="group" aria-label="Belum paham"><span>Belum paham?</span>${BANTU.map(([n], i) => `<button type="button" class="tb kcl" data-bantu="${i}">${n}</button>`).join('')}</div>`)
         + (m.rujukan?.length ? `<div class="ai-rujukan"><span>Rujukan:</span> ${[...new Map(m.rujukan.map((x) => [x.alamat || x.judul, x])).values()].map((x) => x.alamat
           ? `<a href="${esc(x.alamat)}" title="${esc(x.judul)}">${esc(x.judul.split(' › ')[1] || x.judul)}</a>` : `<span class="ai-ruj-soal">${esc(x.judul)}</span>`).join('')}</div>` : '')
         + (m.peringatan ? `<div class="ai-peringatan">${esc(m.peringatan)}</div>` : '');
-      $('.mtr-ulang', el)?.addEventListener('click', () => { if (kendali || obrolan.length < 2) return; const [u] = obrolan.splice(-2); kirim(u.content, u.huruf || '', u.lampiran); });   // pesan (dan huruf) yang sama dikirim lagi
-      $('.mtr-lanjut', el)?.addEventListener('click', () => kirim('Mulai belajar dari bagian yang belum saya kuasai.'));
+      $('.mtr-ulang', el)?.addEventListener('click', () => { if (kendali || obrolan.length < 2) return; const [u] = obrolan.splice(-2); kirim(u.content, u); });   // pesan (dan huruf) yang sama dikirim lagi
+      $('.mtr-lanjut[data-pesan]', el)?.addEventListener('click', (e) => kirim(e.currentTarget.dataset.pesan));
+      $('.mtr-lanjut[data-uji]', el)?.addEventListener('click', mulaiUji);
+      $$('[data-bantu]', el).forEach((b) => b.onclick = () => kirim(`Belum paham: ${BANTU[b.dataset.bantu][1]}`));
     };
-    /** Kolom ketik, keterangan, dan baris "Mengukur" mengikuti fase. */
+    /** Uji mandiri selalu sesi baru: penjelasan sesi Belajar tidak ikut terlihat maupun terkirim. */
+    const mulaiUji = () => {
+      if (kendali || !pilih) return;
+      sesi = null; obrolan = []; rencana = null; yakin = ''; faseAwal = 'uji';
+      kirim(`Mulai Uji mandiri untuk topik ${pilih.name}.`);
+    };
+    /** Rencana langkah sesi Belajar: ringkas satu baris, dibuka untuk melihat semuanya. */
+    const isiRencana = () => {
+      const n = rencana.langkah.length, k = rencana.selesai;
+      return `<details class="mtr-rencana"${$('#mtrFase details')?.open ? ' open' : ''}><summary><span class="mtr-rcn-titik" aria-hidden="true">${rencana.langkah.map((_, i) => `<i class="${i < k ? 'ok' : i === k ? 'kini' : ''}"></i>`).join('')}</span><b>${k >= n ? 'Rencana selesai' : `Langkah ${k + 1} dari ${n}`}</b><span class="mtr-rcn-nama">${k >= n ? 'Lanjutkan dengan Uji mandiri' : esc(rencana.langkah[k])}</span>${ik('turun')}</summary>
+        <ol>${rencana.langkah.map((x, i) => `<li class="${i < k ? 'ok' : i === k ? 'kini' : ''}"${i === k ? ' aria-current="step"' : ''}>${i < k ? ik('cek') : `<span>${i + 1}</span>`}${esc(x)}${i < k ? '<span class="sr"> (selesai)</span>' : ''}</li>`).join('')}</ol></details>`;
+    };
+    /** Kolom ketik, keterangan, dan baris fase (Ukur, Uji mandiri, atau rencana Belajar) mengikuti fase. */
     const gambarFase = () => {
       const f = fase(), n = Math.min(6, obrolan.filter((m) => m.role === 'user').length);
       if (jenis === 'belajar') {
-        $('#mtrKetik').hidden = !obrolan.length && f === 'ukur';   // sebelum diukur hanya tombol Mulai Ukur
-        const t = f === 'ukur' ? 'Jawaban Anda' : 'Apa yang ingin Anda pelajari?';
+        $('#mtrKetik').hidden = !obrolan.length && f !== 'belajar';   // sebelum diukur hanya tombol Mulai Ukur
+        const t = f !== 'belajar' ? 'Jawaban Anda' : obrolan.length ? 'Jawaban atau pertanyaan Anda' : 'Apa yang ingin Anda pelajari?';
         $('#mtrTanya').placeholder = t; $('#mtrTanya').setAttribute('aria-label', t);
-        $('#mtrFase').hidden = f !== 'ukur' || !obrolan.length;
-        $('#mtrFase').innerHTML = `<b>Ukur</b> Pertanyaan ${n} dari sekitar 6. Pelajaran dimulai sesudah hasilnya keluar.`;
+        const soalUji = Math.max(1, ...obrolan.filter((m) => m.role === 'assistant').flatMap((m) => [...m.content.matchAll(/(?:^[ \t]*(?:#+[ \t]*)?\**|\*\*)Pertanyaan (\d+)/gm)].map((x) => +x[1])));
+        $('#mtrFase').hidden = !obrolan.length || (f === 'belajar' && !rencana);
+        $('#mtrFase').innerHTML = f === 'ukur' ? `<b>Ukur</b> Pertanyaan ${n} dari sekitar 6. Pelajaran dimulai sesudah hasilnya keluar.`
+          : f === 'uji' ? `<b>Uji mandiri</b> Soal ${Math.min(UJI_SOAL, soalUji)} dari ${UJI_SOAL}, tanpa petunjuk. Hasilnya menentukan status topik.` : rencana ? isiRencana() : '';
+        $('#mtrSampingBtn').hidden = f === 'uji';
+        if (f === 'uji' && $('#mtrSamping')) $('#mtrSamping').hidden = true;
         gambarMateri();
       }
+      gambarYakin();
       $('#mtrDikirim').innerHTML = ketKirim();
       kuota?.gambar();
+    };
+    /** Pilihan keyakinan hanya saat pesan berikutnya memang jawaban yang dinilai. */
+    const gambarYakin = () => {
+      const perlu = jenis === 'latihan' ? !!huruf && !dinilai && !bahas : fase() !== 'belajar' && !!obrolan.length;
+      if (!perlu) yakin = '';
+      $('#mtrYakin').hidden = !perlu;
+      $$('#mtrYakin [data-y]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.y === yakin)));
     };
     const gambarObrolan = () => {
       const o = $('#mtrObrolan');
@@ -11906,10 +11991,12 @@ window.Mentor = (() => {
     };
     const gambarHuruf = () => {
       if (jenis !== 'latihan' || !$('#mtrHuruf')) return;
-      $$('#mtrHuruf [data-h]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.h === huruf)); b.disabled = dinilai || !soalKini; });
+      $$('#mtrHuruf [data-h]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.h === huruf)); b.disabled = dinilai || !soalKini || b.dataset.h === salah; });
       $('#mtrHuruf > div').hidden = bahas;
       $('#mtrSoalLagi').hidden = !dinilai && !bahas;
-      const t = bahas || dinilai ? 'Tanya lanjutan tentang soal ini' : 'Alasan atau langkah Anda (boleh kosong)';
+      $('#mtrMenyerah').hidden = !salah || dinilai;
+      gambarYakin();
+      const t = bahas || dinilai ? 'Tanya lanjutan tentang soal ini' : salah ? 'Perbaikan langkah Anda, atau minta petunjuk lagi' : 'Alasan atau langkah Anda (boleh kosong)';
       $('#mtrTanya').placeholder = t; $('#mtrTanya').setAttribute('aria-label', t);
     };
     async function ambilSoal() {
@@ -11920,8 +12007,9 @@ window.Mentor = (() => {
       } catch (e) { toast(e.status === 404 && OV?.subjects.find((s) => s.code === code)?.questions === 0 ? `Soal ${code} belum ada. Impor dulu lewat Kelola › Impor.` : e.message, 4000); }
     }
     function tampilSoal(r, langsung = false) {
+      lepasTunda(r.folder);   // dari folder: bisa saja soal yang ditinggalkan sebelum halaman dimuat ulang
       sudah.push(r.id);
-      soalKini = r; huruf = ''; dinilai = false; bahas = langsung; sesi = null; mulaiSoal = Date.now();
+      soalKini = r; huruf = salah = yakin = ''; dinilai = false; bahas = langsung; sesi = null; mulaiSoal = Date.now();
       obrolan = [{ role: 'soal', label: r.label, gambar: r.gambar, id: r.id, bahas }];
       gambarObrolan(); masuk($('#mtrObrolan').firstElementChild);
       gulir.scrollTop = 0; cekBawah(); folder?.aktif(r.id);
@@ -11934,13 +12022,13 @@ window.Mentor = (() => {
       if (bahas) kirim('Bahas soal ini sampai kuncinya.');
     }
     /** Kembali ke layar awal ruang: tanpa soal dan tanpa obrolan. */
-    const kosongkan = () => { if (kendali) kendali.abort(); sesi = null; obrolan = []; soalKini = null; huruf = ''; dinilai = bahas = false; gambarObrolan(); gambarKanan(); folder?.aktif(null); };
+    const kosongkan = () => { if (kendali) kendali.abort(); if (jenis === 'latihan') lepasTunda(); sesi = null; obrolan = []; rencana = null; soalKini = null; huruf = salah = yakin = ''; dinilai = bahas = false; gambarObrolan(); gambarKanan(); folder?.aktif(null); };
     /** Tombol silang di kanan atas soal: untuk soal yang salah dipilih. Soal yang belum dijawab boleh muncul lagi. */
     async function tutupSoal() {
       const id = soalKini?.id;
       if (obrolan.length > 1 && !await confirmBox('Tutup soal ini?', 'Percakapan tentang soal ini akan hilang dari layar. Jawaban yang sudah dinilai tetap tercatat.', 'Tutup soal')) return;
       if (!masih() || soalKini?.id !== id) return;
-      if (!dinilai && sudah.includes(id)) sudah.splice(sudah.lastIndexOf(id), 1);
+      if (!dinilai && !salah && sudah.includes(id)) sudah.splice(sudah.lastIndexOf(id), 1);
       $('#mtrTanya').value = ''; lampiran.kosongkan();
       kosongkan(); masuk($('#mtrKosong')); fokusMulai();
     }
@@ -11955,37 +12043,61 @@ window.Mentor = (() => {
       try {
         const r = await api('ai/mentor/sesi/' + id);
         if (!masih()) return;
-        if (r.jenis !== jenis && r.jenis !== 'ukur') { sessionStorage.setItem('mtr_sesi', id); location.hash = `#/mentor/${code}/${r.jenis}${r.topik ? '/' + encodeURIComponent(r.topik) : ''}`; return; }
-        sesi = r.id; obrolan = r.pesan; pilih = topik.find((t) => t.id === r.topik) || null;
-        faseAwal = r.jenis === 'ukur' ? 'ukur' : faseBaru();
+        const awal = r.jenis === 'ukur' || r.jenis === 'uji';
+        if (r.jenis !== jenis && !awal) { sessionStorage.setItem('mtr_sesi', id); location.hash = `#/mentor/${code}/${r.jenis}${r.topik ? '/' + encodeURIComponent(r.topik) : ''}`; return; }
+        sesi = r.id; obrolan = r.pesan; rencana = r.rencana || null; yakin = ''; pilih = topik.find((t) => t.id === r.topik) || null;
+        faseAwal = awal ? r.jenis : faseBaru();
         $('#mtrTopik').value = pilih ? pilih.id : '';
         history.replaceState(null, '', alamat());
         gambarObrolan(); gambarKanan(); gambarPeta();
         keBawah(); cekBawah();
       } catch (e) { toast(e.message); }
     }
-    async function kirim(teksPaksa, hurufUlang, lampiranUlang) {
+    /** Status topik, catatan, dan riwayat ikut berubah sesudah diukur atau sesudah menjawab soal. */
+    const muatStatus = async () => {
+      try { const [r, s] = await Promise.all([api('ai/mentor/ringkas?kode=' + code), api('stats/' + code)]); Object.assign(R, r); st = s; } catch { }
+      if (masih()) { gambarKanan(); gambarPeta(); kuota?.segarkan(); }
+    };
+    /** Status sesi disimpan di obrolannya sendiri, sehingga tetap benar bila jawabannya selesai setelah halaman diganti. */
+    const samakan = () => {
+      sesi = obrolan.sesi || sesi; rencana = obrolan.rencana || rencana;
+      const h = obrolan[0]?.role === 'soal' && obrolan[0].hasil;
+      if (!h) return;
+      attemptId = h.attempt || attemptId;
+      if (h.kesempatan) { if (salah !== h.jawaban) { salah = h.jawaban; huruf = ''; } } else { dinilai = true; huruf = h.kedua || h.jawaban; }
+    };
+    /** Soal ditinggalkan sebelum percobaan kedua: jawaban pertamanya dimasukkan ke Statistik sekarang. */
+    const lepasTunda = (paksa) => { if (paksa || salah && !dinilai) api('ai/mentor/latihan/lepas', { method: 'POST' }).catch(() => {}); };
+    /** ulang = pesan yang gagal dan dikirim lagi (tombol Coba lagi) atau {menyerah: true} (Lihat penyelesaian). */
+    async function kirim(teksPaksa, ulang) {
       if (kendali) return;
       const sibuk = !teksPaksa && lampiran.sibuk();
       if (sibuk) { toast(sibuk); return; }
       let t = (teksPaksa || $('#mtrTanya').value).trim();
-      const berkas = teksPaksa ? lampiranUlang : lampiran.isi();
-      const jawabHuruf = jenis === 'latihan' && !dinilai && !bahas ? hurufUlang ?? huruf : '';
+      const berkas = teksPaksa ? ulang?.lampiran : lampiran.isi();
+      const menyerah = !!ulang?.menyerah && !!salah && !dinilai;
+      // huruf pertama yang salah sudah tercatat: Coba lagi mengirimnya sebagai "salah", bukan sebagai percobaan kedua
+      const pilihan = teksPaksa ? ulang?.huruf || '' : huruf;
+      const jawabHuruf = jenis === 'latihan' && !dinilai && !bahas && pilihan !== salah ? pilihan : '';
+      const yakinKini = teksPaksa ? ulang?.yakin || '' : yakin, ketYakin = yakinKini ? `\nKeyakinan: ${yakinKini}` : '';
       if (jawabHuruf) huruf = jawabHuruf;
-      if (jawabHuruf && hurufUlang == null) t = `Jawaban: ${jawabHuruf}` + (t ? `\nAlasan: ${t}` : berkas?.length ? '\nAlasan: ada di lampiran.' : '');
+      if (jawabHuruf && !teksPaksa) t = `Jawaban: ${jawabHuruf}${ketYakin}` + (t ? `\nAlasan: ${t}` : berkas?.length ? '\nAlasan: ada di lampiran.' : '');
       if (!t && berkas?.length) t = HANYA_LAMPIRAN;
       if (!t) return;
+      if (!teksPaksa && jenis === 'belajar') t += ketYakin;
       if (!aktif) { toast(`Pratinjau: mentor untuk ${code} belum tersambung.`); return; }
       if (!teksPaksa) lampiran.kosongkan();
-      $('#mtrTanya').value = '';
-      obrolan.push({ role: 'user', content: t, huruf: jawabHuruf, ...(berkas?.length ? { lampiran: berkas } : {}) });
+      if (!teksPaksa) $('#mtrTanya').value = '';   // pesan dari tombol tidak menghapus draf
+      yakin = '';
+      const mintaSelesai = !!ulang?.menyerah;
+      obrolan.push({ role: 'user', content: t, huruf: jawabHuruf, yakin: yakinKini, menyerah: mintaSelesai, ...(berkas?.length ? { lampiran: berkas } : {}) });
       const jawab = { role: 'assistant', content: '' };
       obrolan.push(jawab);
       gambarObrolan();
       const o = $('#mtrObrolan'), el = o.lastElementChild, milik = obrolan, topikKirim = pilih?.id || '';
       isiPesan(el, jawab, true);
       keBawah(true);
-      kendali = new AbortController(); tombol();
+      kendali = milik.kendali = new AbortController(); tombol();
       let jadwal = 0;
       const gambar = () => { if (!jadwal) jadwal = requestAnimationFrame(() => {
         jadwal = 0;
@@ -11998,7 +12110,7 @@ window.Mentor = (() => {
         await window.Asisten?.siapkanIndeks?.();
         const r = await fetch('/api/ai/mentor/chat', {
           method: 'POST', signal: kendali.signal, headers: { 'X-Requested-With': 'aktuarium', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ kode: code, jenis: fase(), topik: topikKirim, sesi, soal: soalKini?.id, jawaban: jawabHuruf, dijawab: jenis === 'latihan' && dinilai ? huruf : undefined, bahas: bahas || undefined,
+          body: JSON.stringify({ kode: code, jenis: fase(), topik: topikKirim, sesi, soal: soalKini?.id, jawaban: jawabHuruf, dijawab: jenis === 'latihan' && dinilai ? huruf : undefined, salah: salah || undefined, menyerah: mintaSelesai || undefined, yakin: yakinKini || undefined, bahas: bahas || undefined,
             attempt: attemptId, detik: jawabHuruf && mulaiSoal ? (Date.now() - mulaiSoal) / 1000 : 0,
             pesan: obrolan.slice(0, -1).filter((m) => m.role !== 'soal').map(({ role, content, lampiran }) => ({ role, content, lampiran })) }),
         });
@@ -12013,21 +12125,25 @@ window.Mentor = (() => {
           for (const b of baris) {
             if (!b.trim()) continue;
             let d; try { d = JSON.parse(b); } catch { continue; }
-            if (d.sesi) { if (sesi !== d.sesi) { sesi = d.sesi; } }
+            if (d.sesi) milik.sesi = d.sesi;
             if (d.t) jawab.content += d.t;
             if (d.galat) jawab.galat = d.galat;
             if (d.rujukan) jawab.rujukan = d.rujukan;
             if (d.catatan) jawab.catatan = d.catatan;
             if (d.peringatan) jawab.peringatan = d.peringatan;
             if (d.akhir != null) jawab.content = d.akhir;
-            if (jenis === 'belajar' && d.ukur?.[topikKirim]) jawab.terukur = true;
-            if (d.hasil && obrolan[0]?.role === 'soal') {
-              obrolan[0].hasil = d.hasil; dinilai = true; if (d.hasil.attempt) attemptId = d.hasil.attempt;
-              if (masih()) { isiPesan(o.firstElementChild, obrolan[0]); masuk($('.mtr-hasil', o.firstElementChild)); gambarHuruf(); folder?.tandai(obrolan[0].id, d.hasil.benar); }
+            if (jenis === 'belajar' && d.ukur?.[topikKirim]) { jawab.terukur = true; if (d.ukur[topikKirim].uji != null) jawab.uji = d.ukur[topikKirim]; }
+            if (d.rencana) milik.rencana = d.rencana;
+            if (d.hasil && milik[0]?.role === 'soal') milik[0].hasil = d.hasil;
+            if (obrolan === milik) samakan();
+            if (d.hasil && obrolan === milik && masih()) {
+              isiPesan(o.firstElementChild, milik[0]); masuk($('.mtr-hasil', o.firstElementChild)); gambarHuruf();
+              if (dinilai) folder?.tandai(milik[0].id, d.hasil.benar);   // baru sesudah selesai: foldernya adalah topik soal itu
             }
             if (d.catatan_baru?.length || (d.ukur && Object.keys(d.ukur).length) || d.catatan_maju?.length) {
               const n = d.catatan_baru?.length || 0, u = Object.entries(d.ukur || {});
               const maju = (d.catatan_maju || []).map((c) => c.selesai ? `Catatan "${esc(c.teks.slice(0, 60))}" selesai (${c.benar}× benar)` : `Catatan "${esc(c.teks.slice(0, 60))}" benar ${c.benar}/3`);
+              if (jawab.uji) maju.push(`Uji mandiri ${jawab.uji.uji} dari ${UJI_SOAL} benar${jawab.uji.lagi ? `, diuji lagi mulai ${tglPendek(jawab.uji.lagi)}` : ''}`);
               jawab.temuan = [...maju, n ? `${n} catatan mentor baru` : '', u.length ? `Peta topik diperbarui: ${u.map(([k, v]) => `${esc(topik.find((x) => x.id === k)?.name || k)} → ${STATUS[v.status].nama}`).join(', ')}` : ''].filter(Boolean).join(' · ');
             }
             gambar();
@@ -12038,14 +12154,9 @@ window.Mentor = (() => {
         jawab.galat = e.name === 'AbortError' ? (jawab.content.trim() ? '' : 'Dihentikan.') : e.message;
       } finally {
         cancelAnimationFrame(jadwal);
-        kendali = null;
+        kendali = milik.kendali = null;
         jawab.content = jawab.content.replace(SEMBUNYI_RE, '').trim();
-        if (masih()) { tombol(); isiPesan(el, jawab, false); gambarFase(); masuk($('.mtr-temuan', el)); masuk($('.mtr-lanjut', el)); cekBawah(); } else segar?.(milik);
-        try {   // status topik ikut berubah sesudah diukur atau sesudah menjawab soal
-          const [r, s] = await Promise.all([api('ai/mentor/ringkas?kode=' + code), jawab.terukur || jawabHuruf ? api('stats/' + code) : st]);
-          Object.assign(R, r); st = s;
-        } catch { }
-        if (masih()) { gambarKanan(); gambarPeta(); kuota?.segarkan(); }
+        if (masih()) { tombol(); gambarFase(); isiPesan(el, jawab, false); masuk($('.mtr-temuan', el)); masuk($('.mtr-lanjut', el)); cekBawah(); await muatStatus(); } else segar?.(milik, true);
       }
     }
 
@@ -12144,7 +12255,7 @@ window.Mentor = (() => {
     // blok teks di jawaban mentor → tombol kecil "Tanya di Sidechat" di dekat pilihan
     const cekPilihan = () => {
       const s = window.getSelection(), t = s ? String(s).trim() : '';
-      const di = s && s.rangeCount && $('#mtrObrolan')?.contains(s.anchorNode) && s.anchorNode.parentElement?.closest('.mtr-pesan.mentor');
+      const di = fase() !== 'uji' && s && s.rangeCount && $('#mtrObrolan')?.contains(s.anchorNode) && s.anchorNode.parentElement?.closest('.mtr-pesan.mentor');
       if (!di || t.length < 4) { pilihBtn.hidden = true; return; }
       const r = s.getRangeAt(0).getBoundingClientRect();
       pilihBtn.style.left = Math.min(innerWidth - 150, Math.max(8, r.left + r.width / 2 - 60)) + 'px';
@@ -12157,11 +12268,24 @@ window.Mentor = (() => {
     pilihBtn.addEventListener('mousedown', (e) => e.preventDefault());   // pilihan teks jangan hilang sebelum klik
     pilihBtn.onclick = () => { bukaSamping(pilihBtn.dataset.teks); window.getSelection()?.removeAllRanges(); };
 
-    segar = (arr) => { if (masih() && arr === obrolan) { const ikut = diBawah(); gambarObrolan(); if (ikut) keBawah(); } };
+    segar = (arr, selesai) => {
+      if (!masih()) return;
+      if (selesai && kendali === aliranLama) { kendali = null; tombol(); }
+      if (arr === obrolan) { const ikut = diBawah(); samakan(); gambarObrolan(); if (ikut) keBawah(); }
+      if (selesai) muatStatus();
+    };
     if (adaFolder) { folder = FolderSoal.pasang($('#mtrKanan'), { code, topik, soal: AR.soal, pilih: bukaDariFolder }); if (soalKini) folder.aktif(soalKini.id); else if (pilih) folder.buka(pilih.id); }
     gambarPeta(); gambarKanan(); tulisPilihan();
     $('#mtrMulaiBtn')?.addEventListener('click', () => jenis === 'latihan' ? ambilSoal()
-      : (faseAwal = 'ukur', kirim(`Mulai sesi Ukur untuk topik ${pilih.name}.`)));
+      : fase() === 'belajar' ? kirim('Mulai belajar dari bagian yang belum saya kuasai.') : mulaiUkur());
+    const mulaiUkur = () => { faseAwal = 'ukur'; kirim(`Mulai sesi Ukur untuk topik ${pilih.name}.`); };
+    $('#mtrUkurBtn')?.addEventListener('click', mulaiUkur);
+    $('#mtrUjiBtn')?.addEventListener('click', mulaiUji);
+    $('#mtrMenyerah')?.addEventListener('click', () => kirim('Tunjukkan penyelesaiannya.', { menyerah: true }));
+    $$('#mtrYakin [data-y]').forEach((b) => b.onclick = () => { yakin = yakin === b.dataset.y ? '' : b.dataset.y; gambarYakin(); $('#mtrTanya').focus(); });
+    // tombol "ke pesan terakhir" selalu tepat di atas kolom ketik, berapa pun tingginya
+    const ukurKetik = new ResizeObserver(() => { tombolBawah.style.bottom = $('#mtrKetik')?.offsetHeight + 14 + 'px'; });
+    ukurKetik.observe($('#mtrKetik')); cleanup.push(() => ukurKetik.disconnect());
     $('#mtrPilihTopik select')?.addEventListener('change', (e) => { pilihTopik(e.target.value); fokusMulai(); });
     $$('#mtrHuruf [data-h]').forEach((b) => b.onclick = () => { huruf = huruf === b.dataset.h ? '' : b.dataset.h; gambarHuruf(); $('#mtrTanya').focus(); });
     $('#mtrSoalLagi')?.addEventListener('click', soalLagi);
@@ -12196,7 +12320,7 @@ window.Mentor = (() => {
     $('#mtrTanya').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#mtrKetik').requestSubmit(); } });
     cleanup.push(() => {
       lampiran.lepas();
-      tinggal = { lampiran: lampiran.isi(), code, jenis, obrolan, sesi, faseAwal: fase(), soalKini, huruf, dinilai, bahas, mulaiSoal, attemptId, sudah: [...sudah],
+      tinggal = { lampiran: lampiran.isi(), code, jenis, obrolan, sesi, faseAwal: fase(), soalKini, huruf, dinilai, bahas, mulaiSoal, attemptId, salah, yakin, rencana, sudah: [...sudah],
         pilih: pilih ? pilih.id : '', teks: $('#mtrTanya')?.value || '', y: gulir.scrollTop,
         samping: { obrolan: samping.obrolan, sesi: samping.sesi, kutipan: samping.kutipan } };
       kembali = { hash: alamat(), label: `${code} · ${JENIS[jenis].nama}${pilih ? ' · ' + pilih.name : ''}` };
@@ -12204,7 +12328,8 @@ window.Mentor = (() => {
     if (sesiId) bukaSesi(sesiId);
     else if (lama) {
       history.replaceState(null, '', alamat());
-      gambarObrolan(); gambarPeta();
+      kendali = aliranLama = obrolan.kendali || null;   // jawabannya masih mengalir: jangan kirim pesan lain dulu
+      samakan(); tombol(); gambarObrolan(); gambarPeta();
       $('#mtrTanya').value = lama.teks;
       gulir.scrollTop = lama.y; cekBawah();
     } else { gambarFase(); if (jenis === 'belajar' && pilih) fokusMulai(); }
@@ -12612,7 +12737,7 @@ window.Mentor = (() => {
           <section><h2>Catatan mentor</h2>
             <p class="ket">Catatan aktif ikut dikirim ke mentor; catatan yang ditandai paham disimpan sebagai arsip.</p>
             ${d.catatan.length ? `<ul class="mtr-cat mtr-mem-cat">${d.catatan.map((c) => `<li class="${c.aktif ? '' : 'arsip'}" data-id="${c.id}">
-              <div class="ket">${esc(nmTopik(c.kode, c.topik))} · ${tgl(c.dibuat)}${c.aktif ? ` · benar ${c.benar}/3` : c.benar >= 3 ? ' · selesai otomatis (3× benar)' : ' · sudah paham'}</div>
+              <div class="ket">${esc(nmTopik(c.kode, c.topik))} · ${tgl(c.dibuat)}${c.aktif ? ` · benar ${c.benar}/3` : c.benar >= 3 ? ' · selesai otomatis (benar di 3 hari)' : ' · sudah paham'}</div>
               <div class="mtr-cat-teks">${esc(c.teks)}</div>
               <div class="mtr-cat-aksi"><button type="button" class="ln" data-aksi="ubah">Ubah</button>
                 <button type="button" class="ln" data-aksi="aktif">${c.aktif ? 'Sudah paham' : 'Aktifkan lagi'}</button>
@@ -12620,7 +12745,7 @@ window.Mentor = (() => {
               : '<p class="ket mtr-kosong">Belum ada catatan.</p>'}</section>
           <section><h2>Ringkasan sesi</h2>
             <p class="ket">Ditulis otomatis setelah sesi berjalan (model tugas <i>Ringkasan</i>). Dua ringkasan terakhir selain Latihan ikut di kartu memori.</p>
-            ${d.sesi.length ? `<ul class="mtr-mem-sesi">${d.sesi.map((s) => `<li><div class="mtr-sesi-kepala"><span class="bru">${{ belajar: 'Belajar', ukur: 'Ukur belum selesai', latihan: 'Latihan', samping: 'Samping' }[s.jenis] || esc(s.jenis)}</span>
+            ${d.sesi.length ? `<ul class="mtr-mem-sesi">${d.sesi.map((s) => `<li><div class="mtr-sesi-kepala"><span class="bru">${{ belajar: 'Belajar', ukur: 'Ukur belum selesai', uji: 'Uji mandiri belum selesai', latihan: 'Latihan', samping: 'Samping' }[s.jenis] || esc(s.jenis)}</span>
                 <b class="mtr-riw-judul">${esc(s.judul || '')}</b><span class="ket">${tgl(s.diubah)}</span>
                 <button type="button" class="ln" data-hapus-sesi="${s.id}">Hapus</button></div>
                 <div class="${s.ringkasan ? '' : 'ket'} mtr-ringkas">${s.ringkasan ? (window.Asisten?.md ? Asisten.md(s.ringkasan) : esc(s.ringkasan)) : 'Belum diringkas.'}</div></li>`).join('')}</ul>`
